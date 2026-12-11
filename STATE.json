@@ -1,0 +1,50 @@
+{
+  "project": "ccc-formal-audit",
+  "charter_drive_id": "1_3_WGlQx7BuDD8o6NOPs2X7GdwWd-ANJ",
+  "current_phase": "PRE_KICKOFF",
+  "active_wave": null,
+  "toolchain": {
+    "lean4_installed": false,
+    "z3_installed": false
+  },
+  "phases": {
+    "phase_0_corpus_and_provenance": {
+      "status": "pending",
+      "gate_command": "python3 scripts/verify_gate.py --phase 0",
+      "verified_at": null,
+      "git_commit": null
+    },
+    "phase_1_structural_graph_and_registers": {
+      "status": "pending",
+      "gate_command": "python3 scripts/verify_gate.py --phase 1",
+      "verified_at": null,
+      "git_commit": null
+    },
+    "phase_2_vertical_calibration_pilots": {
+      "status": "pending",
+      "gate_command": "python3 scripts/verify_gate.py --phase 2",
+      "verified_at": null,
+      "git_commit": null
+    },
+    "phase_3_full_corpus_pillar_formalization": {
+      "status": "pending",
+      "gate_command": "python3 scripts/verify_gate.py --phase 3",
+      "verified_at": null,
+      "git_commit": null
+    },
+    "phase_4_global_coherence_and_audit_report": {
+      "status": "pending",
+      "gate_command": "python3 scripts/verify_gate.py --phase 4",
+      "verified_at": null,
+      "git_commit": null
+    }
+  },
+  "metrics": {
+    "total_target_paragraphs": 2865,
+    "normalized_paragraphs": 0,
+    "classified_paragraphs": 0,
+    "adjudicated_clusters": 0,
+    "implicit_premises_cataloged": 0,
+    "mutants_refuted": 0
+  }
+}

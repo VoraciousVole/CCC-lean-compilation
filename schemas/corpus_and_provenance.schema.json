@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/VoraciousVole/ccc-formal-audit/schemas/corpus_and_provenance.schema.json",
+  "title": "CCC Formal Coherence Audit — Provenance & Structural Graph Schema",
+  "description": "Defines the open-source-safe structural index (tracked in Git under data/graph/structural_index.json) and provenance lockfile (data/provenance.lock.json). Full verbatim paragraph text resides only in gitignored data/normalized/paragraphs.jsonl.",
+  "$defs": {
+    "LogicalRegister": {
+      "type": "string",
+      "enum": [
+        "R1_ONTOLOGY",
+        "R2_SACRAMENTAL",
+        "R3_DEONTIC",
+        "R4_PASTORAL"
+      ]
+    },
+    "FootnoteCitation": {
+      "type": "object",
+      "required": ["footnote_num", "raw_ref", "category"],
+      "properties": {
+        "footnote_num": { "type": "integer", "minimum": 1 },
+        "raw_ref": { "type": "string" },
+        "category": {
+          "type": "string",
+          "enum": ["SCRIPTURE", "COUNCIL", "PAPAL", "PATRISTIC", "CANON_LAW", "LITURGICAL", "OTHER"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "ParagraphStructuralNode": {
+      "type": "object",
+      "required": [
+        "ccc_id",
+        "pillar",
+        "hierarchy_path",
+        "is_in_brief",
+        "text_sha256",
+        "char_length",
+        "margin_cross_refs",
+        "footnotes",
+        "primary_register"
+      ],
+      "properties": {
+        "ccc_id": { "type": "integer", "minimum": 1, "maximum": 2865 },
+        "pillar": { "type": "integer", "enum": [1, 2, 3, 4] },
+        "hierarchy_path": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "is_in_brief": { "type": "boolean" },
+        "summarizes_body_ids": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 1, "maximum": 2865 }
+        },
+        "summarized_by_in_brief_ids": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 1, "maximum": 2865 }
+        },
+        "text_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "char_length": { "type": "integer", "minimum": 1 },
+        "edition_note": { "type": "string" },
+        "margin_cross_refs": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 1, "maximum": 2865 }
+        },
+        "footnotes": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/FootnoteCitation" }
+        },
+        "primary_register": { "$ref": "#/$defs/LogicalRegister" },
+        "secondary_registers": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/LogicalRegister" }
+        },
+        "register_rationale": { "type": "string" },
+        "formal_module": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "required": ["schema_version", "edition", "paragraph_count", "paragraphs"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "edition": {
+      "type": "string",
+      "description": "e.g., 1997 Editio Typica with 2018 CCC 2267 revision verified against vatican.va"
+    },
+    "paragraph_count": { "type": "integer", "const": 2865 },
+    "paragraphs": {
+      "type": "array",
+      "minItems": 2865,
+      "maxItems": 2865,
+      "items": { "$ref": "#/$defs/ParagraphStructuralNode" }
+    }
+  },
+  "additionalProperties": false
+}

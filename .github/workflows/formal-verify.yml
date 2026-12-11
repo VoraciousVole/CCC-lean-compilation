@@ -1,0 +1,39 @@
+name: Formal Verification & Gate Audit
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    name: Lean 4 Build & Gatekeeper Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Lean 4 via elan (once lakefile is initialized)
+        run: |
+          if [ -f "lean-toolchain" ]; then
+            curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+            echo "$HOME/.elan/bin" >> $GITHUB_PATH
+          fi
+
+      - name: Build Lean 4 formalization (if initialized)
+        run: |
+          if [ -f "lakefile.lean" ] || [ -f "lakefile.toml" ]; then
+            lake build
+          else
+            echo "Lean project not yet initialized (PRE_KICKOFF)."
+          fi
+
+      - name: Run repository hygiene & structural gate checks
+        run: |
+          python3 scripts/verify_gate.py --hygiene-only
