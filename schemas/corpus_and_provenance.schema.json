@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/VoraciousVole/ccc-formal-audit/schemas/corpus_and_provenance.schema.json",
+  "$id": "https://github.com/VoraciousVole/CCC-lean-compilation/schemas/corpus_and_provenance.schema.json",
   "title": "CCC Formal Coherence Audit — Provenance & Structural Graph Schema",
   "description": "Defines the open-source-safe structural index (tracked in Git under data/graph/structural_index.json) and provenance lockfile (data/provenance.lock.json). Full verbatim paragraph text resides only in gitignored data/normalized/paragraphs.jsonl.",
   "$defs": {

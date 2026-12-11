@@ -10,9 +10,9 @@ Use this skill at the end of every wave and every phase (`0`, `1`, `2`, `3`, `4`
 
 1. **Run Serialized Build & Gate Verification** (never concurrently with leaf workers):
    ```bash
-   python3 /home/antigravity/ccc-formal-audit/scripts/verify_gate.py --phase <N>
+   python3 /home/antigravity/CCC-lean-compilation/scripts/verify_gate.py --phase <N>
    ```
-   *(For pre-kickoff or intermediate repository hygiene checks prior to Phase 0 completion, run `python3 /home/antigravity/ccc-formal-audit/scripts/verify_gate.py --hygiene-only`.)*
+   *(For pre-kickoff or intermediate repository hygiene checks prior to Phase 0 completion, run `python3 /home/antigravity/CCC-lean-compilation/scripts/verify_gate.py --hygiene-only`.)*
 
 2. **Handle Failures Honestly:**
    - **Forbidden `sorry` / `admit` / `axiom`:** Reject the module and dispatch a proof-completion pass without weakening locked signatures in `FormalCCC/Adjudicated/`.
@@ -22,6 +22,6 @@ Use this skill at the end of every wave and every phase (`0`, `1`, `2`, `3`, `4`
 3. **Record Checkpoint:**
    Once `--phase <N>` exits `0`, update `STATE.json` (`status: "verified"`, timestamp, and metrics) and create an atomic Git commit:
    ```bash
-   git -C /home/antigravity/ccc-formal-audit add -A
-   git -C /home/antigravity/ccc-formal-audit commit -m "chore(gate): verify phase <N>"
+   git -C /home/antigravity/CCC-lean-compilation add -A
+   git -C /home/antigravity/CCC-lean-compilation commit -m "chore(gate): verify phase <N>"
    ```

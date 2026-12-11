@@ -24,3 +24,7 @@ An end-to-end, machine-verified structural, philosophical, and logical self-cohe
 - `schemas/corpus_and_provenance.schema.json` — Strict JSON Schema for normalized paragraphs, spans, citations, and register tags
 - `scripts/verify_gate.py` — Automated exit-gate verifier enforcing zero `sorry`/custom `axiom`s, paragraph coverage, and copyright hygiene across Phases 0–4
 - `STATE.json` — Persistent execution state for unattended multi-agent orchestration
+
+## License
+
+Licensed under the [Apache License, Version 2.0](LICENSE) (target public repository: `https://github.com/VoraciousVole/CCC-lean-compilation`). Raw and normalized full-text CCC corpora are excluded from version control and reconstructed locally from public sources via `REPRODUCE.md`.

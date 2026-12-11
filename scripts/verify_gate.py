@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Objective Phase Gatekeeper & Hygiene Verifier for ccc-formal-audit.
+Objective Phase Gatekeeper & Hygiene Verifier for CCC-lean-compilation.
 
 Enforces:
 1. Open-source copyright & Git hygiene (no raw full-text dumps or PDFs tracked in Git).

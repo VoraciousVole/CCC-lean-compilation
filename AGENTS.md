@@ -1,9 +1,9 @@
 ---
-description: Core formal verification, epistemic isolation, concurrency, and open-source hygiene laws for ccc-formal-audit.
+description: Core formal verification, epistemic isolation, concurrency, and open-source hygiene laws for CCC-lean-compilation.
 ---
-# Repository Governance & Multi-Agent Laws (`ccc-formal-audit`)
+# Repository Governance & Multi-Agent Laws (`CCC-lean-compilation`)
 
-Every orchestrator, formalizer, verifier, and gatekeeper operating in `/home/antigravity/ccc-formal-audit` MUST obey these seven invariants:
+Every orchestrator, formalizer, verifier, and gatekeeper operating in `/home/antigravity/CCC-lean-compilation` MUST obey these seven invariants:
 
 ## 1. Zero "Verification Theater" Law
 - **Zero `sorry` / `admit`:** No verified module under `FormalCCC/` may contain `sorry` or `admit`.

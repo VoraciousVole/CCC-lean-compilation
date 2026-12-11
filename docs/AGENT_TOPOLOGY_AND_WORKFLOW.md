@@ -1,6 +1,6 @@
 # Multi-Agent Topology, Wave Scheduling & Unattended Runbook
 
-This runbook specifies how `/teamwork` orchestrators and subagents execute `CHARTER.md` end-to-end across Phases 0–4 inside `/home/antigravity/ccc-formal-audit`.
+This runbook specifies how `/teamwork` orchestrators and subagents execute `CHARTER.md` end-to-end across Phases 0–4 inside `/home/antigravity/CCC-lean-compilation`.
 
 ---
 
@@ -82,5 +82,5 @@ To maximize formal rigor without creating vacuous formalizations:
 When ready to launch the autonomous run in Antigravity chat:
 
 ```text
-/goal /teamwork [skip-interview] Execute the full Catechism Formal Coherence Audit in /home/antigravity/ccc-formal-audit following /home/antigravity/ccc-formal-audit/CHARTER.md, AGENTS.md, and docs/AGENT_TOPOLOGY_AND_WORKFLOW.md end-to-end from Phase 0 through Phase 4. Do not pause for human confirmation between phases: enforce python3 scripts/verify_gate.py --phase <N> and atomic git commits at every phase gate (0, 1, 2, 3, 4), maintain STATE.json across waves, keep raw full-text CCC dumps gitignored for open-source copyright compliance, and finish only when Phase 4 global lake build, verify_gate.py --phase 4, REPRODUCE.md, and AUDIT_REPORT.md pass completely.
+/goal /teamwork [skip-interview] Execute the full Catechism Formal Coherence Audit in /home/antigravity/CCC-lean-compilation following /home/antigravity/CCC-lean-compilation/CHARTER.md, AGENTS.md, and docs/AGENT_TOPOLOGY_AND_WORKFLOW.md end-to-end from Phase 0 through Phase 4. Do not pause for human confirmation between phases: enforce python3 scripts/verify_gate.py --phase <N> and atomic git commits at every phase gate (0, 1, 2, 3, 4), maintain STATE.json across waves, keep raw full-text CCC dumps gitignored for open-source copyright compliance, and finish only when Phase 4 global lake build, verify_gate.py --phase 4, REPRODUCE.md, and AUDIT_REPORT.md pass completely.
 ```

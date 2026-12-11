@@ -86,7 +86,7 @@ Architect this project as a **phased, checkpoint-gated engineering pipeline** le
 ---
 
 ## 6. Required Deliverables & Open-Source Repository Layout
-Maintain a clean, self-contained, reproducible Git repository (`/home/antigravity/ccc-formal-audit`) containing:
+Maintain a clean, self-contained, reproducible Git repository (`/home/antigravity/CCC-lean-compilation`) containing:
 1. **`ARCHITECTURE.md` & `EXECUTION_PLAN.md`:** Documenting chosen sources, toolchain versions, shared kernel type theory, wave schedule, parallel agent topology, and phase gate metrics.
 2. **Reproducible Data & Build Pipeline (`REPRODUCE.md`, `scripts/`, `data/provenance.lock.json`):** Deterministic scripts and pinned dependencies (`lean-toolchain`, `lakefile.lean`, Python requirements) allowing any open-source user to fetch the raw sources, verify SHA-256 hashes, normalize the corpus, and reproduce full `lake build` + `verify_gate.py --phase 4` verification from scratch without redistributing copyrighted raw full-text dumps in Git.
 3. **The Formalized Corpus (`FormalCCC/`):** Well-organized, heavily documented Lean 4 modules covering the Catechism, explicitly separating:
@@ -107,5 +107,5 @@ Maintain a clean, self-contained, reproducible Git repository (`/home/antigravit
 ## 7. Kickoff & Unattended Autonomous Execution Protocol (`/goal` + `/teamwork`)
 When invoked to execute:
 1. **Do Not Pause Between Phases:** Advance autonomously from Phase 0 through Phase 4. Do not stop to ask for human confirmation after intermediate milestones unless genuinely blocked by an unrecoverable external outage; let `python3 scripts/verify_gate.py --phase <N>` govern every phase transition and record atomic Git commits (`phase-<N>-verified`) at each gate.
-2. **Outer `/goal` vs. `/teamwork` Coordination:** When executed via `/goal` + `/teamwork`, the `teamwork` multi-agent system holds exclusive write ownership of `/home/antigravity/ccc-formal-audit`. The outer `/goal` agent must never make competing edits while `teamwork` is active—acting strictly as the final acceptance auditor that runs `python3 scripts/verify_gate.py --phase 4` and `lake build` once `teamwork` reports completion, re-tasking `teamwork` if any check fails.
+2. **Outer `/goal` vs. `/teamwork` Coordination:** When executed via `/goal` + `/teamwork`, the `teamwork` multi-agent system holds exclusive write ownership of `/home/antigravity/CCC-lean-compilation`. The outer `/goal` agent must never make competing edits while `teamwork` is active—acting strictly as the final acceptance auditor that runs `python3 scripts/verify_gate.py --phase 4` and `lake build` once `teamwork` reports completion, re-tasking `teamwork` if any check fails.
 3. **Immediate Phase 0 Start Upon Launch:** Read `AGENTS.md` and `docs/AGENT_TOPOLOGY_AND_WORKFLOW.md`, bootstrap Lean 4 (`elan`) + Z3/Python, acquire and verify structured CCC sources, write `ARCHITECTURE.md` and `EXECUTION_PLAN.md`, pass Gate 0, and drive continuously to Gate 4 completion.
