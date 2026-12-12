@@ -1,3 +1,5 @@
+import FormalCCC.Structure
+
 /-!
 Root module for the Catechism Formal Coherence Audit (`FormalCCC`).
 Submodules live under `FormalCCC/` (`Kernel`, `Structure`, `BlindA`, `BlindB`,
@@ -11,5 +13,10 @@ def auditSchemaVersion : String := "1.0.0"
 
 /-- Total number of numbered paragraphs in the Catechism of the Catholic Church. -/
 def expectedParagraphCount : Nat := 2865
+
+/-- Structural index paragraph list length matches the expected Catechism paragraph count. -/
+theorem structureMatchesExpectedCount :
+    FormalCCC.Structure.allParagraphNodes.length = expectedParagraphCount :=
+  FormalCCC.Structure.allParagraphNodes_len
 
 end FormalCCC
