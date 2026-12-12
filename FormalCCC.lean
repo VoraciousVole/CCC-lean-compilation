@@ -1,4 +1,9 @@
 import FormalCCC.Structure
+import FormalCCC.Kernel
+import FormalCCC.ImplicitPremises
+import FormalCCC.Adjudicated
+import FormalCCC.Models
+import FormalCCC.Mutants
 
 /-!
 Root module for the Catechism Formal Coherence Audit (`FormalCCC`).

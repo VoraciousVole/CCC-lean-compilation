@@ -2,13 +2,14 @@
 
 ## 1. Current Checkpoint Status
 
-- **Current Phase:** `PHASE_1_VERIFIED` (Gate 1 verified and ready to launch Phase 2)
+- **Current Phase:** `PHASE_2_VERIFIED` (Gate 2 verified; ready to launch Phase 3)
 - **Active Wave:** `null`
 - **Verified Baseline:**
   - Toolchain: `leanprover/lean4:v4.36.0` (`Lake 5.0.0-src+611c117`, `elan 4.5.0`), Python `3.12.16`, Z3 `5.5.0` (`z3-solver==5.5.0.0`).
   - Corpus: `2,865 / 2,865` normalized paragraphs (`data/normalized/paragraphs.jsonl`, `4,597,435` bytes, SHA-256 `def4722e69994cb5acb620629bfb9e42c1a7a49812e2c217598ff5f07ebc9653`), locked across `383` raw sources in `data/provenance.lock.json` (`157,396` bytes, SHA-256 `93c79ffef1110cda52049705e6b0d5d762b135dc91d719138726392109ffe55c` — enforcing strict raw `sha256` on all `380` byte-stable sources and `canonical_text_sha256` on the `3` Vatican `catechism_lt` witnesses for CDN HTML wrapper resilience), with `63` verified textual/OCR errata reconciled (`60` pinned/auto-why entries from `carteratate/catechism_corrections.json` SHA-256 `7fb9f90a4feb121bece7fc7139612b70e0d105f01402ea52df9709d98fd4e39d` + `6` mechanical regex fixes) and cross-verified against Vatican `ENG0015` (374 pages: `2,712` exact folded matches, `1` `2436` defect, `152` minor/edition variants), `catechism_lt`, CDF 2018 `2267`, and `nossbigg` 1997 baseline.
   - **Phase 1 Baseline:** `2,865 / 2,865` classified paragraphs (`R1_ONTOLOGY: 960`, `R3_DEONTIC: 794`, `R4_PASTORAL: 584`, `R2_SACRAMENTAL: 527`), `4,021 / 4,021` footnotes categorized across `7` schema categories (`SCRIPTURE=2,288, COUNCIL=852, PATRISTIC=298, PAPAL=188, OTHER=164, CANON_LAW=138, LITURGICAL=93`), `81` *In Brief* blocks (`548` nodes) bidirectionally mapped (`0` cycles/self-links), `3,314` cross-ref edges (`213` non-trivial SCCs), `84` MECE thematic clusters (`Tier 1=39, Tier 2=32, Tier 3=13`), and compiled `FormalCCC/Structure/*.lean` (`2,865` `@provenance` tags, `0` `sorry`/`axiom`, `0` warnings).
-  - Build & Hygiene: `lake build` and `python3 scripts/verify_gate.py --phase 1` verified clean (`0` errors, `0` warnings, Git hygiene green).
+  - **Phase 2 Baseline:** `FormalCCC/Kernel/` (`Core`, `Ontology`, `Sacramental`, `Deontic`, `Pastoral` + `Kernel.lean`), `3` Tier-1 pilots (`P1_09_Trinity_TheFather` 36 paras, `P2_07_SacramentOfBaptism` 72 paras, `P3_05_MoralityOfHumanActs` 13 paras) across `BlindA`/`BlindB`/`Adjudicated`/`ImplicitPremises`/`Models`/`Mutants`, `7` Adjudicated structures, `36` `IP-` implicit premises (`@implicit_premise`), `48` divergence records in `data/graph/divergences.jsonl`, `9` `@non_trivial_witness` theorems (`|D| > 1`), `23` `@mutant` refutations, `4,823` `@provenance` tags across `37` `FormalCCC` Lean source files (`FormalCCC.lean` + `36` modules under `FormalCCC/`), `76` `lake build` jobs with `0` warnings, and `python3 scripts/verify_gate.py --phase 2` passing.
+  - Build & Hygiene: `lake build` and `python3 scripts/verify_gate.py --phase 2` verified clean (`0` errors, `0` warnings, Git hygiene green), alongside E2E suite `tests/` (`14` authored files, `STAGE_B12_VERIFIED`).
 
 ---
 
