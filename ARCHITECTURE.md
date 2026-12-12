@@ -86,17 +86,17 @@ Represents all 2,865 numbered paragraphs, their 4-pillar mappings (`1..4`), hier
 
 ## 5. Corpus Provenance & Deterministic Normalization Specification
 
-All `383` raw source files reside solely inside `.gitignore`d `data/raw/` and are verified deterministically against `data/provenance.lock.json` (`153,289` bytes, SHA-256 `40def3cb1046257823c4a09ec714af1fc253d62ae74879979042f9742089287f`) by `scripts/acquire_and_normalize.py`.
+All `383` raw source files reside solely inside `.gitignore`d `data/raw/` and are verified deterministically against `data/provenance.lock.json` (`157,396` bytes, SHA-256 `93c79ffef1110cda52049705e6b0d5d762b135dc91d719138726392109ffe55c`) by `scripts/acquire_and_normalize.py`. Lockfile `sources` entries are purely declarative (no ephemeral cache flags): `380` byte-stable sources enforce strict raw byte `sha256` (`verification_mode: "sha256"`), while the `3` Vatican `catechism_lt` HTML witnesses enforce strict `canonical_text_sha256` (`verification_mode: "canonical_text_sha256"`) over whitespace-collapsed NFC Latin body text (stripping `<script>`/`<style>` and CDN-volatile Vatican header navigation anchors `latin_index.html` / `index_lt.htm` banner) so non-semantic Vatican CDN HTML wrapper rewrites never break cold reproduction while any Latin textual change still fails loudly.
 
 ### 5.1 Pinned Primary & Reference Sources
 
-| Local Path (`data/raw/...`) | Upstream Pinned Origin | Bytes | SHA-256 | Role |
+| Local Path (`data/raw/...`) | Upstream Pinned Origin | Bytes | SHA-256 *(Lock-Time Raw / Canonical Text)* | Role |
 | :--- | :--- | ---: | :--- | :--- |
 | `hjorthjort/catechism-graph.json` | `hjorthjort/catechism-core@aa1dfdf901cc05d513fa3322854cc9f06bfedb34` | 7,720,912 | `387f6f0674011b89365b328e78d659bc8b68519494251cd845cff2f433e28594` | Primary structured corpus (2,865 nodes) |
-| `vatican_eng0015/_INDEX.HTM` + 374 pages (`__P1.HTM`..`__PAE.HTM`) | `www.vatican.va/archive/ENG0015/` | 38,941 *(index)* | `92199edc96afdb8d76df6682fced3a2e631f786c2d171abfed49a3dc64e3e05d` *(index)* | Official Vatican English HTML witness |
-| `vatican_lt/index_lt.htm` | `www.vatican.va/archive/catechism_lt/index_lt.htm` | 71,124 | `fb1067cfc34227c1eee2f9806aa05e468a323d6ef8eb9d79dbc79d48456487b2` | Vatican Latin *Editio Typica* index |
-| `vatican_lt/p3s2c2a7_lt.htm` | `www.vatican.va/archive/catechism_lt/p3s2c2a7_lt.htm` | 45,614 | `8c383b5044149e60e8301a241a4a39e24d9b6a9b1031897b2d433dabc74159bd` | Latin witness for CCC 2436 sentence 1 |
-| `vatican_lt/p3s2c2a5_lt.htm` | `www.vatican.va/archive/catechism_lt/p3s2c2a5_lt.htm` | 49,562 | `8d5f9d14cae3c414cf7584680e8dabb088fce408f250da45f274cb13698b1c80` | Latin witness for 2018 CCC 2267 revision |
+| `vatican_eng0015/_INDEX.HTM` + 374 pages (`__P1.HTM`..`__PAE.HTM`) | `www.vatican.va/archive/ENG0015/` | 38,941 *(index)* | `92199edc96afdb8d76df6682fced3a2e631f786c2d171abfed49a3dc64e3e05d` *(index)* | Official Vatican English HTML witness (`sha256` across all 375 files) |
+| `vatican_lt/index_lt.htm` | `www.vatican.va/archive/catechism_lt/index_lt.htm` | 71,124 | `fb1067cfc34227c1eee2f9806aa05e468a323d6ef8eb9d79dbc79d48456487b2` *(canonical text: `25b9cb2acd8ddd315de1633ddca12b582749eb5dbb7acda3f40eaaa2c318166e`)* | Vatican Latin *Editio Typica* index (`canonical_text_sha256`) |
+| `vatican_lt/p3s2c2a7_lt.htm` | `www.vatican.va/archive/catechism_lt/p3s2c2a7_lt.htm` | 45,356 | `0ba177d3cca0bb5172704e3e23f793ea2bc409a9ffd6b6c7c4a6504560a91e52` *(canonical text: `87ea4a28748e32c54eeeb57c2517003a20cfd12786a5b5e3fbdb75d5188cbbcd`)* | Latin witness for CCC 2436 sentence 1 (`canonical_text_sha256`) |
+| `vatican_lt/p3s2c2a5_lt.htm` | `www.vatican.va/archive/catechism_lt/p3s2c2a5_lt.htm` | 49,304 | `186fda6b74d2a644a558cc5edf5e3a47c5abbb95ba4b65d278d855d3f459793e` *(canonical text: `6e54220810546122d5c153212d7b1ac164ef06697e60ffc75284c8f27407f766`)* | Latin witness for 2018 CCC 2267 revision (`canonical_text_sha256`) |
 | `vatican_2018/...penadimorte_en.html` | Vatican CDF 2018 Rescriptum (EN) | 8,502 | `fa5cea2c6e6ca13bb5a292abcb10598388963a8e1a0aaa7e46cbf93676df932c` | Authoritative 2018 CCC 2267 English text |
 | `vatican_2018/...penadimorte_la.html` | Vatican CDF 2018 Rescriptum (LA) | 8,594 | `6078b43bd1024ce7b2d51789ccfdcee3b028402c8a4470f6347d79f93f5a058e` | Authoritative 2018 CCC 2267 Latin text |
 | `nossbigg/ccc.json` | `nossbigg/catechism-ccc-json@v0.0.2` | 2,779,722 | `adf88ebe79be36ce56dc23554410fea1f5efe4d92d290d6d0634243bd9e030a7` | 1997 *Editio Typica* baseline (`toc-305` CCC 2267 SHA-256 `5f54edf39527ca1a2a3bac076af7c386db995056cd7027cbd200b3456d1b85b9`) |

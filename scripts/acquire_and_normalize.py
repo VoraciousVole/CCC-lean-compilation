@@ -259,6 +259,34 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+def canonical_latin_text(raw_bytes: bytes) -> str:
+    """
+    Extract whitespace-collapsed Unicode NFC Latin text from Vatican catechism_lt HTML,
+    stripping <script>/<style> and CDN-volatile Vatican header navigation anchors
+    (latin_index.html / index_lt.htm banner) while preserving 100% of body text.
+    """
+    soup = BeautifulSoup(raw_bytes.decode("cp1252", errors="replace"), "lxml")
+    for tag in soup.find_all(["script", "style"]):
+        tag.decompose()
+    for a in soup.find_all("a", href=True):
+        href = a["href"].strip()
+        if href.endswith("/latin/latin_index.html") or href.endswith("/archive/catechism_lt/index_lt.htm"):
+            a.decompose()
+    for p in soup.find_all("p"):
+        if (p.get("align") or "").lower() == "center":
+            ptxt = re.sub(r"\s+", " ", p.get_text(" ").replace("\xa0", " ")).strip()
+            if ptxt == "CATECHISMUS CATHOLICAE ECCLESIAE":
+                p.decompose()
+    root = soup.body if soup.body is not None else soup
+    txt = root.get_text(" ").replace("\xa0", " ")
+    txt = re.sub(r"\s+", " ", txt).strip()
+    return unicodedata.normalize("NFC", txt)
+
+
+def canonical_latin_text_sha256(raw_bytes: bytes) -> str:
+    return sha256_bytes(canonical_latin_text(raw_bytes).encode("utf-8"))
+
+
 def download_bytes(
     client: httpx.Client,
     url: str,
@@ -283,28 +311,54 @@ def ensure_file(
     client: httpx.Client,
     rel_path: str,
     url: str,
+    role: str,
     expected_sha256: str | None,
     locked_sha256: str | None,
+    locked_canonical_text_sha256: str | None,
+    verify_strict: bool,
     force: bool,
-) -> dict[str, Any]:
+) -> tuple[dict[str, Any], dict[str, Any]]:
     target = RAW_DIR / rel_path
     target.parent.mkdir(parents=True, exist_ok=True)
 
-    target_expected = expected_sha256 or locked_sha256
+    is_latin = role.startswith("vatican_latin_")
     reused = False
+    actual = ""
+    actual_canonical: str | None = None
 
     if not force and target.is_file():
-        actual = sha256_file(target)
-        if target_expected is not None and actual == target_expected:
-            reused = True
-        elif target_expected is None and target.stat().st_size > 0:
-            # No lock yet during first --write-lock run: still prefer downloading fresh unless matching
-            pass
+        if is_latin:
+            raw_bytes = target.read_bytes()
+            actual = sha256_bytes(raw_bytes)
+            actual_canonical = canonical_latin_text_sha256(raw_bytes)
+            pin_ok = expected_sha256 is None or actual == expected_sha256
+            if pin_ok:
+                if (
+                    locked_sha256 is not None
+                    and actual == locked_sha256
+                    and (
+                        locked_canonical_text_sha256 is None
+                        or actual_canonical == locked_canonical_text_sha256
+                    )
+                ):
+                    reused = True
+                elif (
+                    locked_canonical_text_sha256 is not None
+                    and actual_canonical == locked_canonical_text_sha256
+                ):
+                    reused = True
+        else:
+            actual = sha256_file(target)
+            target_expected = expected_sha256 or locked_sha256
+            if target_expected is not None and actual == target_expected:
+                reused = True
 
     if not reused:
         data = download_bytes(client, url)
         target.write_bytes(data)
         actual = sha256_bytes(data)
+        if is_latin:
+            actual_canonical = canonical_latin_text_sha256(data)
 
     size_bytes = target.stat().st_size
 
@@ -312,18 +366,54 @@ def ensure_file(
         raise RuntimeError(
             f"SHA-256 mismatch for {rel_path}: expected pinned {expected_sha256}, got {actual}"
         )
+
+    if is_latin:
+        assert actual_canonical is not None
+        if verify_strict:
+            if locked_canonical_text_sha256 is None:
+                raise RuntimeError(
+                    f"Lockfile missing canonical_text_sha256 for {rel_path}"
+                )
+            if actual_canonical != locked_canonical_text_sha256:
+                raise RuntimeError(
+                    f"canonical_text_sha256 mismatch for {rel_path}: "
+                    f"expected locked {locked_canonical_text_sha256}, got {actual_canonical}"
+                )
+        record: dict[str, Any] = {
+            "rel_path": f"data/raw/{rel_path}",
+            "url": url,
+            "sha256": actual,
+            "bytes": size_bytes,
+            "verification_mode": "canonical_text_sha256",
+            "canonical_text_sha256": actual_canonical,
+            "role": role,
+        }
+        meta = {
+            "rel_path": f"data/raw/{rel_path}",
+            "reused_local": reused,
+            "raw_sha256_matched": (locked_sha256 == actual) if locked_sha256 is not None else None,
+        }
+        return record, meta
+
     if locked_sha256 is not None and actual != locked_sha256:
         raise RuntimeError(
             f"SHA-256 mismatch for {rel_path}: expected locked {locked_sha256}, got {actual}"
         )
 
-    return {
+    record = {
         "rel_path": f"data/raw/{rel_path}",
         "url": url,
         "sha256": actual,
         "bytes": size_bytes,
-        "reused_local": reused,
+        "verification_mode": "sha256",
+        "role": role,
     }
+    meta = {
+        "rel_path": f"data/raw/{rel_path}",
+        "reused_local": reused,
+        "raw_sha256_matched": (locked_sha256 == actual) if locked_sha256 is not None else None,
+    }
+    return record, meta
 
 
 def extract_eng0015_page_list(index_path: Path) -> list[str]:
@@ -1054,18 +1144,20 @@ def main() -> int:
     )
     args = parser.parse_args()
 
+    verify_strict = not args.write_lock
     existing_lock: dict[str, Any] | None = None
-    locked_file_hashes: dict[str, str] = {}
+    locked_entries: dict[str, dict[str, Any]] = {}
     if PROVENANCE_LOCK.is_file():
         existing_lock = json.loads(PROVENANCE_LOCK.read_text(encoding="utf-8"))
         for entry in existing_lock.get("sources", []):
-            locked_file_hashes[entry["rel_path"]] = entry["sha256"]
-    elif not args.write_lock:
+            locked_entries[entry["rel_path"]] = entry
+    elif verify_strict:
         raise SystemExit(
             f"Missing {PROVENANCE_LOCK}; run with --write-lock first to generate lockfile."
         )
 
     acquired_sources: list[dict[str, Any]] = []
+    acquisition_metas: list[dict[str, Any]] = []
 
     with httpx.Client(
         headers={"User-Agent": USER_AGENT},
@@ -1074,42 +1166,64 @@ def main() -> int:
         # 1. Acquire top-level pinned sources
         for rel_path, meta in PINNED_SOURCES.items():
             full_rel = f"data/raw/{rel_path}"
-            locked_sha = locked_file_hashes.get(full_rel)
-            if not args.write_lock and locked_sha is None:
+            role = str(meta["role"])
+            locked_entry = locked_entries.get(full_rel)
+            if verify_strict and locked_entry is None:
                 raise RuntimeError(f"Lockfile missing required source entry: {full_rel}")
-            info = ensure_file(
+            locked_sha = locked_entry.get("sha256") if locked_entry else None
+            locked_canonical = locked_entry.get("canonical_text_sha256") if locked_entry else None
+            if verify_strict:
+                if role.startswith("vatican_latin_"):
+                    if locked_entry.get("verification_mode") != "canonical_text_sha256":
+                        raise RuntimeError(
+                            f"Lockfile missing verification_mode='canonical_text_sha256' for {full_rel}"
+                        )
+                    if not locked_canonical:
+                        raise RuntimeError(
+                            f"Lockfile missing canonical_text_sha256 for {full_rel}"
+                        )
+                elif not locked_sha:
+                    raise RuntimeError(f"Lockfile missing sha256 for {full_rel}")
+            record, acq_meta = ensure_file(
                 client=client,
                 rel_path=rel_path,
                 url=str(meta["url"]),
+                role=role,
                 expected_sha256=meta["sha256"],
                 locked_sha256=locked_sha,
+                locked_canonical_text_sha256=locked_canonical,
+                verify_strict=verify_strict,
                 force=args.force,
             )
-            info["role"] = meta["role"]
-            acquired_sources.append(info)
+            acquired_sources.append(record)
+            acquisition_metas.append(acq_meta)
 
         # 2. Parse _INDEX.HTM and acquire all 374 __P*.HTM pages with bounded concurrency
         eng_dir = RAW_DIR / "vatican_eng0015"
         eng_pages = extract_eng0015_page_list(eng_dir / "_INDEX.HTM")
 
-        def fetch_eng_page(page_name: str) -> dict[str, Any]:
+        def fetch_eng_page(page_name: str) -> tuple[dict[str, Any], dict[str, Any]]:
             rel_path = f"vatican_eng0015/{page_name}"
             full_rel = f"data/raw/{rel_path}"
-            locked_sha = locked_file_hashes.get(full_rel)
-            if not args.write_lock and locked_sha is None:
+            locked_entry = locked_entries.get(full_rel)
+            if verify_strict and locked_entry is None:
                 raise RuntimeError(f"Lockfile missing ENG0015 page entry: {full_rel}")
-            info = ensure_file(
+            locked_sha = locked_entry.get("sha256") if locked_entry else None
+            if verify_strict and not locked_sha:
+                raise RuntimeError(f"Lockfile missing sha256 for {full_rel}")
+            return ensure_file(
                 client=client,
                 rel_path=rel_path,
                 url=f"https://www.vatican.va/archive/ENG0015/{page_name}",
+                role="vatican_english_page",
                 expected_sha256=None,
                 locked_sha256=locked_sha,
+                locked_canonical_text_sha256=None,
+                verify_strict=verify_strict,
                 force=args.force,
             )
-            info["role"] = "vatican_english_page"
-            return info
 
-        page_results: dict[str, dict[str, Any]] = {}
+        page_results: dict[str, tuple[dict[str, Any], dict[str, Any]]] = {}
         with ThreadPoolExecutor(max_workers=5) as pool:
             futs = {pool.submit(fetch_eng_page, p): p for p in eng_pages}
             for fut in as_completed(futs):
@@ -1117,7 +1231,9 @@ def main() -> int:
                 page_results[p_name] = fut.result()
 
         for p_name in eng_pages:
-            acquired_sources.append(page_results[p_name])
+            rec, acq_meta = page_results[p_name]
+            acquired_sources.append(rec)
+            acquisition_metas.append(acq_meta)
 
     # 3. Parse primary corpus + patches
     graph_path = RAW_DIR / "hjorthjort" / "catechism-graph.json"
@@ -1364,6 +1480,12 @@ def main() -> int:
             ),
             "textual_errata_patched_count": len(sorted_patched_ids),
             "textual_errata_patched_ids": sorted_patched_ids,
+            "vatican_lt_verification_policy": (
+                "Verify extracted whitespace-collapsed NFC Latin text (canonical_text_sha256, "
+                "stripping volatile Vatican header nav anchors) strictly against locked "
+                "canonical_text_sha256 for vatican_lt/* (catechism_lt) while enforcing strict "
+                "raw byte sha256 across all 380 byte-stable sources."
+            ),
         },
         "normalized_output": {
             "rel_path": "data/normalized/paragraphs.jsonl",
@@ -1398,12 +1520,21 @@ def main() -> int:
             raise RuntimeError("Locked paragraph_count mismatch")
         if existing_lock.get("verification_summary", {}).get("textual_errata_patched_ids") != sorted_patched_ids:
             raise RuntimeError("Locked textual_errata_patched_ids mismatch")
-        # Also verify every source entry matches lockfile (already checked in ensure_file, verify total count)
-        if len(acquired_sources) != len(existing_lock.get("sources", [])):
+        # Verify exact set of sources matches lockfile
+        acquired_paths = {a["rel_path"] for a in acquired_sources}
+        if len(acquired_sources) != len(existing_lock.get("sources", [])) or acquired_paths != set(locked_entries.keys()):
             raise RuntimeError(
-                f"Source count mismatch against lockfile: {len(acquired_sources)} vs {len(existing_lock.get('sources', []))}"
+                f"Source manifest mismatch against lockfile: {len(acquired_sources)} vs {len(existing_lock.get('sources', []))}"
             )
         mode_msg = f"VERIFIED STRICTLY against {PROVENANCE_LOCK} (lockfile untouched)"
+
+    reused_count = sum(1 for m in acquisition_metas if m["reused_local"])
+    downloaded_count = len(acquisition_metas) - reused_count
+    vatican_lt_wrapper_drifted = [
+        m["rel_path"]
+        for rec, m in zip(acquired_sources, acquisition_metas)
+        if rec["role"].startswith("vatican_latin_") and m["raw_sha256_matched"] is False
+    ]
 
     print(
         json.dumps(
@@ -1413,6 +1544,19 @@ def main() -> int:
                 "paragraphs_jsonl_sha256": paragraphs_jsonl_sha256,
                 "paragraphs_jsonl_bytes": paragraphs_jsonl_bytes,
                 "source_count": len(acquired_sources),
+                "acquisition_summary": {
+                    "reused_local_count": reused_count,
+                    "downloaded_count": downloaded_count,
+                    "raw_sha256_verified_count": sum(
+                        1 for rec in acquired_sources if rec["verification_mode"] == "sha256"
+                    ),
+                    "canonical_text_sha256_verified_count": sum(
+                        1
+                        for rec in acquired_sources
+                        if rec["verification_mode"] == "canonical_text_sha256"
+                    ),
+                    "vatican_lt_raw_wrapper_drift_paths": vatican_lt_wrapper_drifted,
+                },
                 "verification_summary": verification_summary,
             },
             indent=2,

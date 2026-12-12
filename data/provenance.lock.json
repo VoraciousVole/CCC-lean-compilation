@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "edition": "1997 Editio Typica with 2018 CCC 2267 revision verified against vatican.va",
-  "generated_at_utc": "2026-12-12T00:24:21Z",
+  "generated_at_utc": "2026-12-12T00:36:56Z",
   "normalization_spec": {
     "primary_text_field": "node.textHtml",
     "unicode_form": "NFC",
@@ -75,7 +75,8 @@
       2830,
       2845,
       2854
-    ]
+    ],
+    "vatican_lt_verification_policy": "Verify extracted whitespace-collapsed NFC Latin text (canonical_text_sha256, stripping volatile Vatican header nav anchors) strictly against locked canonical_text_sha256 for vatican_lt/* (catechism_lt) while enforcing strict raw byte sha256 across all 380 byte-stable sources."
   },
   "normalized_output": {
     "rel_path": "data/normalized/paragraphs.jsonl",
@@ -89,7 +90,7 @@
       "url": "https://raw.githubusercontent.com/hjorthjort/catechism-core/aa1dfdf901cc05d513fa3322854cc9f06bfedb34/public/data/catechism-graph.json",
       "sha256": "387f6f0674011b89365b328e78d659bc8b68519494251cd845cff2f433e28594",
       "bytes": 7720912,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "primary_structured_corpus"
     },
     {
@@ -97,7 +98,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/_INDEX.HTM",
       "sha256": "92199edc96afdb8d76df6682fced3a2e631f786c2d171abfed49a3dc64e3e05d",
       "bytes": 38941,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_index"
     },
     {
@@ -105,23 +106,26 @@
       "url": "https://www.vatican.va/archive/catechism_lt/index_lt.htm",
       "sha256": "fb1067cfc34227c1eee2f9806aa05e468a323d6ef8eb9d79dbc79d48456487b2",
       "bytes": 71124,
-      "reused_local": true,
+      "verification_mode": "canonical_text_sha256",
+      "canonical_text_sha256": "25b9cb2acd8ddd315de1633ddca12b582749eb5dbb7acda3f40eaaa2c318166e",
       "role": "vatican_latin_index"
     },
     {
       "rel_path": "data/raw/vatican_lt/p3s2c2a7_lt.htm",
       "url": "https://www.vatican.va/archive/catechism_lt/p3s2c2a7_lt.htm",
-      "sha256": "8c383b5044149e60e8301a241a4a39e24d9b6a9b1031897b2d433dabc74159bd",
-      "bytes": 45614,
-      "reused_local": true,
+      "sha256": "0ba177d3cca0bb5172704e3e23f793ea2bc409a9ffd6b6c7c4a6504560a91e52",
+      "bytes": 45356,
+      "verification_mode": "canonical_text_sha256",
+      "canonical_text_sha256": "87ea4a28748e32c54eeeb57c2517003a20cfd12786a5b5e3fbdb75d5188cbbcd",
       "role": "vatican_latin_2436_witness"
     },
     {
       "rel_path": "data/raw/vatican_lt/p3s2c2a5_lt.htm",
       "url": "https://www.vatican.va/archive/catechism_lt/p3s2c2a5_lt.htm",
-      "sha256": "8d5f9d14cae3c414cf7584680e8dabb088fce408f250da45f274cb13698b1c80",
-      "bytes": 49562,
-      "reused_local": true,
+      "sha256": "186fda6b74d2a644a558cc5edf5e3a47c5abbb95ba4b65d278d855d3f459793e",
+      "bytes": 49304,
+      "verification_mode": "canonical_text_sha256",
+      "canonical_text_sha256": "6e54220810546122d5c153212d7b1ac164ef06697e60ffc75284c8f27407f766",
       "role": "vatican_latin_2267_witness"
     },
     {
@@ -129,7 +133,7 @@
       "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20180801_catechismo-penadimorte_en.html",
       "sha256": "fa5cea2c6e6ca13bb5a292abcb10598388963a8e1a0aaa7e46cbf93676df932c",
       "bytes": 8502,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "cdf_2018_rescriptum_en"
     },
     {
@@ -137,7 +141,7 @@
       "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20180801_catechismo-penadimorte_la.html",
       "sha256": "6078b43bd1024ce7b2d51789ccfdcee3b028402c8a4470f6347d79f93f5a058e",
       "bytes": 8594,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "cdf_2018_rescriptum_la"
     },
     {
@@ -145,7 +149,7 @@
       "url": "https://github.com/nossbigg/catechism-ccc-json/releases/download/v0.0.2/ccc.json",
       "sha256": "adf88ebe79be36ce56dc23554410fea1f5efe4d92d290d6d0634243bd9e030a7",
       "bytes": 2779722,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "1997_editio_typica_baseline"
     },
     {
@@ -153,7 +157,7 @@
       "url": "https://raw.githubusercontent.com/carteratate/body-of-christ/9618a33d71082d3886c2a8c1c8dd2986487a3c68/datapipeline/ingest/catechism_corrections.json",
       "sha256": "7fb9f90a4feb121bece7fc7139612b70e0d105f01402ea52df9709d98fd4e39d",
       "bytes": 294679,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "editorial_and_footnote_errata"
     },
     {
@@ -161,7 +165,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P1.HTM",
       "sha256": "3f900f95b590a5237fb5fac44627b07a52f6d6de0e95ff98bf2ec98302a2070e",
       "bytes": 3622,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -169,7 +173,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P2.HTM",
       "sha256": "48321247257c38887c8bf7ebe499ee69cd0a3a25c76f7c5980224590ebcb7127",
       "bytes": 5160,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -177,7 +181,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P3.HTM",
       "sha256": "4c38a508ae2a8cd8ff1d0f944498ed66e3136c03779d9be1dcf9926ef8ea34d5",
       "bytes": 7939,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -185,7 +189,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P4.HTM",
       "sha256": "8e9024e87a44755e31fd0148f15f9828e102abf0a10afd9b04a8420e8e0e62c7",
       "bytes": 4124,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -193,7 +197,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P5.HTM",
       "sha256": "57a01ed558f07473baa13dc08966feb28690f7e518850714aad1099d1888d8db",
       "bytes": 5318,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -201,7 +205,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P6.HTM",
       "sha256": "e3cf70949f6f431ad0935939d053c23d5b9765e35b83d0311ab23508a7e4eb91",
       "bytes": 4398,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -209,7 +213,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P7.HTM",
       "sha256": "4b8434bddc3a0632f3347e9ca1051bf28054ca39505f5e72be920c2338a750a8",
       "bytes": 5478,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -217,7 +221,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P8.HTM",
       "sha256": "8efeb065b22944644f65b050b21925b7cb8067e8bb32a72d405f1de04cc43ec4",
       "bytes": 3841,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -225,7 +229,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P9.HTM",
       "sha256": "f8410d6c89ac851a6573315817693b97742c8cc70791b7607e98a42d2f60193b",
       "bytes": 7562,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -233,7 +237,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__PA.HTM",
       "sha256": "6e854ce963ffd00ae653f4b8e05e60aa48435f7b7845f2d80d981099714e984d",
       "bytes": 7002,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -241,7 +245,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__PB.HTM",
       "sha256": "051db85b003fc43c799fa0d28e34e9a99a640ca350753ffa7f4d363ca184f6ee",
       "bytes": 6270,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -249,7 +253,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__PC.HTM",
       "sha256": "9c1934ea238e68114efdf18260e7318a910bf8453ca3d2e29c71a6149142f445",
       "bytes": 6058,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -257,7 +261,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__PD.HTM",
       "sha256": "f8b2a659378b13fbd8498c8eb57efc11b14b2b79ba1e69ad6d49214958f7621b",
       "bytes": 4581,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -265,7 +269,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__PE.HTM",
       "sha256": "5b0e684fd100025bedd077bad37afed52a6cb3e3f4e7d6f41797e24638531a37",
       "bytes": 3966,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -273,7 +277,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__PF.HTM",
       "sha256": "1cda39c81f03f56ce7dbfdd3620ea7cf261dc232081158c2d10fea863aba1d5b",
       "bytes": 5993,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -281,7 +285,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__PG.HTM",
       "sha256": "83fac8941c8c9463f6aa75fa84e5193ba635411be3bc7564dca32368a290e395",
       "bytes": 11902,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -289,7 +293,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__PH.HTM",
       "sha256": "63d101804898e24469ee81663d782eb8c12ff5e2e774db651b01887b8a272bac",
       "bytes": 6936,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -297,7 +301,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__PI.HTM",
       "sha256": "b943b212e8fada294bbc492bc3344fcd18d2e2f1c560c0d10eaa4c3fce506fb4",
       "bytes": 4766,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -305,7 +309,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__PJ.HTM",
       "sha256": "eba5b5fafd76f29dddd95b52820a07856ecece63b2f4905cc4dbb883f9f947f7",
       "bytes": 4390,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -313,7 +317,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__PK.HTM",
       "sha256": "a8c1e4e3853a7b0ba327c993c649a00bd14055b219b85cceeef9a1c6ff39edcb",
       "bytes": 7614,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -321,7 +325,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__PL.HTM",
       "sha256": "fce8b349ba3c36e6a548be2fe4f1bc26347c53e63c54033701d508cd790dc3a3",
       "bytes": 6652,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -329,7 +333,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__PM.HTM",
       "sha256": "d28922d66b212f0675e976bc5c31d31fde8113fe49dad19ca93022c908f906a6",
       "bytes": 12341,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -337,7 +341,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__PN.HTM",
       "sha256": "4a470821147490d428251d655fe556b8b4b89f8b77c0a1905c9df5575045acee",
       "bytes": 4555,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -345,7 +349,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__PO.HTM",
       "sha256": "a03748ca6e78b6b609c0367f439c51ca9a2a7e721c82f6d468c0460bbeb0c56a",
       "bytes": 6183,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -353,7 +357,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__PP.HTM",
       "sha256": "7b580ddb9063961b3fa02434576ceeda85d22b9e83cd856e4929c9b12874f9ad",
       "bytes": 6412,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -361,7 +365,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__PQ.HTM",
       "sha256": "cfae421a952779db54b895b22820f1cfcbd19852508f25638d9fbc02996fa0db",
       "bytes": 11472,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -369,7 +373,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__PR.HTM",
       "sha256": "1157241c1d06bd4de486427b49f04ee6a7ed5eb97f9ef85e5585d813b9e590d4",
       "bytes": 13526,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -377,7 +381,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__PS.HTM",
       "sha256": "ef0f1373fea5607b949ac5c3ab602d0b024ee76bd9ee478fc6d7fabe12559dc2",
       "bytes": 5215,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -385,7 +389,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__PT.HTM",
       "sha256": "b1e0ecb1151ab5aa332750ba5f2da6ae7ce430a21e8483376c83809b28979ee6",
       "bytes": 5342,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -393,7 +397,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__PU.HTM",
       "sha256": "0649d68761997e694c35460e5c8b483557b870e60c3b93d0d3b4a70fa7b03363",
       "bytes": 4383,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -401,7 +405,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__PV.HTM",
       "sha256": "7b60dcfabf72a1f8959cc8e09e54eae4e20ad45c9dceec42bec1e25c25583fa3",
       "bytes": 8403,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -409,7 +413,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__PW.HTM",
       "sha256": "8d55b0809fb06219c7c21b6767f522e1a6baf16e4739d9a96842fbdc1a1a5550",
       "bytes": 6846,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -417,7 +421,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__PX.HTM",
       "sha256": "6583a07e3d02fdd83e0b31392a2e2af12ffb6c97ea88d81ff3a624a33fb018e8",
       "bytes": 17574,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -425,7 +429,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__PY.HTM",
       "sha256": "dbf51fc66a76251e78bb14ac99128bfa111172ece614a43a9471ecbf89842715",
       "bytes": 4361,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -433,7 +437,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__PZ.HTM",
       "sha256": "8d9580f5118a873fa755a8f799b65f05700b1087097491922db496446743e7f0",
       "bytes": 4891,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -441,7 +445,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P10.HTM",
       "sha256": "7c0b747244132d693d5b60c5b712ffae73564d020ac48a5b65cbc0afa277ab33",
       "bytes": 4739,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -449,7 +453,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P11.HTM",
       "sha256": "d0eac17a738bf159180866215364b1dde92625380c1d622db2fd55c7d1e30a6b",
       "bytes": 6074,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -457,7 +461,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P12.HTM",
       "sha256": "90096fc0498959903837acbd174c81a056add29ea19ed69fbba035e1e02a2093",
       "bytes": 5296,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -465,7 +469,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P13.HTM",
       "sha256": "818d292728796751a283647f3bd724d993c0e798e3e4ddfda347a0082a2630e8",
       "bytes": 5399,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -473,7 +477,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P14.HTM",
       "sha256": "c01cbbb3508aaa0926def37b6324ff08c225fba0aa1a95f5d44f1a8c13c6a82b",
       "bytes": 11737,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -481,7 +485,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P15.HTM",
       "sha256": "1b49dfe783530385a7b9ac0a99c41b88061f9d9e00c65adbbec6948211b3404e",
       "bytes": 3711,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -489,7 +493,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P16.HTM",
       "sha256": "b79244f662932303e7f029fe4f0563c1a691a5fb3b085bf74fd89110e352e726",
       "bytes": 28773,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -497,7 +501,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P17.HTM",
       "sha256": "29d09478dff05322d64ac8c853933a7792d0eaabd58cf6ae88242daee0b265eb",
       "bytes": 34685,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -505,7 +509,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P18.HTM",
       "sha256": "b2299805d46e8d88c583994f7e8e727bee5dc6776c8645972ea81968ffae53bc",
       "bytes": 10792,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -513,7 +517,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P19.HTM",
       "sha256": "9dcfd7549ffd38b59e9e722e6136e5def1e1c4e40f1f03bbbde106ef006910a3",
       "bytes": 45186,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -521,7 +525,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P1A.HTM",
       "sha256": "f5d0972215f47a1bc22e768aa4e51f454db80f32dcbc4e3dd52b4a40ae5254d3",
       "bytes": 22605,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -529,7 +533,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P1B.HTM",
       "sha256": "6a5aa2f8030a0e1b4f12e9394fe9842c22d4b8b2359ab46b773cae83bab3669c",
       "bytes": 24793,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -537,7 +541,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P1C.HTM",
       "sha256": "3ce4c15f4bdb2cccf0dd788c1ddbe25a7eee2b8c1b35ecb60aa07d509b30c153",
       "bytes": 33151,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -545,7 +549,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P1D.HTM",
       "sha256": "278c5a30c5e31dd150e080dfae0429a5bd3306c38e8e70e024a9927494c0dcb0",
       "bytes": 11157,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -553,7 +557,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P1E.HTM",
       "sha256": "4bd20a40d0d5c8b639768a055e9a44a4a99c25f87eca1230c2ef082bf3f2f5bf",
       "bytes": 8530,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -561,7 +565,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P1F.HTM",
       "sha256": "1e866644ee466c3d9ee1519af9efb28a60f3780c6bd666aa15526de647d903da",
       "bytes": 9854,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -569,7 +573,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P1G.HTM",
       "sha256": "7db6310dce4ebd5a41497c3e624d6e1bd9b748ebb286466c7741070ed9d00bd2",
       "bytes": 9617,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -577,7 +581,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P1H.HTM",
       "sha256": "35968f3132b88d4b16a77bb4a35a70778bc17d411c9bc14ca87adfae77321dea",
       "bytes": 8237,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -585,7 +589,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P1I.HTM",
       "sha256": "1a19a2b5d67cc06a8bba00c28b586ff6fded756356cb3da5a8749ee77eb64bc7",
       "bytes": 4677,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -593,7 +597,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P1J.HTM",
       "sha256": "bdc270ea44753fdd370af44411d4e632bd4d4666d68aa517bf72d3a2dd4280d1",
       "bytes": 29394,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -601,7 +605,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P1K.HTM",
       "sha256": "922e7da348856f0fd3cfe707203b9905e1cd9d5f9c7a754fd33c74647c7f3ae0",
       "bytes": 29247,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -609,7 +613,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P1L.HTM",
       "sha256": "bf2601074ef0b6b7a754cc28535cad9bc80034d009270e6c448fd86bf3a2f0da",
       "bytes": 66855,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -617,7 +621,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P1M.HTM",
       "sha256": "d0daf8ab71d3516fd9672b5b3502535f4c22be0123682740284510b8e1574167",
       "bytes": 5280,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -625,7 +629,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P1N.HTM",
       "sha256": "754db478f7fb7087000876466297f50d9ab36f2a9df9574e533accf319a7d836",
       "bytes": 28226,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -633,7 +637,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P1O.HTM",
       "sha256": "6b6ac0afc23ee42dd6ec70b0a26b2135b428efe98c7c8cff47c2f9523b32146d",
       "bytes": 39068,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -641,7 +645,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P1P.HTM",
       "sha256": "f73a8f7ebd976950dd4d310ea77a044c6d3f457b9be5aded89cad02e01ffbcab",
       "bytes": 10630,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -649,7 +653,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P1Q.HTM",
       "sha256": "f110527d3706377dd14c11f8587615e9958f9a385db09da4d8a977b4045c079a",
       "bytes": 4382,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -657,7 +661,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P1R.HTM",
       "sha256": "927eb5c2c7b4a9b270130ecb3e58a24b8c3bc1d9291ff8ee6f81cdd433911e02",
       "bytes": 9606,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -665,7 +669,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P1S.HTM",
       "sha256": "c59c4905f0fb7fc49200c8b6eeac439d5a16b9bcddbed5c93fa806907431aee5",
       "bytes": 26059,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -673,7 +677,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P1T.HTM",
       "sha256": "2bbce2fcf2f0017f50428dc80d1e4283e092b6f63c77d9a91c7cf2702d4a3f1f",
       "bytes": 10645,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -681,7 +685,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P1U.HTM",
       "sha256": "45a20d4c2ab08272b12eb09ae05d4b0b81a95885129cedcd63f5a113fbb31d9f",
       "bytes": 4137,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -689,7 +693,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P1V.HTM",
       "sha256": "c8bfacff7c1250cf681d9955d1fa4b37bc24b7cdf30ce968d35018f1413a0e08",
       "bytes": 16748,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -697,7 +701,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P1W.HTM",
       "sha256": "1d2d0ded0c700a87e17a83c382e3c63967922ff3d83b6a0f9f54da08a355ab59",
       "bytes": 6307,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -705,7 +709,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P1X.HTM",
       "sha256": "0567bb97803fc269dfbf9e210d640e76e5595a5041b6a8b1da2c887134761c9b",
       "bytes": 4212,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -713,7 +717,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P1Y.HTM",
       "sha256": "5dd07bc38ce26a4c5fb27f619a0439b80e6193902b7df1b5b657f2fcfcc50d61",
       "bytes": 7628,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -721,7 +725,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P1Z.HTM",
       "sha256": "3761a50baa4b1cfbcbe75664846df75512537142163b085b14a712f8d5fca5ab",
       "bytes": 5433,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -729,7 +733,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P20.HTM",
       "sha256": "305e0e1e68979c094c0b7442eed4247d457a64434b0f0659e10d775a1ff69024",
       "bytes": 6528,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -737,7 +741,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P21.HTM",
       "sha256": "64c449df10d69e061b2559a19bb998cc91f9b2d3769cb3d208a805b33a263499",
       "bytes": 20534,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -745,7 +749,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P22.HTM",
       "sha256": "7964ca4f884551035613662679a179aad4e0941686ec380e7514594495387577",
       "bytes": 17801,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -753,7 +757,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P23.HTM",
       "sha256": "7dbd841235e032a6defb6e4a7bed6dfcf55cc7a99d0213ecc4298df9de8facbf",
       "bytes": 16780,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -761,7 +765,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P24.HTM",
       "sha256": "06436ec531720cd976cb3aeb5e6c2dc45e1c5ae18ee369551324263a6f90fcf7",
       "bytes": 11531,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -769,7 +773,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P25.HTM",
       "sha256": "55d728c1bd98c2de02565e59db35b8fca62cb25e10e8f2ed59f5769f3a37d777",
       "bytes": 4646,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -777,7 +781,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P26.HTM",
       "sha256": "b9f8ffc75aaf65f50f434320161f923bc07ee007695c0026146736be14a2a49f",
       "bytes": 5795,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -785,7 +789,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P27.HTM",
       "sha256": "60f073b542ed00b41296ed5cbbd6dad7b4b231baeb976e07dc6e9aed675b5715",
       "bytes": 34426,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -793,7 +797,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P28.HTM",
       "sha256": "e12bdc56ede385aab2f1a6062a783f8e4d68fa4dbe197b341b8e26043e5e83f3",
       "bytes": 31757,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -801,7 +805,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P29.HTM",
       "sha256": "aa5bbc4681271966fd8b2fa51ff9c5a32b09f2fc477b198aca64ef0762dff5f7",
       "bytes": 67303,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -809,7 +813,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P2A.HTM",
       "sha256": "92bc5ec0ffd2c31a272451ad7faa0948d7736ff46fc75adf0d48ab75c333392a",
       "bytes": 58617,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -817,7 +821,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P2B.HTM",
       "sha256": "2aa6f9ebf5e634580a8f8e9a316db3ee66b194160801b72d77c17d9f7e81def4",
       "bytes": 16478,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -825,7 +829,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P2C.HTM",
       "sha256": "779e21c8cef55b17d8dca479303e63d7d10acfd17aa39712c94590413e6aa0a6",
       "bytes": 14855,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -833,7 +837,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P2D.HTM",
       "sha256": "6c4362b339fc63f74ca477cfb77584685e3b6fdc20f18dc00ba58db06a716a8f",
       "bytes": 4242,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -841,7 +845,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P2E.HTM",
       "sha256": "b8636a8116cc62d8825981ad8c3f158688952fc6ce05df0af5eca532696df217",
       "bytes": 6390,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -849,7 +853,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P2F.HTM",
       "sha256": "3391acb62e05cac5a1640590de8420a2e96124fd91ac407682d23cf97a8bef3f",
       "bytes": 8011,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -857,7 +861,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P2G.HTM",
       "sha256": "14688c9e9e5941d86fee12e9dcee5fd4268f0dd800a00c4073a105861d4fc7ab",
       "bytes": 6360,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -865,7 +869,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P2H.HTM",
       "sha256": "13e037bf0c471f25319374776fef33808fb69e05420971d654935446426bd02e",
       "bytes": 15350,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -873,7 +877,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P2I.HTM",
       "sha256": "1d66d75058f76827087f360c74d59abaaf56b391ebe2c8c0b64b90a6011b4a9f",
       "bytes": 14799,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -881,7 +885,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P2J.HTM",
       "sha256": "9a626776de101cd1d1150c85921915de83d36ae35023f40d34f8d2bebbee3f33",
       "bytes": 4782,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -889,7 +893,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P2K.HTM",
       "sha256": "fcbbbae70817968bb75692b4888141fff5abaed735a61214fbf6430f72edcd68",
       "bytes": 5309,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -897,7 +901,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P2L.HTM",
       "sha256": "68138f95e2e54986c3f06fd99f1a9dfe76ef532544b84c8cb3289b2897ef2187",
       "bytes": 5858,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -905,7 +909,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P2M.HTM",
       "sha256": "db8b9127cd913b6bf97401abc61a37e0a927f3e4984eb88838e3f5eacfd05710",
       "bytes": 8553,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -913,7 +917,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P2N.HTM",
       "sha256": "b8fdc86cb447e50e5f5b13aba5e3e5d2a985705228183644a42fb84d23aac7ff",
       "bytes": 6775,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -921,7 +925,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P2O.HTM",
       "sha256": "166458731daaf202c4c65c1918929fc8c56ab0a8a584325d6335bcb177295955",
       "bytes": 9157,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -929,7 +933,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P2P.HTM",
       "sha256": "c33069d86f5f4e73ee8c746758488741083e0731370ecbf08c3f5b8c8509aa33",
       "bytes": 7816,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -937,7 +941,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P2Q.HTM",
       "sha256": "cd99dee199b9b3ffd6c9e3bd728702e4d8741391795eaf2957ea2bb33bdec845",
       "bytes": 10894,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -945,7 +949,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P2R.HTM",
       "sha256": "98ad47cd0ce596827281cadedd9d1f8de397569213778f9e633818dd3ed0bce6",
       "bytes": 6347,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -953,7 +957,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P2S.HTM",
       "sha256": "e947a0c4f18a4722ef6e6b3a9d52991c8c1925bdf090c583c902a9b97ae9977b",
       "bytes": 6946,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -961,7 +965,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P2T.HTM",
       "sha256": "1ba00a3231f65d7ba5a74b0ad27ca138ab453d4527d0a5d0e528f775f9757348",
       "bytes": 12158,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -969,7 +973,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P2U.HTM",
       "sha256": "e2c2a7573f80e41737ebc1cfee3aa1131438a577fdb69df8d1ebb9fba0ed6a5b",
       "bytes": 4571,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -977,7 +981,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P2V.HTM",
       "sha256": "2279b6f0a888bd76f0d9eb2ca921fa821a76ea537f9603adde7f9397850d8706",
       "bytes": 7983,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -985,7 +989,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P2W.HTM",
       "sha256": "e3b1111d2d8cb08a07fc3919645f9e0d737390263007a9af193a56615a399c7d",
       "bytes": 9104,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -993,7 +997,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P2X.HTM",
       "sha256": "5872ff65f2818cb7e36d5d2fb520a31864d1abcc14a5693011aa6e48c519f180",
       "bytes": 17682,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1001,7 +1005,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P2Y.HTM",
       "sha256": "f794e879d799f1a2f3ca3220cf5944dd000f5a46a367a806a15acf5e73417b2b",
       "bytes": 4460,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1009,7 +1013,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P2Z.HTM",
       "sha256": "09f75ed1f1b590ca55a03f3a0d7614c0b7d6b822d4619cf390860d1d1294bace",
       "bytes": 4437,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1017,7 +1021,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P30.HTM",
       "sha256": "d1e81b64fd6372c06056f73ae2dbf6b12a161ceede27d5b051fdc0ee7ab663de",
       "bytes": 5138,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1025,7 +1029,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P31.HTM",
       "sha256": "9070967d7e70c00483a3be00d881c0ede1a1443ff9f87920c9c6bf61b6242ce9",
       "bytes": 7912,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1033,7 +1037,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P32.HTM",
       "sha256": "698037bb4c8cd1cf6e820aa382f8ae0e817b7b5ef013c5d6a862cf9331618ea9",
       "bytes": 6988,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1041,7 +1045,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P33.HTM",
       "sha256": "8a32d2af341fee8d7d0f9c9add98b67b45b005c9700850dc5098bde7ebcc0cf4",
       "bytes": 6385,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1049,7 +1053,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P34.HTM",
       "sha256": "1cd1e49ccc5eaf693b95495234905139333b5cd2aaabbac02b1ff8aa48510afa",
       "bytes": 5720,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1057,7 +1061,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P35.HTM",
       "sha256": "c28023433c50fea12a12b53f0ecd05787225aa9f031d2cd378ee6de6a3bbb948",
       "bytes": 4528,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1065,7 +1069,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P36.HTM",
       "sha256": "e454cd06692dd808df00804c23804daaf737ffa99e105dee80b54dfcb4670e23",
       "bytes": 3993,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1073,7 +1077,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P37.HTM",
       "sha256": "a8602e34a405d53bdf95949d4771b94249b04e9aade09b5ea917997895de1730",
       "bytes": 11692,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1081,7 +1085,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P38.HTM",
       "sha256": "3b609135318fa5d5f41f73cb8ac25213b75cee2540839c9f6534d5cf50e90522",
       "bytes": 17398,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1089,7 +1093,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P39.HTM",
       "sha256": "078d5210f25742d193d7f9e68d1e22df89df52e2b020f155e5a6af16a50aae96",
       "bytes": 17664,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1097,7 +1101,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P3A.HTM",
       "sha256": "cb7edde5e80160b16ba1b59ac728e240aa528251439d5471da4ad9348b296b15",
       "bytes": 10021,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1105,7 +1109,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P3B.HTM",
       "sha256": "38bcaaf3f7dc2a89cbcf7e89cfbd76ac0691c8b88fd2cd6b907c7254eb22154c",
       "bytes": 8032,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1113,7 +1117,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P3C.HTM",
       "sha256": "f7bd3304cd7664cc6e0d5cfc09ac1b0d559931026866c876c821d907440a0aef",
       "bytes": 9086,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1121,7 +1125,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P3D.HTM",
       "sha256": "4a2754181d3c2806d7ce724e955d06bcb32ffe239de3ad3ee150f8e93a6abf55",
       "bytes": 4233,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1129,7 +1133,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P3E.HTM",
       "sha256": "f4b737af884dc1e3a007930289eabe4d92f564ca30afb5e7470a49f5e32daadb",
       "bytes": 4620,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1137,7 +1141,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P3F.HTM",
       "sha256": "20effa1f6b91200750a5a1f903ad6060876bc697d0f5ee691ac247e895932020",
       "bytes": 4188,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1145,7 +1149,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P3G.HTM",
       "sha256": "9364e0f98fcb84a296f3b35bf816e8738c7f3a7eca7362240425c2695b946cef",
       "bytes": 4308,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1153,7 +1157,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P3H.HTM",
       "sha256": "e90aaf067e7b0432e122eb9f4dfc0928d9c6c2d67f4be2e8840264255932c847",
       "bytes": 6202,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1161,7 +1165,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P3I.HTM",
       "sha256": "1ee9fb6f0fe291eb2423aea95d85489e3dfb4629263caff74a8212fe80c2bdb4",
       "bytes": 14396,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1169,7 +1173,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P3J.HTM",
       "sha256": "779eb8119fa2bab86f4e1198603d635647600ad449fac2f483a70c9edb38c7da",
       "bytes": 13212,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1177,7 +1181,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P3K.HTM",
       "sha256": "f5951e947dc69036afd16ce81b09046ac7d8dd05fe65f3027888cadc60118cb0",
       "bytes": 9669,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1185,7 +1189,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P3L.HTM",
       "sha256": "c7c7c4e9c43e73898cb14f0a75603e583a401949bdf67bec243ec00bbd976f85",
       "bytes": 4277,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1193,7 +1197,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P3M.HTM",
       "sha256": "05baf4746762a676aacf87c2522106ffadcb2107ea10e386428954dbf522549a",
       "bytes": 6945,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1201,7 +1205,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P3N.HTM",
       "sha256": "d84dadeb43a01b0d6a68942f82a5b46106b4b931b301e6a79bd882a8720aa1d0",
       "bytes": 14525,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1209,7 +1213,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P3O.HTM",
       "sha256": "3d539033b0d6249b9580b0d27ea323e15250cf65e4e86d45c5ff898e944f5625",
       "bytes": 6432,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1217,7 +1221,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P3P.HTM",
       "sha256": "0afba670a84da72291feb5d41c487ed85261ba7517b8ea049c7a1ca253897944",
       "bytes": 4427,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1225,7 +1229,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P3Q.HTM",
       "sha256": "b27547a333f40fe053c601aa2922d0cbbc3dd07e01df0f5534b58afb41143f4d",
       "bytes": 10307,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1233,7 +1237,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P3R.HTM",
       "sha256": "0429f49c48767944fbc764d7ae7ad1f874a4036fe0291adcfdf0dd21048658ab",
       "bytes": 11791,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1241,7 +1245,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P3S.HTM",
       "sha256": "4f477ede7f7e0df3efa7991b0db808074fb896b13cee638f71227ff098712b52",
       "bytes": 6562,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1249,7 +1253,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P3T.HTM",
       "sha256": "57e87f0a6c567bfbe65e7521e0a733edde7ea6902766db6fef97416ba066174a",
       "bytes": 7529,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1257,7 +1261,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P3U.HTM",
       "sha256": "7b114709eced89d46bd91adbddc17f64167b454eb4d87717699d38297e5ced08",
       "bytes": 6060,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1265,7 +1269,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P3V.HTM",
       "sha256": "bf5c664b964a140970406db69b1e9e7911fda0005cff5efb668295e2c4a802f1",
       "bytes": 6142,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1273,7 +1277,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P3W.HTM",
       "sha256": "5680a316da1c764ecf06f2f60dad938bb23e82c3d01ef0eaa76342397b2d6815",
       "bytes": 4411,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1281,7 +1285,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P3X.HTM",
       "sha256": "3fda3a02e94b7e17afe762786ad743013b96365672105639be63fa9a25360ec7",
       "bytes": 5686,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1289,7 +1293,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P3Y.HTM",
       "sha256": "0ecc386fc6390e74bbcf94b9d44a4b742e9ec2d582c6e99135c216e5836683d1",
       "bytes": 8957,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1297,7 +1301,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P3Z.HTM",
       "sha256": "92a7fc5817f07a57497486929564601b2d053c7ead35ad84f9006b539b4793e4",
       "bytes": 14037,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1305,7 +1309,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P40.HTM",
       "sha256": "1e185c256a164b44cbba8441f79cb20124c3510d169293d6392c58faf4605bd2",
       "bytes": 13981,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1313,7 +1317,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P41.HTM",
       "sha256": "18ec5363c123e885b43e037fd3723a2d3af20cc1be8a9d76e9b78a1491c44c7e",
       "bytes": 27008,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1321,7 +1325,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P42.HTM",
       "sha256": "bfd2c61e0c3b8257bcf06049c0dd6b2a8bdb3c06c0a8165d85a48666d53d8973",
       "bytes": 22122,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1329,7 +1333,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P43.HTM",
       "sha256": "f0aae160a453d41419d11ae8f4645302c246bd9d280d1cb8a94a10db1b80f108",
       "bytes": 7431,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1337,7 +1341,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P44.HTM",
       "sha256": "3565aadf4d5e72b9456be859eb71bdb9d0da76516a8be8f3c3bded6664783310",
       "bytes": 8069,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1345,7 +1349,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P45.HTM",
       "sha256": "e98864a945dbcb9cab34179a420be8906699d06e4fad422a59f5e2f08dfb18f1",
       "bytes": 4602,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1353,7 +1357,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P46.HTM",
       "sha256": "9aaf01769e219a310e9547f2511e95610f1a7389d3dd00dcc5a7740fd8c7261e",
       "bytes": 3889,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1361,7 +1365,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P47.HTM",
       "sha256": "8c74834026cdffc5938576495036005e13793e98c63196cacaab795e58763024",
       "bytes": 5319,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1369,7 +1373,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P48.HTM",
       "sha256": "2bd5f03ad30ea0bb075f494f3ea70247856c8a02b939d02ef12f7f3cb22f251a",
       "bytes": 6314,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1377,7 +1381,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P49.HTM",
       "sha256": "6ca30f7e80ac89d7446e409ec85f838aa9b00c26f71edfa7f705c6f547824412",
       "bytes": 6534,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1385,7 +1389,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P4A.HTM",
       "sha256": "65671180e8230979af159fc6bb406623866f4b92f19bc91c28dbb210c6146a1e",
       "bytes": 6981,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1393,7 +1397,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P4B.HTM",
       "sha256": "c9e64c407aa01979643e832059de67b83a1807ae2df657d475901ebdc0f4f1a4",
       "bytes": 8171,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1401,7 +1405,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P4C.HTM",
       "sha256": "5c1ab18781fe1600654d9bafe1496a134a454b6f5858557b23365ce2f291455c",
       "bytes": 12240,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1409,7 +1413,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P4D.HTM",
       "sha256": "362aa8bd05457f2c75de2368b3a42d80d4d5d7e4aa3001f9937d958e6675e3e1",
       "bytes": 14097,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1417,7 +1421,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P4E.HTM",
       "sha256": "bbce86560b5ea69b76222191ecedc9430a2fe13fbd3ea5730fa6fb5b82fb2fd4",
       "bytes": 8443,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1425,7 +1429,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P4F.HTM",
       "sha256": "c71d38da6fdabbfba4215e08f12827be2154c94b97b7fc06207e1c0323475c10",
       "bytes": 7407,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1433,7 +1437,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P4G.HTM",
       "sha256": "c56981a741b6afa22672910dbbbe0f017f9436bf91326b966e478c66d10a52d3",
       "bytes": 10740,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1441,7 +1445,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P4H.HTM",
       "sha256": "0dfa93b7d0387a85342d3ad31dcb2dc42670adf25a3dea26d1a81bc9d2595ecf",
       "bytes": 8403,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1449,7 +1453,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P4I.HTM",
       "sha256": "1580c6a0df58a760826a1a68c145001cb58b3c09249be8197b2b0fc44689adaf",
       "bytes": 7593,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1457,7 +1461,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P4J.HTM",
       "sha256": "5b7f2858b6bb13c061f9f2042f2b72a04b7e6e3d5ae027ca9f5dab639c8ffb71",
       "bytes": 3945,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1465,7 +1469,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P4K.HTM",
       "sha256": "3bbbd7e1ff1f70c440084bad63600b7a9e26ef76475e075bb327f21664e688e1",
       "bytes": 17359,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1473,7 +1477,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P4L.HTM",
       "sha256": "76014c376c1fe19f131e956730729ba2ad62a2d963a6b8b75a82ec242f6e0dfb",
       "bytes": 5413,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1481,7 +1485,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P4M.HTM",
       "sha256": "f43172d528c619c82b684fc3ae8601c60da9a64466c54ae627f8f9dc20ca0e22",
       "bytes": 5458,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1489,7 +1493,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P4N.HTM",
       "sha256": "faf833453765ffeac55e909bdd7ca2fe0abf719b3b7e5cbbf4c2a58b986a54a4",
       "bytes": 7204,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1497,7 +1501,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P4O.HTM",
       "sha256": "02b759a027a2c300f149cf02c0b80c264b60589feb7651b5235576717f238679",
       "bytes": 4961,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1505,7 +1509,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P4P.HTM",
       "sha256": "8d4622649908193a9ba5a152bfeda5d2dc8499a9c25e99d5916f272f0707a765",
       "bytes": 5651,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1513,7 +1517,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P4Q.HTM",
       "sha256": "ae1e344587487bfc532afd9a7c2eb9be109d5ba670cf1cf9129b1d7dff439fb7",
       "bytes": 5017,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1521,7 +1525,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P4R.HTM",
       "sha256": "4dc02a11149f576705a412a8c719fb58a21024601e802099bcd54f7d87e21564",
       "bytes": 3858,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1529,7 +1533,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P4S.HTM",
       "sha256": "e99c8addff4f762a0754e4db55b1dd9346d6443f28129a0e25c250dfef41ca8d",
       "bytes": 5318,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1537,7 +1541,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P4T.HTM",
       "sha256": "9b55359ddf7f2cf5d7c7d9070a4f5ae0f8c4c5bbe578b82ab770a948e13f146e",
       "bytes": 19083,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1545,7 +1549,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P4U.HTM",
       "sha256": "5dfc906df80065f6ce6b0eab3848dc2923d337be36672d8c35349b77782263a8",
       "bytes": 20087,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1553,7 +1557,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P4V.HTM",
       "sha256": "a5bf65550487712b67d270be21c3ef9725d2a9c488b6ab3df69180378c49c00d",
       "bytes": 5866,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1561,7 +1565,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P4W.HTM",
       "sha256": "0bf03f51d2b229dcf170f2704cabb5eb3d27ef6e6863b3622be8115b9a18de67",
       "bytes": 5351,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1569,7 +1573,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P4X.HTM",
       "sha256": "97a9ee7ce0adc809f4257436a2ff0dc7e3e0f3790fdd36e9e4ac8bc5a90acf13",
       "bytes": 7470,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1577,7 +1581,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P4Y.HTM",
       "sha256": "c8261a4f59698e99a66ca93b638531b51cbfa43c150ae85c4af7bf8f19b56ae5",
       "bytes": 12859,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1585,7 +1589,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P4Z.HTM",
       "sha256": "01aee351b8b66c0aff0e7f0f56f9e296a47f46be4bd5e30b27ba578387e12ce1",
       "bytes": 7738,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1593,7 +1597,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P50.HTM",
       "sha256": "c0fe139c0b885cd14ff374e3075fe32e4e26d462406f83c536ccbfa0376c4552",
       "bytes": 3946,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1601,7 +1605,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P51.HTM",
       "sha256": "39b44d6fe6b5e1b5e6e17a04beeae3739d14c4a24ac955c9979871775f787891",
       "bytes": 21526,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1609,7 +1613,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P52.HTM",
       "sha256": "889fb4b0cbf3dea8e2d5ad36eed4f4cd00860bd5de091b29accb6174944524cd",
       "bytes": 6506,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1617,7 +1621,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P53.HTM",
       "sha256": "1f119380458f031a202b4d2e9346872efe176189e5f3555d4caf54e26fc46d4a",
       "bytes": 13108,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1625,7 +1629,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P54.HTM",
       "sha256": "f69c83638b2c2d4a41b6f47885524bc5609f56ff35c8dbe46f868e003e7018ff",
       "bytes": 8486,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1633,7 +1637,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P55.HTM",
       "sha256": "3b544114d72f3a4e30e538fce3babfb5c816b849292594f4136183fc5cfd42d2",
       "bytes": 13342,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1641,7 +1645,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P56.HTM",
       "sha256": "117082255c16e9ff39d6720ed9ec2130290ec5d135c41fe22015cb77d71ee7cb",
       "bytes": 7306,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1649,7 +1653,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P57.HTM",
       "sha256": "fd500c9d0e9f6ee267d128521ea57b69105d4c7804940723dfbb2843bb28c47f",
       "bytes": 6196,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1657,7 +1661,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P58.HTM",
       "sha256": "2fb2fd2390d93cd4b44df57bf80fe15c93587e79599f27c2f1b1a6651eb22c96",
       "bytes": 12441,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1665,7 +1669,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P59.HTM",
       "sha256": "1e0cfdd0bf78b07bcf4e05f391e6ad43dc4c1b0dc7b7cacbb4f4012b56ad2bb5",
       "bytes": 4175,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1673,7 +1677,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P5A.HTM",
       "sha256": "224c00c6ebfcd5d1d04187651558874d25a0b6d97749ff2f457c174874db18d6",
       "bytes": 3845,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1681,7 +1685,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P5B.HTM",
       "sha256": "203827079a4192f2d5fc128ac53875a4e23d1dee3c2a14c959834a753664b582",
       "bytes": 5085,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1689,7 +1693,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P5C.HTM",
       "sha256": "dd14611cf38ea069ddaf61c065aed38554b0f6405697829fac2c3e93c8625522",
       "bytes": 8912,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1697,7 +1701,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P5D.HTM",
       "sha256": "63f5f922f2a60a0de252694a1e7ec3eb08bb130d9603b26e17e1457d26c94fad",
       "bytes": 13456,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1705,7 +1709,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P5E.HTM",
       "sha256": "dd359909db7292b296745df98df9dc666b2b881e9c95ff046b2d54e4b6eda304",
       "bytes": 3207,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1713,7 +1717,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P5F.HTM",
       "sha256": "d143fbe706ce351a71eeb323d6b18db79a75bffeef6390e52e45c8583acd0835",
       "bytes": 4221,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1721,7 +1725,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P5G.HTM",
       "sha256": "49e49d93f04a74da25f9f818d3c83287cca64c8a8ce2f8a13d339ce960d9daed",
       "bytes": 8136,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1729,7 +1733,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P5H.HTM",
       "sha256": "299c71ff0900322c50ec7e356767079df5ff3487a3d8b1792c2994631457ad25",
       "bytes": 4594,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1737,7 +1741,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P5I.HTM",
       "sha256": "69ee8fce9f1977d0861b062298aa32f02f3bc209f0a69cb8dc77c7ec5dd8e472",
       "bytes": 5380,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1745,7 +1749,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P5J.HTM",
       "sha256": "4023ca1dd56c32e4ab0a2f522c006a963dcf6b5c0f0659961580dbb05f44a116",
       "bytes": 5131,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1753,7 +1757,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P5K.HTM",
       "sha256": "3dfc23b22b11bd1579a0de3646160b5cb443f456efc7a2afd5dba4c361361110",
       "bytes": 8629,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1761,7 +1765,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P5L.HTM",
       "sha256": "360e6c4c17555094fa003a2f672179a6366691cc20cbce25446318bd0c9e708d",
       "bytes": 4335,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1769,7 +1773,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P5M.HTM",
       "sha256": "7db90258c2cd1295c920aaf06e24d787cd85a8fe8b747a528ee62778b1728dea",
       "bytes": 4179,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1777,7 +1781,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P5N.HTM",
       "sha256": "791a7431c549930edc16eaec36e24cf7ab5a9067fdd19bca71eb25ed7ef011c3",
       "bytes": 7398,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1785,7 +1789,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P5O.HTM",
       "sha256": "c1a56b8094e96e80a40559cd746610c1c9dd887dba6ac50e87ce9daab627a456",
       "bytes": 7509,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1793,7 +1797,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P5P.HTM",
       "sha256": "0533f18fad3ced02560858015c4b534a5b391c8e45a6b16cd6a4c44006610e53",
       "bytes": 4648,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1801,7 +1805,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P5Q.HTM",
       "sha256": "982674ab21ac2e31f67d97fb91c4769b963f635d7d657573308d9c856c125386",
       "bytes": 3530,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1809,7 +1813,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P5R.HTM",
       "sha256": "dc78b60fe4d5060c89e6dff417c6d9b8c50c58267f2d135da0e9e16cf1d9f572",
       "bytes": 6270,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1817,7 +1821,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P5S.HTM",
       "sha256": "273f18c376a6194614ccd6f12f7e74f6e1d3b4dacbf50f247dd130467886ea8d",
       "bytes": 4354,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1825,7 +1829,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P5T.HTM",
       "sha256": "7f5873684675e30fa766b989e1b23bf98f3331533cd6fe35ba7e6ebb348ebf01",
       "bytes": 4274,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1833,7 +1837,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P5U.HTM",
       "sha256": "0b63bf92ce5c59c93cf9852efea37656013fb7d223c6263fc44a70a6756ca24f",
       "bytes": 3427,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1841,7 +1845,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P5V.HTM",
       "sha256": "6d60008d154abc4840c13cf3e1a3b883fd13a8ce00e1af4486c744feb993a746",
       "bytes": 5433,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1849,7 +1853,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P5W.HTM",
       "sha256": "bfaa2723c9a92356b7f7261105e55a1e9e6a5c50a2b9b436d02d9a9ec0079c88",
       "bytes": 5556,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1857,7 +1861,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P5X.HTM",
       "sha256": "5cfe7de504a54aba8b1dcaeb3660ae389e52e250ff9320366f50fc2c17f0b171",
       "bytes": 4198,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1865,7 +1869,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P5Y.HTM",
       "sha256": "18566784c0b122a9281946c95378f37e955f8c3750aff95da911e53b3b849dae",
       "bytes": 3843,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1873,7 +1877,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P5Z.HTM",
       "sha256": "fcc26d3ae97968abb09608964e96d626b3c66691a269816ad42bdc2b67d71de9",
       "bytes": 8162,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1881,7 +1885,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P60.HTM",
       "sha256": "b85d53e4fe9c7193b1b4cb6e9cab75586398f951fe2f5d5655650c9344d4d407",
       "bytes": 5007,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1889,7 +1893,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P61.HTM",
       "sha256": "ae6e5a1ad0323e30b807bd9ba440376a79edd2d432493a776c307bc854fd5367",
       "bytes": 5157,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1897,7 +1901,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P62.HTM",
       "sha256": "b0732a0fd65a3bcc1b8ba7b6a2e90536c683c5831681516cccf213976ced2463",
       "bytes": 5642,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1905,7 +1909,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P63.HTM",
       "sha256": "f0517a1738668a990cf0c63e5ae04e71756a400bf4a3aead22b33c7642701021",
       "bytes": 4914,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1913,7 +1917,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P64.HTM",
       "sha256": "4cf4570f4507d6cfa906bbe54814390a745494441c722d0b435e18877ce4126a",
       "bytes": 4276,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1921,7 +1925,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P65.HTM",
       "sha256": "229c2e4fa593d53533c6e0f98a56223e10a61aaa73579eaa155ad1438e857211",
       "bytes": 10902,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1929,7 +1933,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P66.HTM",
       "sha256": "c31461fddf5af72fa6e304a62b607dddcfd4483b61031134574d5419c7327306",
       "bytes": 18996,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1937,7 +1941,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P67.HTM",
       "sha256": "c05d8670e667a15eda8c5e3999d427afcc8049d3b55ff3dde5c9e7dd01ae628b",
       "bytes": 5300,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1945,7 +1949,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P68.HTM",
       "sha256": "8405f312cbad60ac4ee44b70b906a926ec0e80a9d27ef3a8a20676453cd6f1d4",
       "bytes": 5941,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1953,7 +1957,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P69.HTM",
       "sha256": "71dde945a9f675b8ae39f0e9946bd8f66e8b676650a2b55e1dfcd33bf4c80743",
       "bytes": 6669,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1961,7 +1965,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P6A.HTM",
       "sha256": "e5961bfbd6323b6ffc4e779aeea0f5f85dc043e65797e521c9b49012e68f0cfd",
       "bytes": 6056,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1969,7 +1973,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P6B.HTM",
       "sha256": "47e61c0c5e8110e24721a96539ee387dc14af1aa326f6c0a3d67707c7c076e6e",
       "bytes": 5044,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1977,7 +1981,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P6C.HTM",
       "sha256": "4cd7b8010125102c1835e59c3d61b86971c3d1b4df255feff639395761361b66",
       "bytes": 10520,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1985,7 +1989,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P6D.HTM",
       "sha256": "bb573e8a147737c3397c72f29370f5411d45e1058aa5971cae530755f9071896",
       "bytes": 6576,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -1993,7 +1997,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P6E.HTM",
       "sha256": "edb107fb801f1181a9c2c7eff882a68f0e6251a2ff2dedd741c36edf3ad0f5bb",
       "bytes": 4709,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2001,7 +2005,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P6F.HTM",
       "sha256": "b90e9ef6c12fedbe36cbd8dec383a1d3e3ac5129d08496ef7c670141c5a9cc00",
       "bytes": 3363,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2009,7 +2013,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P6G.HTM",
       "sha256": "8c7b8b2e55210e1ad3b4c7d6507087d51d35e2fd644b9d358f202a2305531ec0",
       "bytes": 8518,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2017,7 +2021,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P6H.HTM",
       "sha256": "72023fc788d16fba657c98ad6a5791186ff6454b94f689335cad735e03d97cd4",
       "bytes": 7328,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2025,7 +2029,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P6I.HTM",
       "sha256": "eddfc7932a295cda10fe2debe29fd3db1dc298e0eaba5cf4fdcdafc08ffe7ed8",
       "bytes": 4819,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2033,7 +2037,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P6J.HTM",
       "sha256": "7a1c94fb9d7bf0e99de01de1b5a8695eb22fd10c9012dd43ac26f400bc5dee6c",
       "bytes": 9063,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2041,7 +2045,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P6K.HTM",
       "sha256": "877f4dbf4a1a84b4183cf0d2c114c56e6216eeb95a7529a4de0f140b1330e442",
       "bytes": 7984,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2049,7 +2053,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P6L.HTM",
       "sha256": "efb96b2575876c09a1fec09b7f2c7a51b2d2ba1aeddca6ced24dff63e7f69d55",
       "bytes": 6018,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2057,7 +2061,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P6M.HTM",
       "sha256": "38f55ff9ad6fe3416dbf513735c38fd40557cb729535738713ba50ce1d18b1be",
       "bytes": 5510,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2065,7 +2069,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P6N.HTM",
       "sha256": "aab8176499f09400c95825e3ea3d71e03e2e65061c255e728cdd1367bc092529",
       "bytes": 3422,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2073,7 +2077,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P6O.HTM",
       "sha256": "24365b577f77b2a959b86a95ea8722b81d080d03452d62fc4cea7da14ce8eeb0",
       "bytes": 6637,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2081,7 +2085,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P6P.HTM",
       "sha256": "fdfa100b504efde2181996549b65ec6b80b19f70e60e6fce8e5234de5f3f5cf0",
       "bytes": 6965,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2089,7 +2093,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P6Q.HTM",
       "sha256": "eb95308640977f5bc232af9aa51d107149429c5394faf8b153efe31a3996e19a",
       "bytes": 6344,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2097,7 +2101,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P6R.HTM",
       "sha256": "224feedf38a2eeb4d89cb64859227c6ea196122eda7240fd5920c913646cab69",
       "bytes": 4433,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2105,7 +2109,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P6S.HTM",
       "sha256": "589bc5f6ab7bb3ca143ea3d75476852cfe78f2ce526a8850b93a986645926d37",
       "bytes": 3729,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2113,7 +2117,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P6T.HTM",
       "sha256": "467ee8dfe7cf1987debee7af30ab1e55a46e3c110f75c030f6fec8128898dd8a",
       "bytes": 5789,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2121,7 +2125,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P6U.HTM",
       "sha256": "e1aa9b3bee0fd0f885b1b3cbada99496aaff4b757cfab45ec3e2922562dcc69b",
       "bytes": 9607,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2129,7 +2133,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P6V.HTM",
       "sha256": "e07c721214d15f3c41152d7b76c6cb7499a7d2b257ae0345b6b9b9998ab21b65",
       "bytes": 7437,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2137,7 +2141,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P6W.HTM",
       "sha256": "273baad4c35112e37631fbf150c27334f842697f91929a02cadd2c2ae9f27f1e",
       "bytes": 12393,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2145,7 +2149,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P6X.HTM",
       "sha256": "ace2f8673fc068c0f9a444e8f8b55d3039b18ab57d77c4fb1b68a9eb71ac6b4e",
       "bytes": 5932,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2153,7 +2157,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P6Y.HTM",
       "sha256": "733fe721199d2aff3725680b4ff6eacc68402a198a700b40c0fa1e8ff78e1866",
       "bytes": 11220,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2161,7 +2165,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P6Z.HTM",
       "sha256": "68bb9b670d1c6c96015cf91e5e88dd52bc83476c9c14fba75ced8a50ac9ae4fe",
       "bytes": 11978,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2169,7 +2173,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P70.HTM",
       "sha256": "35318e5e107f84f55642b75acb42e4f888932013f9c8535ab48380152bdd6cb4",
       "bytes": 7881,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2177,7 +2181,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P71.HTM",
       "sha256": "3212a24b8f4d1fe5ce178a74619711ab6f652f618e207185f28d6300307c2814",
       "bytes": 7517,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2185,7 +2189,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P72.HTM",
       "sha256": "73f0ee7362fa59c8400d19695c709a6a5b1c801f0c889d938dae7dbfd33e5282",
       "bytes": 6779,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2193,7 +2197,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P73.HTM",
       "sha256": "ebbda2911ea64e0a0b40dfab84cdb08334c5cd99defccde9d0cae0f8b64f223a",
       "bytes": 4825,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2201,7 +2205,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P74.HTM",
       "sha256": "61e7d8a2fa5641724565989bfd2b9a96bd88f5e8680446302069541de67564c5",
       "bytes": 9677,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2209,7 +2213,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P75.HTM",
       "sha256": "da1235e247948cf89ac424a5cb27180ef9999efaf663c5885f24239c95ef7374",
       "bytes": 6701,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2217,7 +2221,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P76.HTM",
       "sha256": "01f611bffd1d0b3c2c87d0e37b636b807e29a42cfb2254d716d8f89c6af731f0",
       "bytes": 5618,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2225,7 +2229,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P77.HTM",
       "sha256": "0560bc0ec9d8874329680e520a1ad56bb9e7b01cb109f4ebe0439fb1ff5b73e8",
       "bytes": 10565,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2233,7 +2237,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P78.HTM",
       "sha256": "d4f464193e7dff3da3963680637f61e2b0397438c74f743bbcc748260e8fbde2",
       "bytes": 28287,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2241,7 +2245,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P79.HTM",
       "sha256": "783733ec33faf9518b43a3918a22b31a4459441c1a0182ecc71952544cbec097",
       "bytes": 5100,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2249,7 +2253,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P7A.HTM",
       "sha256": "ca47e543a084a8fbc854ebdcb5d4a54ab69cd2c47791cfaebb6e6b5080ad2b47",
       "bytes": 4307,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2257,7 +2261,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P7B.HTM",
       "sha256": "67b1a4464d3daab88d174a7a8eda6bb791985b3719e3708cf1311325dec372f2",
       "bytes": 4254,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2265,7 +2269,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P7C.HTM",
       "sha256": "a49cbd4ff1b45e808c5721bacc0036044b0486344bd99b8166d266fa94108a1b",
       "bytes": 10850,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2273,7 +2277,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P7D.HTM",
       "sha256": "e67e8311513560da6dbd970907c5cda5077a033ee97da4379ff24960d4967588",
       "bytes": 16685,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2281,7 +2285,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P7E.HTM",
       "sha256": "857900a95f3682e19b89222c845b259b7413238fe8823be81f9fb01403f2c8f9",
       "bytes": 17628,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2289,7 +2293,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P7F.HTM",
       "sha256": "991ffd7f34b95678b31b7bcec4e8ed5fbb4ffcc98ab7fdb5b8ccd24148e7e642",
       "bytes": 6912,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2297,7 +2301,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P7G.HTM",
       "sha256": "a4398d44ef6b9287dffbabfd7c0a6ae1516f10fdcb0faac83c2f77dd982eb020",
       "bytes": 5205,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2305,7 +2309,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P7H.HTM",
       "sha256": "5dd021d973f283ab06bc8ef00ed7e1e5f6e70cddf27d51255586bcf307a2c710",
       "bytes": 4067,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2313,7 +2317,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P7I.HTM",
       "sha256": "9945f227bcc29664493caf3bd122157a066f0d18214eca33a487443abdffda42",
       "bytes": 8512,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2321,7 +2325,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P7J.HTM",
       "sha256": "3b3089ccccf75be7de6720812424858e4901651257dfbddfa04d20a13be1410a",
       "bytes": 6812,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2329,7 +2333,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P7K.HTM",
       "sha256": "546ff5fe91a7c99b9fe6290c103732265aade921950eeaff2aa5fec424346fff",
       "bytes": 6228,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2337,7 +2341,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P7L.HTM",
       "sha256": "b44bf488717196123d5f257684d6c3103d7f58d85e55b5ace7da455da1650622",
       "bytes": 4999,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2345,7 +2349,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P7M.HTM",
       "sha256": "4d47ef1d75605bf04595da4527e8f5ec08cfd6cb8fa871330a45d33afbd5369d",
       "bytes": 4170,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2353,7 +2357,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P7N.HTM",
       "sha256": "9f071a667bf106d2259d552985d5bc0ba9929166cac06c59187ec4202510f882",
       "bytes": 7618,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2361,7 +2365,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P7O.HTM",
       "sha256": "a9061837b81dff666df842b0cc7408778b62d4aa8b9ee5cbf5d80a424fca2eaf",
       "bytes": 17932,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2369,7 +2373,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P7P.HTM",
       "sha256": "60129ff1d85fc344968d19a8079c2a540762af6451112635685e4acd0d05d5da",
       "bytes": 5151,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2377,7 +2381,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P7Q.HTM",
       "sha256": "24d478f70b9d30ce700159a0fd7f5c564fa3bc7fd5e99e37fcb1690b59695aaf",
       "bytes": 4790,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2385,7 +2389,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P7R.HTM",
       "sha256": "a044f1f6a3cc5b9410e71972c8a1371c8dbe72c0b82728b511283a3ba3b162c0",
       "bytes": 6701,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2393,7 +2397,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P7S.HTM",
       "sha256": "0eb04d420ba2d60f96515aa8c1fcbe9a6f82f36da9209755e7abab8b59003924",
       "bytes": 6269,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2401,7 +2405,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P7T.HTM",
       "sha256": "5136ff580f4b77e5c397071439dc9b1ca0eb51dcdf1cef31f86384bec2581b38",
       "bytes": 8067,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2409,7 +2413,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P7U.HTM",
       "sha256": "121c93a71c17a1ac8aa5da8a1f96c1e0a16695b008de3f342dbb849e3542f090",
       "bytes": 17010,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2417,7 +2421,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P7V.HTM",
       "sha256": "47df41395af83710af394df8d1bd7b9fe57c3ed37ef8f5d8c7511c7fa9d61fd6",
       "bytes": 4769,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2425,7 +2429,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P7W.HTM",
       "sha256": "32c2de58a381420fa4e2a15253b41d39f327a845ac8c86d338857d27e7c2ea4d",
       "bytes": 13817,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2433,7 +2437,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P7X.HTM",
       "sha256": "bf74e7e2a97d81f9cddd6a2d55aba61dfe2b6ee0a6ba4a0f899b6460c7ddf806",
       "bytes": 5775,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2441,7 +2445,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P7Y.HTM",
       "sha256": "4ece90573e1ce619cb747a0d38ec96c5328c93ed82af3e550817e13a6af86789",
       "bytes": 4575,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2449,7 +2453,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P7Z.HTM",
       "sha256": "81ea40f33c5f3ae548c7c26ce383d2e799dae181454871020c1e7894dc0c57e6",
       "bytes": 24189,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2457,7 +2461,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P80.HTM",
       "sha256": "062d0f3fc573462dcd62266b8b55d1249e19a5c519ed1c9bcf3ed413bebcf4da",
       "bytes": 13666,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2465,7 +2469,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P81.HTM",
       "sha256": "df22b25b92251931f19d7ff1f0fab89e59fad9c9b8a8a33fadfb385631d45643",
       "bytes": 14875,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2473,7 +2477,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P82.HTM",
       "sha256": "36a19d5d55acf773c82119e2949a7312f4afe815ff4d9c7e2699b0cf9800a9ae",
       "bytes": 6261,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2481,7 +2485,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P83.HTM",
       "sha256": "5363ef6cea8347b496728a6c90e91339702cc149ab8ca94fb8ecb32426e430d7",
       "bytes": 3944,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2489,7 +2493,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P84.HTM",
       "sha256": "b6e2a49d300352cf3d9071f02590b06ae0a424abe7f47a5fe44643a2663e6f85",
       "bytes": 7905,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2497,7 +2501,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P85.HTM",
       "sha256": "4a37558d36cad9bd258ce1223fcfb8d5a9fcf3081f8b92e5a2a358ee3462e482",
       "bytes": 20439,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2505,7 +2509,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P86.HTM",
       "sha256": "2f877060e0d0613fa40c73796fcd4fa256f855cbbff3bd59c14f79f1869e8656",
       "bytes": 21039,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2513,7 +2517,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P87.HTM",
       "sha256": "7faf2d2f0df751df17166d1b31893ab45646692280a187218ed41a606648e083",
       "bytes": 12943,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2521,7 +2525,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P88.HTM",
       "sha256": "df5999bf9b04323f62e573386b22e86605bd73c34ffb6dd67cb58422ddc11171",
       "bytes": 5143,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2529,7 +2533,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P89.HTM",
       "sha256": "84b67f442bd65384d6d8437e5a78af7672ba0efa05ada8d848196a28a5ddb296",
       "bytes": 4020,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2537,7 +2541,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P8A.HTM",
       "sha256": "0eebe6f92a2a7307acfd1e209bff8750f50edb9c4624a8827d10e8325f34dcfd",
       "bytes": 6053,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2545,7 +2549,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P8B.HTM",
       "sha256": "38ca8a76450ae852172766624dacc9eb0d63a6807a4ebcf447bda36ef2d1fa27",
       "bytes": 12016,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2553,7 +2557,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P8C.HTM",
       "sha256": "568fb020ad85ec91468315a52e7d379fff8b9dd977b395e13a7fda4e2d7fc896",
       "bytes": 9029,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2561,7 +2565,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P8D.HTM",
       "sha256": "5cc34730d7e5d27047e1ce173c22ee38a61f4f061af7233b1c2b1af6e5075ea0",
       "bytes": 11663,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2569,7 +2573,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P8E.HTM",
       "sha256": "9a96e49e34a5d5ed62e8b13094c16b41923ee65e8114e7e4f0e7ec6a4519d1ca",
       "bytes": 8136,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2577,7 +2581,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P8F.HTM",
       "sha256": "3e5e89184489bc76e82f8a8d7f454ffbe7936818ec1575623176154cdb916f2b",
       "bytes": 12960,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2585,7 +2589,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P8G.HTM",
       "sha256": "12cf9941c69d7dd0765d4cd479851172551b635243c9b7fc76f5768fd26c13b7",
       "bytes": 6802,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2593,7 +2597,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P8H.HTM",
       "sha256": "2928008f6b42521162f6c7fa5dd80829252175c5fd7f0c2bd3b0fb2006b88fb8",
       "bytes": 4450,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2601,7 +2605,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P8I.HTM",
       "sha256": "c495f9c2c3e316a2fbf9d128b75e82f758c2c8da7c18ee3d14d22f0edf24771a",
       "bytes": 8073,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2609,7 +2613,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P8J.HTM",
       "sha256": "3fca3e23908c60ea6d83ead715fa2f9edf73e4ce445e82f2a9a73485f29c1123",
       "bytes": 7394,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2617,7 +2621,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P8K.HTM",
       "sha256": "71b27ef2b4cf53767db317d714af7b386de19546fbb84ec72334dd5dfff9f300",
       "bytes": 10579,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2625,7 +2629,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P8L.HTM",
       "sha256": "be130481c22f4c9f973e828d76e5155fe332164e92b8fe4e0c2cbcba3426a118",
       "bytes": 5895,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2633,7 +2637,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P8M.HTM",
       "sha256": "9218cb64ee5c01976f36ecbb4cb5782a9c595eed59b5cff2f63697c0e96c3ec3",
       "bytes": 7691,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2641,7 +2645,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P8N.HTM",
       "sha256": "f5e16d5eb56b9eb6dcc82e0efa4753edf9f0a5e6c88eccdb736d9f0a52f3e833",
       "bytes": 8658,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2649,7 +2653,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P8O.HTM",
       "sha256": "dcd2ce9371cb1fd76b96f888f33e02cb94fcc1b28c39f179a2cc20a9158ce432",
       "bytes": 5612,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2657,7 +2661,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P8P.HTM",
       "sha256": "867451d1b44de63ed6c506ddbfc29b435a0887d9dbd99e82111184827fa2b09a",
       "bytes": 6633,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2665,7 +2669,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P8Q.HTM",
       "sha256": "1ec580cdfd38d60561f177095e020756276e09a6603313407d7d48882f9c4332",
       "bytes": 6590,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2673,7 +2677,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P8R.HTM",
       "sha256": "f9e8a044c0ae8ab8f6d5478eed527f2382ff70c31c4cd5cbd6ece329be2283ac",
       "bytes": 8172,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2681,7 +2685,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P8S.HTM",
       "sha256": "36d9ab874f8eb769982bb9863b5533cf6bac6e4101ca6f835ffcf51d9d44b805",
       "bytes": 4254,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2689,7 +2693,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P8T.HTM",
       "sha256": "4de1f386b59e809c8b133774fc0108e8ec68a8fa7aa4bf94c0111fc47c5678b7",
       "bytes": 4994,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2697,7 +2701,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P8U.HTM",
       "sha256": "c7e12d9790c01b9b5826f29acf3e841ab9304387df70e1d51820680266cc432a",
       "bytes": 9088,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2705,7 +2709,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P8V.HTM",
       "sha256": "cfd98cb96d649f5c879c9976cd6f846b638f09cdd28f4f0b3840c4444ad9dbeb",
       "bytes": 5563,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2713,7 +2717,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P8W.HTM",
       "sha256": "7237468c06c6d68d8d0c638db634003ba6ffcc11c656d2ddb45bc0693c725da9",
       "bytes": 6801,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2721,7 +2725,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P8X.HTM",
       "sha256": "03cca52419bdec493b3a1edaff50f5079d115b71ff737b4a038aec9ac06c7dc5",
       "bytes": 5838,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2729,7 +2733,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P8Y.HTM",
       "sha256": "2413eefe72d4ae01a50ce36dda784e4c82a4d547e56545fc40e533647cd01d6c",
       "bytes": 4528,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2737,7 +2741,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P8Z.HTM",
       "sha256": "39ba0af7c31e88e7b440ddd66463b6a3b882d5ef8b570acc4b9437be4eac7f99",
       "bytes": 10684,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2745,7 +2749,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P90.HTM",
       "sha256": "312e5d397cdcc2d90ccde5600337a03fabcf8f82668702329835cb497384e32d",
       "bytes": 4728,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2753,7 +2757,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P91.HTM",
       "sha256": "5eeabbeeb9c3617e500418710a3b1a459478e70ef8494d69c036f512cdfc145b",
       "bytes": 25419,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2761,7 +2765,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P92.HTM",
       "sha256": "c8416a72a1b47012c085e459d07316fc1afd6148ff60aa528fc73e3042cc87f1",
       "bytes": 5337,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2769,7 +2773,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P93.HTM",
       "sha256": "aaeb8016075a5e702e998d919fbe20dca6539a214bb6713332d76188cf9d1dde",
       "bytes": 28222,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2777,7 +2781,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P94.HTM",
       "sha256": "9ed42dbe0449546371b1068cc72c740f8ea66f7a2e2a2dfc48c16954a074128d",
       "bytes": 4140,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2785,7 +2789,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P95.HTM",
       "sha256": "2e627fc7776ce23f2c0c89d756d5d6f03a1eac133dce807158255e763ef385a3",
       "bytes": 5685,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2793,7 +2797,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P96.HTM",
       "sha256": "a812bbcc663b624e3cfc73191d5174755dfb19b5a325f270bcaefa844947ef13",
       "bytes": 5643,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2801,7 +2805,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P97.HTM",
       "sha256": "4db295e1d38d06e28e11ebb76c251161832d51f978074bada7bb1b019706cf3f",
       "bytes": 8367,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2809,7 +2813,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P98.HTM",
       "sha256": "9644c7398018d523ff5bcb9f471583abc6ea1ceb717914e827ab0b9e458b6d9a",
       "bytes": 6422,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2817,7 +2821,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P99.HTM",
       "sha256": "84d4da5d71e72d29e8eaa78469ef1f7e545404ad6fb69d1f3037bdab2834958a",
       "bytes": 4425,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2825,7 +2829,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P9A.HTM",
       "sha256": "4534065af4a10a279e702d8aafca993d275a8e5c8d575be332f16dd238d2d7a8",
       "bytes": 8531,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2833,7 +2837,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P9B.HTM",
       "sha256": "c822fd329ce4388afc0d96bfe1d191e31288bca97fbcc9fdd7cc53ce09fc6215",
       "bytes": 4641,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2841,7 +2845,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P9C.HTM",
       "sha256": "d9eba7722d1df674f50fcc31a72dd79003b72b5dd74e6592113f9ba983fd28a2",
       "bytes": 4297,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2849,7 +2853,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P9D.HTM",
       "sha256": "0548d37fbe96da311e5f2a8aafdb0f3e82a33143de3105fc8236d4f8a6087ff7",
       "bytes": 10337,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2857,7 +2861,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P9E.HTM",
       "sha256": "e3226afbcda623ac6877fd0ca26b0a82aa428312fad754ddd43ccefd2aeed85e",
       "bytes": 3565,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2865,7 +2869,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P9F.HTM",
       "sha256": "cf9bde420b05628cc06834752ecc67a61ecd6185c5acb32e813a3f75e6d4add5",
       "bytes": 19493,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2873,7 +2877,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P9G.HTM",
       "sha256": "d0d667dd4c5a3975d5689c68ce412408e7e41e60f3a44de4bf99edd005618ad8",
       "bytes": 4032,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2881,7 +2885,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P9H.HTM",
       "sha256": "bbd2d9ce7215fc450e7a55b8aa0eba377bac3047dcf010ebaa268aa028a8ed33",
       "bytes": 10921,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2889,7 +2893,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P9I.HTM",
       "sha256": "b34d3496ec59b57ad46f531a1a4d63250386d8ad2c2b2cc54c778e0cefa8b239",
       "bytes": 4279,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2897,7 +2901,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P9J.HTM",
       "sha256": "c4b986a3fedb889d71e33a49fcc6f0dcc30ccccd3f2d3eabbf28968e6dfe8a97",
       "bytes": 4935,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2905,7 +2909,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P9K.HTM",
       "sha256": "f6a3c90c51fcc0c812fc53b9331c814410afd48b8d3fc1f3362ebadd8757f22d",
       "bytes": 6051,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2913,7 +2917,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P9L.HTM",
       "sha256": "f4973a0c753863594b768e67bb8ec4231799eb4d629f4ee028f78019f4852844",
       "bytes": 5437,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2921,7 +2925,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P9M.HTM",
       "sha256": "2dbd95198df60719a2fc4176ffa221e8be17338d7fe6dd1bcc69db38db615665",
       "bytes": 10572,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2929,7 +2933,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P9N.HTM",
       "sha256": "9c9883d94f319ed0c90233c2f496d654b09e4304c249f985ed99f2fdcccc8207",
       "bytes": 4576,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2937,7 +2941,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P9O.HTM",
       "sha256": "add5fcc1cd6b5d0452e6372ab2d600dc48a3080fa108f990168dd5b4e9f7f71b",
       "bytes": 3902,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2945,7 +2949,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P9P.HTM",
       "sha256": "0be94503a23576b4a8bbe8f24c048332f4a13f08da085a69e544b9f12a3878db",
       "bytes": 5606,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2953,7 +2957,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P9Q.HTM",
       "sha256": "20016cf13f4a8eb3bf02589943f71f4fd1521299a95d4943299dd8970eff5dc5",
       "bytes": 7476,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2961,7 +2965,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P9R.HTM",
       "sha256": "746005feb208da5c82e065304a6b8f1652c6e9f49bbd3c048c862e9e061e3bb1",
       "bytes": 9140,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2969,7 +2973,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P9S.HTM",
       "sha256": "220a066a26ee5fdf95f96308c1be5531950555aaa4ef72d89a0232529b7416c3",
       "bytes": 7911,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2977,7 +2981,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P9T.HTM",
       "sha256": "342098e5ac6b9c0eb307a65e2e04d36df75105d02db8518972058e5e27ec1dc3",
       "bytes": 7361,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2985,7 +2989,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P9U.HTM",
       "sha256": "565a64647b8866c5ecb376513cd471ba1309d353b88117560147f080b956761c",
       "bytes": 5117,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -2993,7 +2997,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P9V.HTM",
       "sha256": "74852bc71c9f464573f664728324304c365d610d67d6853ce72a90b69eb2ad0f",
       "bytes": 5856,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -3001,7 +3005,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P9W.HTM",
       "sha256": "d40a1e44da2a270639c5eb3372319d3d67784aa884a0f3164e2dc3e954ac00e4",
       "bytes": 4061,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -3009,7 +3013,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P9X.HTM",
       "sha256": "54f6c9f5e1d6ef0fc9e8dc664804175f20310bc97c6052186d49370f4379e1b4",
       "bytes": 5661,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -3017,7 +3021,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P9Y.HTM",
       "sha256": "997eff94c0ddeb92cb690998e7e6aa94b0766bb7a49103a65522525ee9530d26",
       "bytes": 5690,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -3025,7 +3029,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__P9Z.HTM",
       "sha256": "f89e588bcf6982ff2136ff9896f2c9a2f978ce3efa0b35643aa2c174f203e42b",
       "bytes": 7610,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -3033,7 +3037,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__PA0.HTM",
       "sha256": "4a8add629555c48db4450d0fd7554550ba14121d05a2b96990c20dc6396bfff6",
       "bytes": 4532,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -3041,7 +3045,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__PA1.HTM",
       "sha256": "823d3bef1f8543fe84490340f430807061986b65310095cb36bb0ff8e0c93d0c",
       "bytes": 5648,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -3049,7 +3053,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__PA2.HTM",
       "sha256": "d940ec9e41f08d23ea1c74f125890be8871f6c6ec19693118782db963962feca",
       "bytes": 11670,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -3057,7 +3061,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__PA3.HTM",
       "sha256": "e7186662f6c601b86198005ad94b9913c4686f65d2bcc2adc8fd32236be62286",
       "bytes": 8586,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -3065,7 +3069,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__PA4.HTM",
       "sha256": "969e91a3e4c5eb9dddb82e007e753b1b92835e7e8ed0985af56b94e119562921",
       "bytes": 7215,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -3073,7 +3077,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__PA5.HTM",
       "sha256": "7d29ba5466072e9d234c528e8d82dd0ffa4d361cacc99f520c70efd0d283bce7",
       "bytes": 4313,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -3081,7 +3085,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__PA6.HTM",
       "sha256": "f4aa5e00281ce15f5c616c6669017d285271af062db72cf105f69217b5fbc7c0",
       "bytes": 5703,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -3089,7 +3093,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__PA7.HTM",
       "sha256": "bceec0a938e4907751760315f143ac15ee45329d1f22461384f03a2500a6e62d",
       "bytes": 13012,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -3097,7 +3101,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__PA8.HTM",
       "sha256": "6dbaa44642a32c0fccc6683a505c6b619a99e4dcbb68666a179516f3ee917c22",
       "bytes": 8502,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -3105,7 +3109,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__PA9.HTM",
       "sha256": "b20ca5c5b513c2cc9e3327c41af8cf4d0a6d45674dc2f9e4453ede8d0d17c28b",
       "bytes": 10963,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -3113,7 +3117,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__PAA.HTM",
       "sha256": "3e4bfcd8f781bcc8ba8344626ece4bd2638c4729873ef5d6be7cf3994a4c7ec4",
       "bytes": 13592,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -3121,7 +3125,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__PAB.HTM",
       "sha256": "0895e28602b80227514fdcaddf653a6cc09545ff1e3ff367e37a73e6b9761bdd",
       "bytes": 12222,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -3129,7 +3133,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__PAC.HTM",
       "sha256": "42f886d8140924ace0ef510b3443096b88f74bfd2b9757080e684c854c112197",
       "bytes": 15476,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -3137,7 +3141,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__PAD.HTM",
       "sha256": "5efa856df0b5b4ea4c5e64843eeafba3b6aece8cf31dcd35bea32a53d6a18fc9",
       "bytes": 4842,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     },
     {
@@ -3145,7 +3149,7 @@
       "url": "https://www.vatican.va/archive/ENG0015/__PAE.HTM",
       "sha256": "9e69db1982bbb419ef682363099520120c5820ff378c31b1e35047b9df6eeb64",
       "bytes": 5496,
-      "reused_local": true,
+      "verification_mode": "sha256",
       "role": "vatican_english_page"
     }
   ],
