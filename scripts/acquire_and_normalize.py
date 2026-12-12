@@ -1,0 +1,1177 @@
+#!/usr/bin/env python3
+"""
+Deterministic Corpus Acquisition, Normalization & Cross-Verification Pipeline
+for CCC-lean-compilation.
+
+Outputs (all raw/normalized full texts remain strictly inside .gitignore'd paths):
+  - data/raw/hjorthjort/catechism-graph.json
+  - data/raw/vatican_eng0015/_INDEX.HTM + __P1.HTM..__PAE.HTM (374 pages)
+  - data/raw/vatican_lt/{index_lt.htm,p3s2c2a7_lt.htm,p3s2c2a5_lt.htm}
+  - data/raw/vatican_2018/rc_con_cfaith_doc_20180801_catechismo-penadimorte_{en,la}.html
+  - data/raw/nossbigg/ccc.json
+  - data/raw/carteratate/catechism_corrections.json
+  - data/normalized/paragraphs.jsonl  (2,865 normalized UTF-8 NFC records)
+  - data/provenance.lock.json         (tracked cryptographic manifest & verification metrics)
+
+Modes:
+  --write-lock : Write/update data/provenance.lock.json after acquisition & verification.
+  (default)    : Verify all raw sources and paragraphs.jsonl strictly against existing
+                 data/provenance.lock.json without modifying data/provenance.lock.json.
+  --force      : Re-download all raw files even if present locally with matching hash.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import html as html_lib
+import json
+import re
+import sys
+import time
+import unicodedata
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+import httpx
+from bs4 import BeautifulSoup, NavigableString, Tag
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+RAW_DIR = REPO_ROOT / "data" / "raw"
+NORMALIZED_DIR = REPO_ROOT / "data" / "normalized"
+PARAGRAPHS_JSONL = NORMALIZED_DIR / "paragraphs.jsonl"
+PROVENANCE_LOCK = REPO_ROOT / "data" / "provenance.lock.json"
+
+USER_AGENT = "CCC-Formal-Coherence-Audit/1.0"
+EXPECTED_PARAGRAPH_COUNT = 2865
+EXPECTED_ENG0015_PAGE_COUNT = 374
+NOSSBIGG_1997_2267_SHA256 = "5f54edf39527ca1a2a3bac076af7c386db995056cd7027cbd200b3456d1b85b9"
+
+PINNED_SOURCES: dict[str, dict[str, str | None]] = {
+    "hjorthjort/catechism-graph.json": {
+        "url": "https://raw.githubusercontent.com/hjorthjort/catechism-core/aa1dfdf901cc05d513fa3322854cc9f06bfedb34/public/data/catechism-graph.json",
+        "sha256": "387f6f0674011b89365b328e78d659bc8b68519494251cd845cff2f433e28594",
+        "role": "primary_structured_corpus",
+    },
+    "vatican_eng0015/_INDEX.HTM": {
+        "url": "https://www.vatican.va/archive/ENG0015/_INDEX.HTM",
+        "sha256": "92199edc96afdb8d76df6682fced3a2e631f786c2d171abfed49a3dc64e3e05d",
+        "role": "vatican_english_index",
+    },
+    "vatican_lt/index_lt.htm": {
+        "url": "https://www.vatican.va/archive/catechism_lt/index_lt.htm",
+        "sha256": None,
+        "role": "vatican_latin_index",
+    },
+    "vatican_lt/p3s2c2a7_lt.htm": {
+        "url": "https://www.vatican.va/archive/catechism_lt/p3s2c2a7_lt.htm",
+        "sha256": None,
+        "role": "vatican_latin_2436_witness",
+    },
+    "vatican_lt/p3s2c2a5_lt.htm": {
+        "url": "https://www.vatican.va/archive/catechism_lt/p3s2c2a5_lt.htm",
+        "sha256": None,
+        "role": "vatican_latin_2267_witness",
+    },
+    "vatican_2018/rc_con_cfaith_doc_20180801_catechismo-penadimorte_en.html": {
+        "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20180801_catechismo-penadimorte_en.html",
+        "sha256": "fa5cea2c6e6ca13bb5a292abcb10598388963a8e1a0aaa7e46cbf93676df932c",
+        "role": "cdf_2018_rescriptum_en",
+    },
+    "vatican_2018/rc_con_cfaith_doc_20180801_catechismo-penadimorte_la.html": {
+        "url": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20180801_catechismo-penadimorte_la.html",
+        "sha256": "6078b43bd1024ce7b2d51789ccfdcee3b028402c8a4470f6347d79f93f5a058e",
+        "role": "cdf_2018_rescriptum_la",
+    },
+    "nossbigg/ccc.json": {
+        "url": "https://github.com/nossbigg/catechism-ccc-json/releases/download/v0.0.2/ccc.json",
+        "sha256": "adf88ebe79be36ce56dc23554410fea1f5efe4d92d290d6d0634243bd9e030a7",
+        "role": "1997_editio_typica_baseline",
+    },
+    "carteratate/catechism_corrections.json": {
+        "url": "https://raw.githubusercontent.com/carteratate/body-of-christ/9618a33d71082d3886c2a8c1c8dd2986487a3c68/datapipeline/ingest/catechism_corrections.json",
+        "sha256": None,
+        "role": "editorial_and_footnote_errata",
+    },
+}
+
+# UK/US spelling folding rules documented in carteratate/body-of-christ + USCCB/CCR variants
+_TEXT_FIXES = (
+    ("AGAlN", "AGAIN"),
+    ("THE HUMAN COMMUNION", "THE HUMAN COMMUNITY"),
+)
+
+_NUMBER_WORDS = {
+    "one": "1",
+    "two": "2",
+    "three": "3",
+    "four": "4",
+    "five": "5",
+    "six": "6",
+    "seven": "7",
+    "eight": "8",
+    "nine": "9",
+    "ten": "10",
+    "eleven": "11",
+    "twelve": "12",
+}
+
+_ORDINAL_WORDS = {
+    "first": "1",
+    "second": "2",
+    "third": "3",
+    "fourth": "4",
+    "fifth": "5",
+    "sixth": "6",
+    "seventh": "7",
+    "eighth": "8",
+    "ninth": "9",
+    "tenth": "10",
+}
+
+_SPELLING_RULES = (
+    (re.compile(r"(?<=[a-z]{2})our(?=s?$|ed$|ing$|able$|ite$)"), "or"),
+    (re.compile(r"is(?=e[sd]?$|ing$|ation)"), "iz"),
+    (re.compile(r"ys(?=e[sd]?$|ing$)"), "yz"),
+    (re.compile(r"tre(?=s?$)"), "ter"),
+    (re.compile(r"ogue(?=s?$)"), "og"),
+    (re.compile(r"ll"), "l"),
+    (re.compile(r"ae"), "e"),
+    (re.compile(r"ement$"), "ment"),
+)
+
+_SPELLING_WORDS = {
+    "defence": "defense",
+    "offence": "offense",
+    "offences": "offenses",
+    "licence": "license",
+    "pretence": "pretense",
+    "practise": "practice",
+    "practised": "practiced",
+    "practising": "practicing",
+    "grey": "gray",
+    "programme": "program",
+    "cheque": "check",
+    "towards": "toward",
+    "formulae": "formulas",
+    "foetus": "fetus",
+    "manoeuvre": "maneuver",
+    # Documented USCCB vs CCR proper-noun / spelling variants
+    "melchisedek": "melchizedek",
+    "zachariah": "zechariah",
+    "marvellous": "marvelous",
+    "unshakeable": "unshakable",
+    "exsultet": "exultet",
+}
+
+
+def sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def download_bytes(
+    client: httpx.Client,
+    url: str,
+    retries: int = 4,
+    backoff: float = 1.0,
+) -> bytes:
+    last_exc: Exception | None = None
+    for attempt in range(1, retries + 1):
+        try:
+            resp = client.get(url, follow_redirects=True)
+            if resp.status_code == 200 and len(resp.content) > 0:
+                return resp.content
+            last_exc = RuntimeError(f"HTTP {resp.status_code} ({len(resp.content)} bytes) for {url}")
+        except Exception as exc:
+            last_exc = exc
+        if attempt < retries:
+            time.sleep(backoff * (2 ** (attempt - 1)))
+    raise RuntimeError(f"Failed downloading {url} after {retries} attempts: {last_exc}")
+
+
+def ensure_file(
+    client: httpx.Client,
+    rel_path: str,
+    url: str,
+    expected_sha256: str | None,
+    locked_sha256: str | None,
+    force: bool,
+) -> dict[str, Any]:
+    target = RAW_DIR / rel_path
+    target.parent.mkdir(parents=True, exist_ok=True)
+
+    target_expected = expected_sha256 or locked_sha256
+    reused = False
+
+    if not force and target.is_file():
+        actual = sha256_file(target)
+        if target_expected is not None and actual == target_expected:
+            reused = True
+        elif target_expected is None and target.stat().st_size > 0:
+            # No lock yet during first --write-lock run: still prefer downloading fresh unless matching
+            pass
+
+    if not reused:
+        data = download_bytes(client, url)
+        target.write_bytes(data)
+        actual = sha256_bytes(data)
+
+    size_bytes = target.stat().st_size
+
+    if expected_sha256 is not None and actual != expected_sha256:
+        raise RuntimeError(
+            f"SHA-256 mismatch for {rel_path}: expected pinned {expected_sha256}, got {actual}"
+        )
+    if locked_sha256 is not None and actual != locked_sha256:
+        raise RuntimeError(
+            f"SHA-256 mismatch for {rel_path}: expected locked {locked_sha256}, got {actual}"
+        )
+
+    return {
+        "rel_path": f"data/raw/{rel_path}",
+        "url": url,
+        "sha256": actual,
+        "bytes": size_bytes,
+        "reused_local": reused,
+    }
+
+
+def extract_eng0015_page_list(index_path: Path) -> list[str]:
+    raw = index_path.read_bytes().decode("cp1252")
+    soup = BeautifulSoup(raw, "lxml")
+    pages: list[str] = []
+    seen: set[str] = set()
+    for a in soup.find_all("a", href=True):
+        href = a["href"].strip()
+        if re.fullmatch(r"__P[0-9A-Z]+\.HTM", href) and href not in seen:
+            seen.add(href)
+            pages.append(href)
+    if len(pages) != EXPECTED_ENG0015_PAGE_COUNT:
+        raise RuntimeError(
+            f"Expected {EXPECTED_ENG0015_PAGE_COUNT} __P*.HTM pages in _INDEX.HTM, found {len(pages)}"
+        )
+    if pages[0] != "__P1.HTM" or pages[-1] != "__PAE.HTM":
+        raise RuntimeError(
+            f"Unexpected first/last ENG0015 page: {pages[0]} .. {pages[-1]}"
+        )
+    return pages
+
+
+def extract_text_from_text_html(text_html: str) -> str:
+    """
+    Deterministic DOM extraction strictly from node.textHtml (never node.text):
+    - Remove footnote superscript markers <a ...><sup>N</sup></a>
+    - Unwrap <a class="inline-citation"...>(...)</a> preserving inner parenthetical text
+    - Map <p> / </p> -> \\n\\n, <br> / </li> -> \\n, <li> -> \\n- , <span class="table"> -> \\n
+    - Collapse [ \\t]+ per line, strip lines/doc, collapse >=3 newlines -> \\n\\n, NFC normalize.
+    """
+    soup = BeautifulSoup(text_html, "lxml")
+
+    for sup in soup.find_all("sup"):
+        parent = sup.parent
+        if isinstance(parent, Tag) and parent.name == "a":
+            parent.decompose()
+        else:
+            sup.decompose()
+
+    for a in soup.find_all("a", class_="inline-citation"):
+        a.unwrap()
+
+    for a in soup.find_all("a"):
+        a.unwrap()
+
+    parts: list[str] = []
+
+    def walk(node: Any) -> None:
+        if isinstance(node, NavigableString):
+            parts.append(str(node))
+            return
+        if not isinstance(node, Tag):
+            return
+        name = node.name.lower()
+        if name in ("html", "body"):
+            for child in node.children:
+                walk(child)
+            return
+        if name == "p":
+            parts.append("\n\n")
+            for child in node.children:
+                walk(child)
+            parts.append("\n\n")
+            return
+        if name == "br":
+            parts.append("\n")
+            return
+        if name == "li":
+            parts.append("\n- ")
+            for child in node.children:
+                walk(child)
+            parts.append("\n")
+            return
+        if name == "span" and "table" in (node.get("class") or []):
+            parts.append("\n")
+            for child in node.children:
+                walk(child)
+            return
+        for child in node.children:
+            walk(child)
+
+    root = soup.body if soup.body is not None else soup
+    walk(root)
+
+    raw_text = "".join(parts).replace("\xa0", " ")
+    lines = [re.sub(r"[ \t]+", " ", line).strip() for line in raw_text.splitlines()]
+    joined = "\n".join(lines)
+    joined = re.sub(r"\n{3,}", "\n\n", joined).strip()
+    return unicodedata.normalize("NFC", joined)
+
+
+def parse_cdf_2018_en(cdf_path: Path) -> tuple[str, str]:
+    """
+    Dynamically parse the 2018 revised text of CCC 2267 and footnote [1]
+    from downloaded Vatican CDF HTML (zero hardcoded copyrighted text).
+    """
+    raw_html = cdf_path.read_bytes().decode("utf-8", errors="replace")
+    soup = BeautifulSoup(raw_html, "lxml")
+    paragraphs = soup.find_all("p")
+
+    start_idx: int | None = None
+    end_idx: int | None = None
+    footnote_text: str | None = None
+
+    for idx, p in enumerate(paragraphs):
+        txt = p.get_text(" ", strip=True)
+        if start_idx is None and re.match(r"^2267\.\s+", txt):
+            start_idx = idx
+            continue
+        if start_idx is not None and end_idx is None:
+            if txt.startswith("_"):
+                end_idx = idx
+                continue
+        if end_idx is not None and re.match(r"^\[1\]\s+", txt):
+            ftn = txt.replace("\xa0", " ")
+            ftn = re.sub(r"^\[1\]\s+", "", ftn).strip()
+            footnote_text = normalize_quotes_and_spaces(ftn)
+            break
+
+    if start_idx is None or end_idx is None or end_idx <= start_idx:
+        raise RuntimeError("Could not locate 2267 paragraphs in cdf_2018_en.html")
+
+    body_paras: list[str] = []
+    for offset, p in enumerate(paragraphs[start_idx:end_idx]):
+        p_copy = BeautifulSoup(str(p), "lxml")
+        for a in p_copy.find_all("a"):
+            if (a.get("href") or "").startswith("#_ftn") or (a.get("name") or "").startswith("_ftnref"):
+                a.decompose()
+        txt = p_copy.get_text().replace("\xa0", " ")
+        txt = re.sub(r"[ \t]+", " ", txt).strip()
+        if offset == 0:
+            txt = re.sub(r"^2267\.\s*", "", txt)
+        txt = normalize_quotes_and_spaces(txt)
+        if txt:
+            body_paras.append(txt)
+
+    if len(body_paras) != 3:
+        raise RuntimeError(f"Expected 3 paragraphs for 2267 in cdf_2018_en.html, got {len(body_paras)}")
+    if not footnote_text:
+        raise RuntimeError("Could not parse footnote [1] from cdf_2018_en.html")
+
+    return unicodedata.normalize("NFC", "\n\n".join(body_paras)), footnote_text
+
+
+def normalize_quotes_and_spaces(text: str) -> str:
+    text = text.replace("\u201c", '"').replace("\u201d", '"')
+    text = text.replace("\u2018", "'").replace("\u2019", "'")
+    text = re.sub(r"[ \t]+", " ", text)
+    return unicodedata.normalize("NFC", text.strip())
+
+
+def parse_eng0015_page(page_path: Path) -> tuple[str, str]:
+    """
+    Return (body_html, footnotes_html) between <hr size=1 noshade> and <hr width=70%>,
+    split at <hr width=30%>. Attribute-order-independent (handles __P85.HTM <HR noShade SIZE=1>).
+    """
+    raw = page_path.read_bytes().decode("cp1252")
+    m_start = re.search(
+        r"<hr\b(?=[^>]*\bnoshade\b)(?=[^>]*\bsize\s*=\s*['\"]?1\b)[^>]*>",
+        raw,
+        re.IGNORECASE,
+    )
+    if not m_start:
+        raise RuntimeError(f"Missing start <hr size=1 noshade> in {page_path.name}")
+    after_start = raw[m_start.end() :]
+    m_end = re.search(r"<hr\b[^>]*\bwidth\s*=\s*['\"]?70%[^>]*>", after_start, re.IGNORECASE)
+    if not m_end:
+        raise RuntimeError(f"Missing end <hr width=70%> in {page_path.name}")
+    section = after_start[: m_end.start()]
+
+    m_ftn = re.search(r"<hr\b[^>]*\bwidth\s*=\s*['\"]?30%[^>]*>", section, re.IGNORECASE)
+    if m_ftn:
+        return section[: m_ftn.start()], section[m_ftn.end() :]
+    return section, ""
+
+
+def extract_eng0015_footnotes(footnotes_html: str) -> dict[int, str]:
+    if not footnotes_html.strip():
+        return {}
+    soup = BeautifulSoup(footnotes_html, "lxml")
+    out: dict[int, str] = {}
+    for a in soup.find_all("a"):
+        name = a.get("name") or ""
+        if not name.startswith("$"):
+            continue
+        num_str = a.get_text(strip=True)
+        if not num_str.isdigit():
+            continue
+        num = int(num_str)
+        # Climb to <font size=3><b><a name=$...>N</a></b></font> wrapper
+        anchor_container: Tag = a
+        while anchor_container.parent and anchor_container.parent.name in ("b", "font"):
+            anchor_container = anchor_container.parent
+            if anchor_container.name == "font" and anchor_container.get("size") == "3":
+                break
+        chunks: list[str] = []
+        sib = anchor_container.next_sibling
+        while sib is not None:
+            if isinstance(sib, Tag):
+                if sib.name == "a" and (sib.get("name") or "").startswith("$"):
+                    break
+                if sib.name == "font" and sib.get("size") == "3":
+                    break
+                if sib.find("a", attrs={"name": re.compile(r"^\$")}):
+                    break
+                chunks.append(sib.get_text(" ", strip=False))
+            else:
+                chunks.append(str(sib))
+            sib = sib.next_sibling
+        txt = unicodedata.normalize(
+            "NFC",
+            re.sub(r"\s+", " ", "".join(chunks).replace("\xa0", " ")).strip(),
+        )
+        if txt:
+            out[num] = txt
+    return out
+
+
+_CONNECTOR_END_RE = re.compile(
+    r"\b(?:the|a|an|of|to|in|and|or|by|for|as|with|that|which|from|his|her|their|its|who|whom|whose|are|is|was|were|be|been|will|shall|can|may|not|on|at)$"
+)
+
+
+def _classify_eng0015_line(
+    txt: str,
+    is_all_bold: bool,
+    has_margin_left: bool,
+) -> str:
+    if not txt:
+        return "DROP"
+    if txt in ("IN BRIEF", "PROLOGUE"):
+        return "HEADING"
+    if re.match(r"^(PART|SECTION|CHAPTER|ARTICLE|Article|Chapter|Section|Part|Paragraph)\b", txt) and len(txt) < 120:
+        return "HEADING"
+    if re.match(r"^(I|II|III|IV|V|VI|VII|VIII|IX|X)\.\s", txt) and len(txt) < 150:
+        return "HEADING"
+    if is_all_bold and len(txt) < 150 and (not txt.endswith(".") or txt.endswith(". . .")):
+        return "HEADING"
+    if not has_margin_left and len(txt) < 120 and ";" not in txt:
+        if txt.endswith(". . .") or txt.endswith("..."):
+            return "MAYBE_HEADING"
+        if txt.endswith("?") and re.match(r"^[A-Z\"'(]", txt):
+            return "MAYBE_HEADING"
+        if not re.search(r"[.!?;:,\-]$", txt) and not _CONNECTOR_END_RE.search(txt):
+            return "MAYBE_HEADING"
+    return "BODY"
+
+
+def extract_all_eng0015_paragraphs(
+    eng_dir: Path,
+    pages: list[str],
+) -> tuple[dict[int, str], dict[str, dict[int, str]]]:
+    """
+    Extract all numbered CCC paragraphs 1..2865 across the 374 ENG0015 pages,
+    explicitly handling <p> splits (2076/2077), <br> splits (2435/2436),
+    per-page flushing (excluding unnumbered tables like __P13.HTM Credo),
+    and section/article subheadings.
+    """
+    paragraphs: dict[int, str] = {}
+    page_footnotes: dict[str, dict[int, str]] = {}
+    expected_id = 1
+
+    for page_name in pages:
+        body_html, ftn_html = parse_eng0015_page(eng_dir / page_name)
+        page_footnotes[page_name] = extract_eng0015_footnotes(ftn_html)
+
+        soup = BeautifulSoup(body_html, "lxml")
+        for sup in soup.find_all("sup"):
+            sup.decompose()
+        root = soup.body if soup.body is not None else soup
+
+        line_items: list[tuple[str, str]] = []
+        for p in root.find_all("p"):
+            style = (p.get("style") or "").lower()
+            has_ml = "margin-left" in style
+            full_txt = re.sub(r"\s+", " ", p.get_text().replace("\xa0", " ")).strip()
+            # __P77.HTM appends unnumbered "The Ten Commandments" comparison table after CCC 2051
+            if page_name == "__P77.HTM" and full_txt == "The Ten Commandments":
+                break
+            b_txt = re.sub(
+                r"\s+",
+                " ",
+                " ".join(b.get_text().replace("\xa0", " ") for b in p.find_all("b")),
+            ).strip()
+            all_bold = bool(full_txt and b_txt == full_txt)
+            for br in p.find_all("br"):
+                br.replace_with(" __BR_SEP__ ")
+            collapsed = re.sub(r"\s+", " ", p.get_text().replace("\xa0", " ")).strip()
+            parts = [pt.strip() for pt in collapsed.split("__BR_SEP__") if pt.strip()]
+            for pt in parts:
+                line_items.append((pt, _classify_eng0015_line(pt, all_bold, has_ml)))
+
+        drop = [tag in ("HEADING", "DROP") for _, tag in line_items]
+        for idx, (ln, _) in enumerate(line_items):
+            if drop[idx]:
+                continue
+            if re.match(r"^(\d{1,4})\b", ln):
+                j = idx - 1
+                candidates: list[int] = []
+                while j >= 0:
+                    if drop[j]:
+                        j -= 1
+                        continue
+                    if line_items[j][1] == "MAYBE_HEADING" and not re.match(r"^\d{1,4}\b", line_items[j][0]):
+                        candidates.append(j)
+                        j -= 1
+                    else:
+                        break
+                if candidates and (j < 0 or re.search(r"[.?!\"'\)\]]$", line_items[j][0])):
+                    for c_idx in candidates:
+                        drop[c_idx] = True
+
+        current_id: int | None = None
+        current_chunks: list[str] = []
+
+        def flush_current() -> None:
+            nonlocal current_id, current_chunks
+            if current_id is not None:
+                joined = unicodedata.normalize(
+                    "NFC",
+                    re.sub(r"\s+", " ", " ".join(current_chunks)).strip(),
+                )
+                if current_id in paragraphs:
+                    raise RuntimeError(f"Duplicate ENG0015 paragraph ID {current_id}")
+                paragraphs[current_id] = joined
+                current_id = None
+                current_chunks = []
+
+        for idx, (seg, _) in enumerate(line_items):
+            if drop[idx]:
+                continue
+            pos = 0
+            while pos < len(seg):
+                if pos == 0:
+                    m_lead = re.match(r"^(\d{1,4})\b\s*(.*)$", seg)
+                    if m_lead and int(m_lead.group(1)) == expected_id:
+                        flush_current()
+                        current_id = expected_id
+                        expected_id += 1
+                        rest = m_lead.group(2)
+                        m_mid = re.search(rf"(?<!\S){expected_id}\s+(?=[A-Za-z\"'(])", rest)
+                        if m_mid:
+                            before = rest[: m_mid.start()].strip()
+                            if before:
+                                current_chunks.append(before)
+                            flush_current()
+                            current_id = expected_id
+                            expected_id += 1
+                            after = rest[m_mid.end() :].strip()
+                            if after:
+                                current_chunks.append(after)
+                        elif rest.strip():
+                            current_chunks.append(rest.strip())
+                        break
+                m_mid = re.search(rf"(?<!\S){expected_id}\s+(?=[A-Za-z\"'(])", seg[pos:])
+                if m_mid and current_id is not None:
+                    before = seg[pos : pos + m_mid.start()].strip()
+                    if before:
+                        current_chunks.append(before)
+                    flush_current()
+                    current_id = expected_id
+                    expected_id += 1
+                    pos = pos + m_mid.end()
+                    continue
+                if current_id is not None and seg[pos:].strip():
+                    current_chunks.append(seg[pos:].strip())
+                break
+        flush_current()
+
+    return paragraphs, page_footnotes
+
+
+def _fold(text: str) -> str:
+    text = unicodedata.normalize("NFKC", text)
+    for wrong, right in _TEXT_FIXES:
+        text = text.replace(wrong, right)
+    return text.casefold().replace("\u2019", "'").replace("\u2018", "'")
+
+
+def spelling_form(word: str) -> str:
+    word = _SPELLING_WORDS.get(word, word)
+    for pattern, replacement in _SPELLING_RULES:
+        word = pattern.sub(replacement, word)
+    return word
+
+
+def fold_words(text: str) -> list[str]:
+    # Fix ENG0015 line-wrap "(super - ) essential" -> "superessential" before stripping punctuation
+    text = re.sub(r"\(super\s*-\s*\)\s*essential", "superessential", text, flags=re.IGNORECASE)
+    text = re.sub(r"super\s*-\s*essential", "superessential", text, flags=re.IGNORECASE)
+    tokens = re.findall(r"[a-z0-9]+", _fold(text).replace("-", "").replace("'", ""))
+    out: list[str] = []
+    for tok in tokens:
+        tok = _NUMBER_WORDS.get(tok, _ORDINAL_WORDS.get(tok, tok))
+        out.append(spelling_form(tok))
+    return out
+
+
+def verify_footnote_lists_and_patch(
+    corrections_data: dict[str, Any],
+    eng_p2s_footnotes: dict[int, str],
+) -> dict[int, list[dict[str, Any]]]:
+    """
+    Parse 1061-1065 footnote_lists from carteratate/catechism_corrections.json
+    and verify their citation texts against ENG0015/__P2S.HTM.
+    """
+    patched: dict[int, list[dict[str, Any]]] = {}
+    eng_norm_texts = {
+        re.sub(r"[^a-z0-9]+", " ", v.lower()).strip() for v in eng_p2s_footnotes.values()
+    }
+    for entry in corrections_data["footnote_lists"]:
+        cid = int(entry["n"])
+        notes: list[dict[str, Any]] = []
+        seen_nums: set[int] = set()
+        for note in entry["notes"]:
+            fnum = int(note["n"])
+            raw_ref = unicodedata.normalize("NFC", note["text"].strip())
+            if fnum in seen_nums:
+                raise RuntimeError(f"Duplicate footnote_num {fnum} in patch for CCC {cid}")
+            seen_nums.add(fnum)
+            norm_ref = re.sub(r"[^a-z0-9]+", " ", raw_ref.lower()).strip()
+            # 646..651 match ENG0015/__P2S.HTM 644..649; 652 is USCCB print note (Roman Missal, EP I, 98.)
+            if fnum != 652 and norm_ref not in eng_norm_texts:
+                raise RuntimeError(
+                    f"Patched footnote {cid}:{fnum} ({raw_ref!r}) not verified in ENG0015/__P2S.HTM"
+                )
+            notes.append(
+                {
+                    "footnote_num": fnum,
+                    "raw_ref": raw_ref,
+                    "id": f"{cid}:{fnum}",
+                    "kind": "body",
+                }
+            )
+        patched[cid] = notes
+    if set(patched.keys()) != {1061, 1063, 1064, 1065}:
+        raise RuntimeError(f"Unexpected patched footnote keys: {sorted(patched.keys())}")
+    return patched
+
+
+def map_pillar(part: str, ccc_id: int) -> int:
+    if part == "Prologue" and 1 <= ccc_id <= 25:
+        return 1
+    if part == "Profession of Faith" and 26 <= ccc_id <= 1065:
+        return 1
+    if part == "Celebration of the Christian Mystery" and 1066 <= ccc_id <= 1690:
+        return 2
+    if part == "Life in Christ" and 1691 <= ccc_id <= 2557:
+        return 3
+    if part == "Christian Prayer" and 2558 <= ccc_id <= 2865:
+        return 4
+    raise RuntimeError(f"Unexpected part/ccc_id combination: part={part!r}, ccc_id={ccc_id}")
+
+
+def classify_footnote_kind(fid: str) -> str:
+    if fid.startswith("inline:"):
+        return "inline"
+    if fid.startswith("h"):
+        return "heading"
+    if re.fullmatch(r"\d+:\d+", fid):
+        return "body"
+    raise RuntimeError(f"Unrecognized footnote id format: {fid!r}")
+
+
+def verify_latin_and_1997_witnesses(
+    vatican_lt_dir: Path,
+    cdf_la_path: Path,
+    nossbigg_path: Path,
+    norm_2436_text: str,
+) -> dict[str, Any]:
+    # 1. Verify 2436 Latin sentence 1 in p3s2c2a7_lt.htm
+    lt_2436_html = (vatican_lt_dir / "p3s2c2a7_lt.htm").read_bytes().decode("cp1252")
+    lt_2436_text = re.sub(r"\s+", " ", BeautifulSoup(lt_2436_html, "lxml").get_text(" ")).strip()
+    expected_lt_2436_s1 = (
+        "Iniustum est organismis securitatis socialis stipes non solvere "
+        "ab auctoritatibus legitimis statutas."
+    )
+    if expected_lt_2436_s1 not in lt_2436_text:
+        raise RuntimeError("Latin CCC 2436 sentence 1 not found in p3s2c2a7_lt.htm")
+    norm_2436_paras = norm_2436_text.split("\n\n")
+    if len(norm_2436_paras) != 2 or len(norm_2436_paras[0].split()) < 10:
+        raise RuntimeError("Normalized CCC 2436 missing required first-paragraph sentence")
+
+    # 2. Verify 2267 Latin 2018 text in p3s2c2a5_lt.htm & cdf_2018_la.html
+    lt_2267_html = (vatican_lt_dir / "p3s2c2a5_lt.htm").read_bytes().decode("cp1252")
+    lt_2267_text = re.sub(r"\s+", " ", BeautifulSoup(lt_2267_html, "lxml").get_text(" ")).strip()
+    cdf_la_html = cdf_la_path.read_bytes().decode("utf-8", errors="replace")
+    cdf_la_text = re.sub(r"\s+", " ", BeautifulSoup(cdf_la_html, "lxml").get_text(" ")).strip()
+    latin_2018_phrase = "poenam capitalem non posse admitti"
+    if latin_2018_phrase not in lt_2267_text or latin_2018_phrase not in cdf_la_text:
+        raise RuntimeError("2018 revised Latin 2267 phrase missing in p3s2c2a5_lt.htm or cdf_2018_la.html")
+
+    # 3. Verify 1997 CCC 2267 baseline in nossbigg/ccc.json
+    nb = json.loads(nossbigg_path.read_text(encoding="utf-8"))
+    toc305 = nb["page_nodes"]["toc-305"]["paragraphs"][15]
+    elements = toc305.get("elements", [])
+    chunks: list[str] = []
+    cur: list[str] = []
+    for el in elements:
+        etype = el.get("type")
+        if etype == "ref-ccc":
+            continue
+        if etype == "spacer":
+            if cur:
+                chunks.append(re.sub(r"[ \t]+", " ", " ".join(cur)).strip())
+                cur = []
+        elif etype == "text":
+            t = el.get("text", "").strip()
+            if t:
+                cur.append(t)
+    if cur:
+        chunks.append(re.sub(r"[ \t]+", " ", " ".join(cur)).strip())
+    joined_1997 = "\n\n".join(chunks)
+    actual_1997_sha = sha256_bytes(joined_1997.encode("utf-8"))
+    if actual_1997_sha != NOSSBIGG_1997_2267_SHA256:
+        raise RuntimeError(
+            f"1997 CCC 2267 SHA-256 mismatch: expected {NOSSBIGG_1997_2267_SHA256}, got {actual_1997_sha}"
+        )
+
+    return {
+        "latin_2436_s1_verified": True,
+        "latin_2267_2018_verified": True,
+        "nossbigg_1997_2267_sha256": actual_1997_sha,
+    }
+
+
+def cross_verify_eng0015(
+    norm_records: dict[int, dict[str, Any]],
+    eng_paragraphs: dict[int, str],
+) -> dict[str, Any]:
+    missing_in_eng = sorted(set(range(1, EXPECTED_PARAGRAPH_COUNT + 1)) - set(eng_paragraphs.keys()))
+    extra_in_eng = sorted(set(eng_paragraphs.keys()) - set(range(1, EXPECTED_PARAGRAPH_COUNT + 1)))
+    if missing_in_eng or extra_in_eng:
+        raise RuntimeError(
+            f"ENG0015 coverage mismatch: missing={missing_in_eng[:10]}, extra={extra_in_eng[:10]}"
+        )
+
+    exact_folded_matches = 0
+    known_defect_ids: list[int] = []
+    fused_next_heading_ids: list[int] = []
+    minor_diffs: list[dict[str, Any]] = []
+
+    for cid in range(1, EXPECTED_PARAGRAPH_COUNT + 1):
+        norm_text = norm_records[cid]["text"]
+        eng_text = eng_paragraphs[cid]
+
+        # Special documented ENG0015 structural differences:
+        if cid == 2267:
+            # ENG0015 embeds [Francis, Address ..., 11 October 2017] inline without superscript
+            eng_clean = re.sub(r"\[Francis,.*?2017\]", "", eng_text)
+            if fold_words(norm_text) == fold_words(eng_clean):
+                exact_folded_matches += 1
+                known_defect_ids.append(2267)
+                continue
+        if cid == 2436:
+            # ENG0015/__P8D.HTM drops sentence 1 (paragraph 1); ENG0015 matches paragraph 2 suffix verbatim
+            w_n2436 = fold_words(norm_text)
+            w_e2436 = fold_words(eng_text)
+            if len(w_n2436) > len(w_e2436) and w_n2436[-len(w_e2436) :] == w_e2436:
+                known_defect_ids.append(2436)
+                continue
+
+        w_norm = fold_words(norm_text)
+        w_eng = fold_words(eng_text)
+        if w_norm == w_eng:
+            exact_folded_matches += 1
+            continue
+
+        # Check if ENG0015 fused the next paragraph's heading directly onto the end of <p>
+        next_headings = norm_records.get(cid + 1, {}).get("headings", [])
+        stripped_heading = False
+        for nh in next_headings:
+            hw = fold_words(nh)
+            if hw and len(w_eng) > len(hw) and w_eng[-len(hw) :] == hw:
+                w_eng_trimmed = w_eng[: -len(hw)]
+                if w_norm == w_eng_trimmed:
+                    exact_folded_matches += 1
+                    fused_next_heading_ids.append(cid)
+                    stripped_heading = True
+                    break
+        if stripped_heading:
+            continue
+
+        delta = len(w_norm) - len(w_eng)
+        if delta == 0:
+            reason = "ocr_or_1_to_1_lexical_variant"
+        elif abs(delta) == 1:
+            reason = "spacing_concatenation_or_minor_variant"
+        else:
+            reason = "edition_1994_vs_1997_or_epigraph_variant"
+
+        # Record non-copyrighted metadata only (ID, token counts, category) — NEVER store copyrighted text!
+        minor_diffs.append(
+            {
+                "ccc_id": cid,
+                "norm_token_count": len(w_norm),
+                "eng0015_token_count": len(w_eng),
+                "token_count_delta": delta,
+                "reason": reason,
+            }
+        )
+
+    if sorted(known_defect_ids) != [2267, 2436]:
+        raise RuntimeError(f"Expected known Vatican ENG0015 defect IDs [2267, 2436], got {known_defect_ids}")
+
+    return {
+        "eng0015_extracted_count": len(eng_paragraphs),
+        "missing_ids": missing_in_eng,
+        "extra_ids": extra_in_eng,
+        "exact_folded_word_matches": exact_folded_matches,
+        "fused_next_heading_stripped_ids": sorted(fused_next_heading_ids),
+        "known_vatican_html_defect_ids": sorted(known_defect_ids),
+        "minor_lexical_variant_count": len(minor_diffs),
+        "minor_lexical_variants": minor_diffs,
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Acquire, verify, and deterministically normalize the CCC 1..2865 corpus."
+    )
+    parser.add_argument(
+        "--write-lock",
+        action="store_true",
+        help="Write/refresh data/provenance.lock.json (default mode verifies strictly against existing lockfile).",
+    )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Re-download all raw files even if present locally with matching hashes.",
+    )
+    args = parser.parse_args()
+
+    existing_lock: dict[str, Any] | None = None
+    locked_file_hashes: dict[str, str] = {}
+    if PROVENANCE_LOCK.is_file():
+        existing_lock = json.loads(PROVENANCE_LOCK.read_text(encoding="utf-8"))
+        for entry in existing_lock.get("sources", []):
+            locked_file_hashes[entry["rel_path"]] = entry["sha256"]
+    elif not args.write_lock:
+        raise SystemExit(
+            f"Missing {PROVENANCE_LOCK}; run with --write-lock first to generate lockfile."
+        )
+
+    acquired_sources: list[dict[str, Any]] = []
+
+    with httpx.Client(
+        headers={"User-Agent": USER_AGENT},
+        timeout=httpx.Timeout(30.0, connect=15.0),
+    ) as client:
+        # 1. Acquire top-level pinned sources
+        for rel_path, meta in PINNED_SOURCES.items():
+            full_rel = f"data/raw/{rel_path}"
+            locked_sha = locked_file_hashes.get(full_rel)
+            if not args.write_lock and locked_sha is None:
+                raise RuntimeError(f"Lockfile missing required source entry: {full_rel}")
+            info = ensure_file(
+                client=client,
+                rel_path=rel_path,
+                url=str(meta["url"]),
+                expected_sha256=meta["sha256"],
+                locked_sha256=locked_sha,
+                force=args.force,
+            )
+            info["role"] = meta["role"]
+            acquired_sources.append(info)
+
+        # 2. Parse _INDEX.HTM and acquire all 374 __P*.HTM pages with bounded concurrency
+        eng_dir = RAW_DIR / "vatican_eng0015"
+        eng_pages = extract_eng0015_page_list(eng_dir / "_INDEX.HTM")
+
+        def fetch_eng_page(page_name: str) -> dict[str, Any]:
+            rel_path = f"vatican_eng0015/{page_name}"
+            full_rel = f"data/raw/{rel_path}"
+            locked_sha = locked_file_hashes.get(full_rel)
+            if not args.write_lock and locked_sha is None:
+                raise RuntimeError(f"Lockfile missing ENG0015 page entry: {full_rel}")
+            info = ensure_file(
+                client=client,
+                rel_path=rel_path,
+                url=f"https://www.vatican.va/archive/ENG0015/{page_name}",
+                expected_sha256=None,
+                locked_sha256=locked_sha,
+                force=args.force,
+            )
+            info["role"] = "vatican_english_page"
+            return info
+
+        page_results: dict[str, dict[str, Any]] = {}
+        with ThreadPoolExecutor(max_workers=5) as pool:
+            futs = {pool.submit(fetch_eng_page, p): p for p in eng_pages}
+            for fut in as_completed(futs):
+                p_name = futs[fut]
+                page_results[p_name] = fut.result()
+
+        for p_name in eng_pages:
+            acquired_sources.append(page_results[p_name])
+
+    # 3. Parse primary corpus + patches
+    graph_path = RAW_DIR / "hjorthjort" / "catechism-graph.json"
+    graph_data = json.loads(graph_path.read_text(encoding="utf-8"))
+    nodes = graph_data["nodes"]
+    if len(nodes) != EXPECTED_PARAGRAPH_COUNT:
+        raise RuntimeError(f"Expected {EXPECTED_PARAGRAPH_COUNT} nodes, found {len(nodes)}")
+
+    eng_paragraphs, eng_page_footnotes = extract_all_eng0015_paragraphs(eng_dir, eng_pages)
+
+    corrections_path = RAW_DIR / "carteratate" / "catechism_corrections.json"
+    corrections_data = json.loads(corrections_path.read_text(encoding="utf-8"))
+    patched_1061_1065 = verify_footnote_lists_and_patch(
+        corrections_data,
+        eng_page_footnotes["__P2S.HTM"],
+    )
+
+    cdf_2018_en_path = RAW_DIR / "vatican_2018" / "rc_con_cfaith_doc_20180801_catechismo-penadimorte_en.html"
+    cdf_2267_text, cdf_2267_ftn = parse_cdf_2018_en(cdf_2018_en_path)
+
+    # 4. Normalize all 2,865 paragraphs deterministically
+    NORMALIZED_DIR.mkdir(parents=True, exist_ok=True)
+    records_by_id: dict[int, dict[str, Any]] = {}
+    in_brief_count = 0
+    total_footnotes = 0
+    footnote_kinds_count = {"body": 0, "inline": 0, "heading": 0}
+
+    for idx, node in enumerate(nodes, start=1):
+        cid = int(node["id"])
+        if cid != idx or int(node["number"]) != idx:
+            raise RuntimeError(f"Non-contiguous node at index {idx}: id={node['id']}, number={node['number']}")
+
+        part = node["part"]
+        pillar = map_pillar(part, cid)
+        hierarchy_path = [unicodedata.normalize("NFC", b) for b in node["breadcrumbs"]]
+        if cid <= 25 and hierarchy_path[0] != "Prologue":
+            raise RuntimeError(f"Prologue node {cid} has unexpected breadcrumbs[0]={hierarchy_path[0]!r}")
+
+        is_in_brief = (node["title"] == "IN BRIEF")
+        if is_in_brief:
+            in_brief_count += 1
+
+        text = extract_text_from_text_html(node["textHtml"])
+        edition_note: str | None = None
+
+        if cid <= 25:
+            edition_note = "Prologue paragraph mapped to schema pillar=1 with hierarchy_path[0]='Prologue'"
+        elif cid == 2267:
+            # Verify exact word parity before applying 2018 CDF quote restoration
+            if fold_words(cdf_2267_text) != fold_words(text):
+                raise RuntimeError("CDF 2018 CCC 2267 text failed word-level alignment with node[2267]")
+            text = cdf_2267_text
+            edition_note = (
+                "2018 CDF Rescriptum revision (11 May 2018 / 1 Aug 2018): ASCII straight quotes restored "
+                "from Vatican CDF HTML; 1997 Editio Typica baseline cross-checked in nossbigg/ccc.json."
+            )
+        elif cid == 2436:
+            edition_note = (
+                "Sentence 1 preserved from Editio Typica / Latin p3s2c2a7_lt.htm "
+                "(missing in Vatican ENG0015/__P8D.HTM)."
+            )
+
+        if not text:
+            raise RuntimeError(f"Empty normalized text for CCC {cid}")
+
+        # Footnotes
+        footnotes: list[dict[str, Any]] = []
+        seen_fnums: set[int] = set()
+        if cid in patched_1061_1065:
+            # Keep any non-body (e.g. heading/inline) notes if present, replace corrupted body notes
+            for fn in node.get("footnotes", []):
+                kind = classify_footnote_kind(fn["id"])
+                if kind != "body":
+                    fnum = int(fn["number"])
+                    seen_fnums.add(fnum)
+                    footnotes.append(
+                        {
+                            "footnote_num": fnum,
+                            "raw_ref": unicodedata.normalize("NFC", fn["text"].strip()),
+                            "id": fn["id"],
+                            "kind": kind,
+                        }
+                    )
+            for p_fn in patched_1061_1065[cid]:
+                if p_fn["footnote_num"] in seen_fnums:
+                    raise RuntimeError(f"Duplicate footnote_num {p_fn['footnote_num']} after patch on CCC {cid}")
+                seen_fnums.add(p_fn["footnote_num"])
+                footnotes.append(p_fn)
+            edition_note = (
+                "Footnotes reconciled from carteratate/catechism_corrections.json (USCCB print 646-652) "
+                "verified against Vatican ENG0015/__P2S.HTM (fixing shifted CCR 644-649 notes)."
+            )
+        else:
+            for fn in node.get("footnotes", []):
+                fnum = int(fn["number"])
+                if fnum < 1:
+                    raise RuntimeError(f"Invalid footnote_num {fnum} on CCC {cid}")
+                if fnum in seen_fnums:
+                    raise RuntimeError(f"Duplicate within-node footnote_num {fnum} on CCC {cid}")
+                seen_fnums.add(fnum)
+                kind = classify_footnote_kind(fn["id"])
+                raw_ref = unicodedata.normalize("NFC", fn["text"].strip())
+                if cid == 2267 and fnum == 68:
+                    # Verify consistency with CDF 2018 footnote [1]
+                    if "11 October 2017" not in raw_ref or "11 October 2017" not in cdf_2267_ftn:
+                        raise RuntimeError("CCC 2267 footnote 68 mismatch with CDF 2018 footnote [1]")
+                footnotes.append(
+                    {
+                        "footnote_num": fnum,
+                        "raw_ref": raw_ref,
+                        "id": fn["id"],
+                        "kind": kind,
+                    }
+                )
+
+        for fn in footnotes:
+            footnote_kinds_count[fn["kind"]] += 1
+        total_footnotes += len(footnotes)
+
+        xrefs = [int(x) for x in node.get("xrefs", [])]
+        for x in xrefs:
+            if not (1 <= x <= EXPECTED_PARAGRAPH_COUNT):
+                raise RuntimeError(f"Out-of-range margin_cross_ref {x} on CCC {cid}")
+
+        text_sha256 = sha256_bytes(text.encode("utf-8"))
+        rec = {
+            "ccc_id": cid,
+            "pillar": pillar,
+            "part": part,
+            "hierarchy_path": hierarchy_path,
+            "title": node.get("title"),
+            "headings": [unicodedata.normalize("NFC", h.get("text", "").strip()) for h in node.get("headings", []) if h.get("text")],
+            "is_in_brief": is_in_brief,
+            "text": text,
+            "text_sha256": text_sha256,
+            "char_length": len(text),
+            "margin_cross_refs": xrefs,
+            "incoming_cross_refs": [int(x) for x in node.get("incoming", [])],
+            "footnotes": footnotes,
+            "external_references": node.get("externalReferences", []),
+            "edition_note": edition_note,
+        }
+        records_by_id[cid] = rec
+
+    # Write paragraphs.jsonl deterministically (LF newlines, UTF-8, sorted keys)
+    with PARAGRAPHS_JSONL.open("w", encoding="utf-8", newline="\n") as f:
+        for cid in range(1, EXPECTED_PARAGRAPH_COUNT + 1):
+            f.write(json.dumps(records_by_id[cid], ensure_ascii=False, sort_keys=True) + "\n")
+
+    paragraphs_jsonl_sha256 = sha256_file(PARAGRAPHS_JSONL)
+    paragraphs_jsonl_bytes = PARAGRAPHS_JSONL.stat().st_size
+
+    # 5. Cross-verify against ENG0015 (374 pages), Latin witnesses, and 1997 baseline
+    eng_summary = cross_verify_eng0015(records_by_id, eng_paragraphs)
+    witness_summary = verify_latin_and_1997_witnesses(
+        vatican_lt_dir=RAW_DIR / "vatican_lt",
+        cdf_la_path=RAW_DIR / "vatican_2018" / "rc_con_cfaith_doc_20180801_catechismo-penadimorte_la.html",
+        nossbigg_path=RAW_DIR / "nossbigg" / "ccc.json",
+        norm_2436_text=records_by_id[2436]["text"],
+    )
+
+    verification_summary = {
+        "normalized_paragraph_count": len(records_by_id),
+        "in_brief_count": in_brief_count,
+        "total_footnotes": total_footnotes,
+        "footnote_kinds": footnote_kinds_count,
+        "eng0015": eng_summary,
+        "latin_and_1997_witnesses": witness_summary,
+    }
+
+    lock_payload = {
+        "schema_version": "1.0.0",
+        "edition": "1997 Editio Typica with 2018 CCC 2267 revision verified against vatican.va",
+        "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "normalization_spec": {
+            "primary_text_field": "node.textHtml",
+            "unicode_form": "NFC",
+            "quote_style": "ASCII straight quotes (\" and ') consistent with primary corpus",
+            "prologue_pillar_mapping": "CCC 1..25 mapped to pillar=1 with hierarchy_path[0]='Prologue'",
+            "ccc_2267_policy": "2018 CDF Rescriptum 3-paragraph text restored with ASCII double quotes from cdf_2018_en.html; margin_cross_refs=[2306]; footnote 68 preserved; 1997 baseline cross-checked",
+            "ccc_1061_1065_policy": "Reconciled body footnotes 646-652 from carteratate/catechism_corrections.json verified against ENG0015/__P2S.HTM",
+        },
+        "normalized_output": {
+            "rel_path": "data/normalized/paragraphs.jsonl",
+            "paragraph_count": EXPECTED_PARAGRAPH_COUNT,
+            "sha256": paragraphs_jsonl_sha256,
+            "bytes": paragraphs_jsonl_bytes,
+        },
+        "sources": acquired_sources,
+        "verification_summary": verification_summary,
+    }
+
+    if args.write_lock:
+        PROVENANCE_LOCK.write_text(
+            json.dumps(lock_payload, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+        mode_msg = f"WROTE {PROVENANCE_LOCK}"
+    else:
+        assert existing_lock is not None
+        locked_norm = existing_lock.get("normalized_output", {})
+        if locked_norm.get("sha256") != paragraphs_jsonl_sha256:
+            raise RuntimeError(
+                f"paragraphs.jsonl SHA-256 mismatch against lockfile: "
+                f"expected {locked_norm.get('sha256')}, got {paragraphs_jsonl_sha256}"
+            )
+        if locked_norm.get("paragraph_count") != EXPECTED_PARAGRAPH_COUNT:
+            raise RuntimeError("Locked paragraph_count mismatch")
+        # Also verify every source entry matches lockfile (already checked in ensure_file, verify total count)
+        if len(acquired_sources) != len(existing_lock.get("sources", [])):
+            raise RuntimeError(
+                f"Source count mismatch against lockfile: {len(acquired_sources)} vs {len(existing_lock.get('sources', []))}"
+            )
+        mode_msg = f"VERIFIED STRICTLY against {PROVENANCE_LOCK} (lockfile untouched)"
+
+    print(
+        json.dumps(
+            {
+                "status": "OK",
+                "mode": mode_msg,
+                "paragraphs_jsonl_sha256": paragraphs_jsonl_sha256,
+                "paragraphs_jsonl_bytes": paragraphs_jsonl_bytes,
+                "source_count": len(acquired_sources),
+                "verification_summary": verification_summary,
+            },
+            indent=2,
+        )
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

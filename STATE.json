@@ -1,18 +1,18 @@
 {
   "project": "CCC-lean-compilation",
   "charter_drive_id": "1_3_WGlQx7BuDD8o6NOPs2X7GdwWd-ANJ",
-  "current_phase": "PRE_KICKOFF",
+  "current_phase": "PHASE_0_VERIFIED",
   "active_wave": null,
   "toolchain": {
-    "lean4_installed": false,
-    "z3_installed": false
+    "lean4_installed": true,
+    "z3_installed": true
   },
   "phases": {
     "phase_0_corpus_and_provenance": {
-      "status": "pending",
+      "status": "verified",
       "gate_command": "python3 scripts/verify_gate.py --phase 0",
-      "verified_at": null,
-      "git_commit": null
+      "verified_at": "2026-12-12T00:03:16Z",
+      "git_commit": "chore(gate): verify phase 0"
     },
     "phase_1_structural_graph_and_registers": {
       "status": "pending",
@@ -41,7 +41,7 @@
   },
   "metrics": {
     "total_target_paragraphs": 2865,
-    "normalized_paragraphs": 0,
+    "normalized_paragraphs": 2865,
     "classified_paragraphs": 0,
     "adjudicated_clusters": 0,
     "implicit_premises_cataloged": 0,

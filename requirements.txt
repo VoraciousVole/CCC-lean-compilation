@@ -1,0 +1,10 @@
+# Pinned Python dependencies for CCC-lean-compilation (Python 3.12+)
+z3-solver==5.5.0.0
+jsonschema==4.26.0
+beautifulsoup4==4.15.0
+lxml==6.2.1
+requests==2.34.2
+httpx==0.29.0
+pypdf==7.3.1
+networkx==3.7
+pytest==9.2.0
