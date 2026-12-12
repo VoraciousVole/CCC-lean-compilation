@@ -6,7 +6,7 @@
 - **Active Wave:** `null`
 - **Verified Baseline:**
   - Toolchain: `leanprover/lean4:v4.36.0` (`Lake 5.0.0-src+611c117`, `elan 4.5.0`), Python `3.12.16`, Z3 `5.5.0` (`z3-solver==5.5.0.0`).
-  - Corpus: `2,865 / 2,865` normalized paragraphs (`data/normalized/paragraphs.jsonl`, SHA-256 `64e6e3004215f1463041fc7a07605444ca656cf946be35034e11bdb11cbebc18`), locked across `383` raw sources in `data/provenance.lock.json`, cross-verified against Vatican `ENG0015` (374 pages), `catechism_lt`, CDF 2018 `2267`, and `nossbigg` 1997 baseline.
+  - Corpus: `2,865 / 2,865` normalized paragraphs (`data/normalized/paragraphs.jsonl`, `4,597,435` bytes, SHA-256 `def4722e69994cb5acb620629bfb9e42c1a7a49812e2c217598ff5f07ebc9653`), locked across `383` raw sources in `data/provenance.lock.json` (`153,289` bytes, SHA-256 `40def3cb1046257823c4a09ec714af1fc253d62ae74879979042f9742089287f`), with `63` verified textual/OCR errata reconciled (`60` pinned/auto-why entries from `carteratate/catechism_corrections.json` SHA-256 `7fb9f90a4feb121bece7fc7139612b70e0d105f01402ea52df9709d98fd4e39d` + `6` mechanical regex fixes) and cross-verified against Vatican `ENG0015` (374 pages: `2,712` exact folded matches, `1` `2436` defect, `152` minor/edition variants), `catechism_lt`, CDF 2018 `2267`, and `nossbigg` 1997 baseline.
   - Build & Hygiene: `lake build` and `python3 scripts/verify_gate.py --phase 0` verified clean (`0` errors, Git hygiene green).
 
 ---

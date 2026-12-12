@@ -92,9 +92,89 @@ PINNED_SOURCES: dict[str, dict[str, str | None]] = {
     },
     "carteratate/catechism_corrections.json": {
         "url": "https://raw.githubusercontent.com/carteratate/body-of-christ/9618a33d71082d3886c2a8c1c8dd2986487a3c68/datapipeline/ingest/catechism_corrections.json",
-        "sha256": None,
+        "sha256": "7fb9f90a4feb121bece7fc7139612b70e0d105f01402ea52df9709d98fd4e39d",
         "role": "editorial_and_footnote_errata",
     },
+}
+
+# Dynamic zero-copyright errata selection rules against pinned carteratate/catechism_corrections.json
+_AUTO_CORRECTION_WHYS = frozenset(
+    {
+        "words dropped by the US site",
+        "word dropped by the US site",
+        "word dropped by the US site, punctuation",
+        "stray characters",
+        "split word",
+        "missing full stop",
+        "missing opening quote",
+        "heading inside the paragraph, as printed",
+        "Greek accents",
+    }
+)
+EXPECTED_AUTO_CORRECTION_COUNT = 11
+
+_PINNED_CORRECTION_KEYS: frozenset[tuple[int, str]] = frozenset(
+    {
+        (9, "52e13b4c83eb558e"),
+        (30, "b4287a7c88d1073d"),
+        (47, "b5feaf766a09a146"),
+        (53, "0626f676eea9ab5a"),
+        (186, "4ba733e590a41819"),
+        (197, "fd90f27151660e34"),
+        (232, "5294b702a977e4b6"),
+        (258, "0acc304c4d351d83"),
+        (426, "757f11ada12e6925"),
+        (430, "bea154fc512349d8"),
+        (515, "360cc6752a6fa470"),
+        (548, "7dbadccde9dc2365"),
+        (673, "5dff6baece414a2a"),
+        (696, "4cc7bd43714a04c4"),
+        (702, "a162aecb94767974"),
+        (797, "aabede90e7623d69"),
+        (978, "7af5b6854495bccd"),
+        (1106, "a2935c1d47f94d9e"),
+        (1113, "e0b820a407387688"),
+        (1136, "3e4309bfa233d4a1"),
+        (1170, "a64890d8f15a3e26"),
+        (1289, "a584c5cea279bd40"),
+        (1367, "e148b11b5ac7d9f3"),
+        (1372, "a938ed06fbff54f2"),
+        (1405, "001372fb9ae2e2ef"),
+        (1434, "c14a30ec30b216ab"),
+        (1475, "e5a8cf48912f14a9"),
+        (1567, "c638de4e5a996b0a"),
+        (1584, "acda002e12b312da"),
+        (1617, "3454fb246b8fbd2b"),
+        (1965, "5ae2dadb77b56215"),
+        (2103, "2a4286bc7ce391cd"),
+        (2289, "56688356e91ef501"),
+        (2296, "f9f10772bb3a04eb"),
+        (2309, "cc834326c39d1965"),
+        (2425, "e745df1fcda88082"),
+        (2559, "c915f27f4190d8bd"),
+        (2573, "e94f36903dd24cbe"),
+        (2648, "c9df5d4ac856fe83"),
+        (2697, "a25a36d14347ccbd"),
+        (2701, "3a7a70f04a35b1cb"),
+        (2704, "31470415b7a74185"),
+        (2710, "3e4096e626fc9a5f"),
+        (2711, "5f4e55e84ef1d6c6"),
+        (2731, "d11d6cf349f3570f"),
+        (2757, "9dac6a6560d2ea4f"),
+        (2825, "8c84f2292186e255"),
+        (2830, "ee14b23385c07485"),
+        (2845, "6faecd19a9e7d89e"),
+    }
+)
+EXPECTED_CARTERATATE_PATCH_COUNT = 60
+
+_MECHANICAL_REGEX_FIXES: dict[int, tuple[re.Pattern[str], str, str]] = {
+    119: (re.compile(r'\."([A-Z])'), r'." \1', "insert space after period-quote"),
+    529: (re.compile(r'([A-Z][a-z]+)-([a-z]{3})\b'), "\\1 \u2014 \\2", "normalize unspaced em-dash"),
+    561: (re.compile(r'" ([A-Z])'), r'" (\1', "restore missing opening parenthesis"),
+    2583: (re.compile(r"\bof he (?=[a-z]+)"), "of the ", "fix missing letter in definite article"),
+    2616: (re.compile(r"\bhas-been\b"), "has been", "remove stray hyphen"),
+    2657: (re.compile(r"\bus-to\b"), "us to", "remove stray hyphen"),
 }
 
 # UK/US spelling folding rules documented in carteratate/body-of-christ + USCCB/CCR variants
@@ -685,6 +765,102 @@ def verify_footnote_lists_and_patch(
     return patched
 
 
+def append_edition_note(existing: str | None, note: str) -> str:
+    if existing:
+        return f"{existing}; {note}"
+    return note
+
+
+def select_textual_errata_patches(
+    corrections_data: dict[str, Any],
+) -> dict[int, list[dict[str, Any]]]:
+    """
+    Dynamically select verified editorial & OCR errata from carteratate/catechism_corrections.json
+    by _AUTO_CORRECTION_WHYS (11 entries) and _PINNED_CORRECTION_KEYS (49 entries = 60 total)
+    without embedding copyrighted prose in source control.
+    """
+    selected_by_id: dict[int, list[dict[str, Any]]] = {}
+    matched_pinned: set[tuple[int, str]] = set()
+    auto_count = 0
+    total_selected = 0
+
+    for entry in corrections_data["corrections"]:
+        cid = int(entry["n"])
+        find_hash = sha256_bytes(entry["find"].encode("utf-8"))[:16]
+        key = (cid, find_hash)
+        in_auto = entry["why"] in _AUTO_CORRECTION_WHYS
+        in_pinned = key in _PINNED_CORRECTION_KEYS
+        if in_auto:
+            auto_count += 1
+        if in_pinned:
+            if key in matched_pinned:
+                raise RuntimeError(f"Duplicate pinned correction key in source data: {key}")
+            matched_pinned.add(key)
+        if in_auto or in_pinned:
+            selected_by_id.setdefault(cid, []).append(entry)
+            total_selected += 1
+
+    missing_pinned = sorted(_PINNED_CORRECTION_KEYS - matched_pinned)
+    if missing_pinned:
+        raise RuntimeError(f"Missing pinned carteratate correction keys: {missing_pinned}")
+    if auto_count != EXPECTED_AUTO_CORRECTION_COUNT:
+        raise RuntimeError(
+            f"Expected {EXPECTED_AUTO_CORRECTION_COUNT} auto-why corrections, got {auto_count}"
+        )
+    if total_selected != EXPECTED_CARTERATATE_PATCH_COUNT:
+        raise RuntimeError(
+            f"Expected {EXPECTED_CARTERATATE_PATCH_COUNT} selected carteratate patches, got {total_selected}"
+        )
+    return selected_by_id
+
+
+def validate_post_normalization_invariants(
+    records_by_id: dict[int, dict[str, Any]],
+) -> dict[str, int]:
+    """
+    Assert strict post-normalization invariants across all 2,865 paragraphs:
+      - 0 curly quotes (U+2018, U+2019, U+201C, U+201D)
+      - 0 paragraphs missing terminal punctuation ([.!?:])
+      - 0 HTML angle brackets (< or >)
+      - 0 double spaces
+      - 0 non-NFC texts
+    """
+    curly_chars = ("\u2018", "\u2019", "\u201c", "\u201d")
+    curly_ids: list[int] = []
+    missing_punct_ids: list[int] = []
+    html_ids: list[int] = []
+    double_space_ids: list[int] = []
+    non_nfc_ids: list[int] = []
+
+    for cid in range(1, EXPECTED_PARAGRAPH_COUNT + 1):
+        text = records_by_id[cid]["text"]
+        if any(ch in text for ch in curly_chars):
+            curly_ids.append(cid)
+        if not re.search(r'[.!?:]["\'\)\]]*$', text):
+            missing_punct_ids.append(cid)
+        if "<" in text or ">" in text:
+            html_ids.append(cid)
+        if "  " in text:
+            double_space_ids.append(cid)
+        if unicodedata.normalize("NFC", text) != text:
+            non_nfc_ids.append(cid)
+
+    if curly_ids or missing_punct_ids or html_ids or double_space_ids or non_nfc_ids:
+        raise RuntimeError(
+            "Post-normalization invariant failure: "
+            f"curly={curly_ids}, missing_punct={missing_punct_ids}, "
+            f"html={html_ids}, double_space={double_space_ids}, non_nfc={non_nfc_ids}"
+        )
+
+    return {
+        "curly_quote_count": 0,
+        "missing_terminal_punctuation_count": 0,
+        "html_angle_bracket_count": 0,
+        "double_space_count": 0,
+        "non_nfc_count": 0,
+    }
+
+
 def map_pillar(part: str, ccc_id: int) -> int:
     if part == "Prologue" and 1 <= ccc_id <= 25:
         return 1
@@ -958,6 +1134,7 @@ def main() -> int:
         corrections_data,
         eng_page_footnotes["__P2S.HTM"],
     )
+    selected_errata_by_id = select_textual_errata_patches(corrections_data)
 
     cdf_2018_en_path = RAW_DIR / "vatican_2018" / "rc_con_cfaith_doc_20180801_catechismo-penadimorte_en.html"
     cdf_2267_text, cdf_2267_ftn = parse_cdf_2018_en(cdf_2018_en_path)
@@ -968,6 +1145,9 @@ def main() -> int:
     in_brief_count = 0
     total_footnotes = 0
     footnote_kinds_count = {"body": 0, "inline": 0, "heading": 0}
+    applied_carteratate_count = 0
+    applied_regex_count = 0
+    patched_errata_ids: list[int] = []
 
     for idx, node in enumerate(nodes, start=1):
         cid = int(node["id"])
@@ -1004,6 +1184,43 @@ def main() -> int:
                 "(missing in Vatican ENG0015/__P8D.HTM)."
             )
 
+        # Apply verified editorial & OCR errata patches dynamically
+        patch_reasons: list[str] = []
+        if cid in selected_errata_by_id:
+            for entry in selected_errata_by_id[cid]:
+                cnt = text.count(entry["find"])
+                if cnt != 1:
+                    raise RuntimeError(
+                        f"Expected unique match (count == 1) for carteratate patch on CCC {cid} "
+                        f"(why={entry['why']!r}), got {cnt}"
+                    )
+                text = unicodedata.normalize("NFC", text.replace(entry["find"], entry["replace"], 1))
+                applied_carteratate_count += 1
+                reason_tag = f"carteratate:{entry['why']}"
+                if reason_tag not in patch_reasons:
+                    patch_reasons.append(reason_tag)
+
+        if cid in _MECHANICAL_REGEX_FIXES:
+            pat, repl, desc = _MECHANICAL_REGEX_FIXES[cid]
+            new_text, cnt = pat.subn(repl, text)
+            if cnt != 1:
+                raise RuntimeError(
+                    f"Expected unique regex match (count == 1) for mechanical fix {desc!r} "
+                    f"on CCC {cid}, got {cnt}"
+                )
+            text = unicodedata.normalize("NFC", new_text)
+            applied_regex_count += 1
+            reason_tag = f"mechanical:{desc}"
+            if reason_tag not in patch_reasons:
+                patch_reasons.append(reason_tag)
+
+        if patch_reasons:
+            patched_errata_ids.append(cid)
+            edition_note = append_edition_note(
+                edition_note,
+                f"Textual errata reconciled ({'; '.join(patch_reasons)})",
+            )
+
         if not text:
             raise RuntimeError(f"Empty normalized text for CCC {cid}")
 
@@ -1030,9 +1247,10 @@ def main() -> int:
                     raise RuntimeError(f"Duplicate footnote_num {p_fn['footnote_num']} after patch on CCC {cid}")
                 seen_fnums.add(p_fn["footnote_num"])
                 footnotes.append(p_fn)
-            edition_note = (
+            edition_note = append_edition_note(
+                edition_note,
                 "Footnotes reconciled from carteratate/catechism_corrections.json (USCCB print 646-652) "
-                "verified against Vatican ENG0015/__P2S.HTM (fixing shifted CCR 644-649 notes)."
+                "verified against Vatican ENG0015/__P2S.HTM (fixing shifted CCR 644-649 notes).",
             )
         else:
             for fn in node.get("footnotes", []):
@@ -1086,6 +1304,17 @@ def main() -> int:
         }
         records_by_id[cid] = rec
 
+    if applied_carteratate_count != EXPECTED_CARTERATATE_PATCH_COUNT:
+        raise RuntimeError(
+            f"Expected {EXPECTED_CARTERATATE_PATCH_COUNT} applied carteratate patches, got {applied_carteratate_count}"
+        )
+    if applied_regex_count != len(_MECHANICAL_REGEX_FIXES):
+        raise RuntimeError(
+            f"Expected {len(_MECHANICAL_REGEX_FIXES)} applied mechanical regex fixes, got {applied_regex_count}"
+        )
+    sorted_patched_ids = sorted(patched_errata_ids)
+    invariant_report = validate_post_normalization_invariants(records_by_id)
+
     # Write paragraphs.jsonl deterministically (LF newlines, UTF-8, sorted keys)
     with PARAGRAPHS_JSONL.open("w", encoding="utf-8", newline="\n") as f:
         for cid in range(1, EXPECTED_PARAGRAPH_COUNT + 1):
@@ -1108,6 +1337,9 @@ def main() -> int:
         "in_brief_count": in_brief_count,
         "total_footnotes": total_footnotes,
         "footnote_kinds": footnote_kinds_count,
+        "textual_errata_patched_count": len(sorted_patched_ids),
+        "textual_errata_patched_ids": sorted_patched_ids,
+        "post_normalization_invariants": invariant_report,
         "eng0015": eng_summary,
         "latin_and_1997_witnesses": witness_summary,
     }
@@ -1123,6 +1355,15 @@ def main() -> int:
             "prologue_pillar_mapping": "CCC 1..25 mapped to pillar=1 with hierarchy_path[0]='Prologue'",
             "ccc_2267_policy": "2018 CDF Rescriptum 3-paragraph text restored with ASCII double quotes from cdf_2018_en.html; margin_cross_refs=[2306]; footnote 68 preserved; 1997 baseline cross-checked",
             "ccc_1061_1065_policy": "Reconciled body footnotes 646-652 from carteratate/catechism_corrections.json verified against ENG0015/__P2S.HTM",
+            "textual_errata_policy": (
+                "Reconciled 60 pinned/auto-why editorial & OCR errata entries from "
+                "carteratate/catechism_corrections.json (11 auto-selected why categories + "
+                "49 find-hash keys) plus 6 mechanical regex fixes (CCC 119, 529, 561, "
+                "2583, 2616, 2657) across 63 distinct paragraphs, excluding post-2011 "
+                "Roman Missal retranslations and verified against Editio Typica Latin."
+            ),
+            "textual_errata_patched_count": len(sorted_patched_ids),
+            "textual_errata_patched_ids": sorted_patched_ids,
         },
         "normalized_output": {
             "rel_path": "data/normalized/paragraphs.jsonl",
@@ -1148,8 +1389,15 @@ def main() -> int:
                 f"paragraphs.jsonl SHA-256 mismatch against lockfile: "
                 f"expected {locked_norm.get('sha256')}, got {paragraphs_jsonl_sha256}"
             )
+        if locked_norm.get("bytes") != paragraphs_jsonl_bytes:
+            raise RuntimeError(
+                f"paragraphs.jsonl byte-size mismatch against lockfile: "
+                f"expected {locked_norm.get('bytes')}, got {paragraphs_jsonl_bytes}"
+            )
         if locked_norm.get("paragraph_count") != EXPECTED_PARAGRAPH_COUNT:
             raise RuntimeError("Locked paragraph_count mismatch")
+        if existing_lock.get("verification_summary", {}).get("textual_errata_patched_ids") != sorted_patched_ids:
+            raise RuntimeError("Locked textual_errata_patched_ids mismatch")
         # Also verify every source entry matches lockfile (already checked in ensure_file, verify total count)
         if len(acquired_sources) != len(existing_lock.get("sources", [])):
             raise RuntimeError(

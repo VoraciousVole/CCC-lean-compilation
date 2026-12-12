@@ -71,11 +71,11 @@ python3 scripts/acquire_and_normalize.py
 *(Pass `--force` to ignore any cached files under `data/raw/` and re-download all `383` raw sources from upstream.)*
 
 What this step verifies automatically:
-1. Downloads all pinned sources (`hjorthjort/catechism-graph.json`, Vatican `ENG0015/_INDEX.HTM` + `374` `__P*.HTM` pages, Vatican Latin `catechism_lt` witnesses, CDF 2018 Rescriptum EN/LA, `nossbigg/ccc.json` `v0.0.2`, and `carteratate/catechism_corrections.json`) strictly into `.gitignore`d `data/raw/`.
-2. Verifies every one of the `383` downloaded files against its pinned SHA-256 digest in `data/provenance.lock.json`.
-3. Deterministically constructs `.gitignore`d `data/normalized/paragraphs.jsonl` (`2,865` NFC UTF-8 records for CCC `1..2865`, `4,593,924` bytes) and asserts exact SHA-256 match:
-   - Expected `data/normalized/paragraphs.jsonl` SHA-256: `64e6e3004215f1463041fc7a07605444ca656cf946be35034e11bdb11cbebc18`
-4. Cross-verifies `1..2865` against Vatican `ENG0015` (`2,724` exact folded-word matches, `1` documented Vatican HTML defect at `2436` attested by `p3s2c2a7_lt.htm`, `140` minor/edition variants), Latin 2018 CCC `2267`, and the `nossbigg` 1997 *Editio Typica* baseline (`5f54edf39527ca1a2a3bac076af7c386db995056cd7027cbd200b3456d1b85b9`).
+1. Downloads all pinned sources (`hjorthjort/catechism-graph.json`, Vatican `ENG0015/_INDEX.HTM` + `374` `__P*.HTM` pages, Vatican Latin `catechism_lt` witnesses, CDF 2018 Rescriptum EN/LA, `nossbigg/ccc.json` `v0.0.2`, and `carteratate/catechism_corrections.json` pinned at SHA-256 `7fb9f90a4feb121bece7fc7139612b70e0d105f01402ea52df9709d98fd4e39d`) strictly into `.gitignore`d `data/raw/`.
+2. Verifies every one of the `383` downloaded files against its pinned SHA-256 digest in `data/provenance.lock.json` (`153,289` bytes, SHA-256 `40def3cb1046257823c4a09ec714af1fc253d62ae74879979042f9742089287f`).
+3. Deterministically constructs `.gitignore`d `data/normalized/paragraphs.jsonl` (`2,865` NFC UTF-8 records for CCC `1..2865`, `4,597,435` bytes), applying `60` verified `carteratate` editorial/OCR/dropped-word entries plus `6` mechanical regex fixes across `63` reconciled paragraphs (`9, 258, 1289, 1477, 2296, 2352, 2583`, etc.) alongside `2267` CDF 2018 text and `1061–1065` footnotes, asserting `0` curly quotes, `0` missing terminal punctuation, `0` HTML tags, `0` double spaces, `100%` NFC, and exact SHA-256 match:
+   - Expected `data/normalized/paragraphs.jsonl` SHA-256: `def4722e69994cb5acb620629bfb9e42c1a7a49812e2c217598ff5f07ebc9653`
+4. Cross-verifies `1..2865` against Vatican `ENG0015` (`2,712` exact folded-word matches, `1` documented Vatican HTML defect at `2436` attested by `p3s2c2a7_lt.htm`, `152` minor/edition variants), Latin 2018 CCC `2267`, and the `nossbigg` 1997 *Editio Typica* baseline (`5f54edf39527ca1a2a3bac076af7c386db995056cd7027cbd200b3456d1b85b9`).
 5. Exits `0` with `"mode": "VERIFIED STRICTLY against .../data/provenance.lock.json (lockfile untouched)"`.
 
 ---

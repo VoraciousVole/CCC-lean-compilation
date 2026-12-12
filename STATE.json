@@ -11,7 +11,7 @@
     "phase_0_corpus_and_provenance": {
       "status": "verified",
       "gate_command": "python3 scripts/verify_gate.py --phase 0",
-      "verified_at": "2026-12-12T00:03:16Z",
+      "verified_at": "2026-12-12T00:25:25Z",
       "git_commit": "chore(gate): verify phase 0"
     },
     "phase_1_structural_graph_and_registers": {

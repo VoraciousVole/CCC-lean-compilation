@@ -1,20 +1,87 @@
 {
   "schema_version": "1.0.0",
   "edition": "1997 Editio Typica with 2018 CCC 2267 revision verified against vatican.va",
-  "generated_at_utc": "2026-12-12T00:00:07Z",
+  "generated_at_utc": "2026-12-12T00:24:21Z",
   "normalization_spec": {
     "primary_text_field": "node.textHtml",
     "unicode_form": "NFC",
     "quote_style": "ASCII straight quotes (\" and ') consistent with primary corpus",
     "prologue_pillar_mapping": "CCC 1..25 mapped to pillar=1 with hierarchy_path[0]='Prologue'",
     "ccc_2267_policy": "2018 CDF Rescriptum 3-paragraph text restored with ASCII double quotes from cdf_2018_en.html; margin_cross_refs=[2306]; footnote 68 preserved; 1997 baseline cross-checked",
-    "ccc_1061_1065_policy": "Reconciled body footnotes 646-652 from carteratate/catechism_corrections.json verified against ENG0015/__P2S.HTM"
+    "ccc_1061_1065_policy": "Reconciled body footnotes 646-652 from carteratate/catechism_corrections.json verified against ENG0015/__P2S.HTM",
+    "textual_errata_policy": "Reconciled 60 pinned/auto-why editorial & OCR errata entries from carteratate/catechism_corrections.json (11 auto-selected why categories + 49 find-hash keys) plus 6 mechanical regex fixes (CCC 119, 529, 561, 2583, 2616, 2657) across 63 distinct paragraphs, excluding post-2011 Roman Missal retranslations and verified against Editio Typica Latin.",
+    "textual_errata_patched_count": 63,
+    "textual_errata_patched_ids": [
+      9,
+      30,
+      47,
+      53,
+      119,
+      186,
+      197,
+      232,
+      258,
+      401,
+      405,
+      425,
+      426,
+      430,
+      515,
+      529,
+      548,
+      561,
+      673,
+      696,
+      702,
+      797,
+      978,
+      1106,
+      1113,
+      1136,
+      1170,
+      1289,
+      1300,
+      1367,
+      1372,
+      1405,
+      1434,
+      1471,
+      1475,
+      1477,
+      1567,
+      1584,
+      1617,
+      1965,
+      2103,
+      2289,
+      2296,
+      2309,
+      2352,
+      2425,
+      2559,
+      2573,
+      2583,
+      2616,
+      2648,
+      2657,
+      2697,
+      2701,
+      2704,
+      2710,
+      2711,
+      2731,
+      2757,
+      2825,
+      2830,
+      2845,
+      2854
+    ]
   },
   "normalized_output": {
     "rel_path": "data/normalized/paragraphs.jsonl",
     "paragraph_count": 2865,
-    "sha256": "64e6e3004215f1463041fc7a07605444ca656cf946be35034e11bdb11cbebc18",
-    "bytes": 4593924
+    "sha256": "def4722e69994cb5acb620629bfb9e42c1a7a49812e2c217598ff5f07ebc9653",
+    "bytes": 4597435
   },
   "sources": [
     {
@@ -3091,11 +3158,84 @@
       "inline": 215,
       "heading": 96
     },
+    "textual_errata_patched_count": 63,
+    "textual_errata_patched_ids": [
+      9,
+      30,
+      47,
+      53,
+      119,
+      186,
+      197,
+      232,
+      258,
+      401,
+      405,
+      425,
+      426,
+      430,
+      515,
+      529,
+      548,
+      561,
+      673,
+      696,
+      702,
+      797,
+      978,
+      1106,
+      1113,
+      1136,
+      1170,
+      1289,
+      1300,
+      1367,
+      1372,
+      1405,
+      1434,
+      1471,
+      1475,
+      1477,
+      1567,
+      1584,
+      1617,
+      1965,
+      2103,
+      2289,
+      2296,
+      2309,
+      2352,
+      2425,
+      2559,
+      2573,
+      2583,
+      2616,
+      2648,
+      2657,
+      2697,
+      2701,
+      2704,
+      2710,
+      2711,
+      2731,
+      2757,
+      2825,
+      2830,
+      2845,
+      2854
+    ],
+    "post_normalization_invariants": {
+      "curly_quote_count": 0,
+      "missing_terminal_punctuation_count": 0,
+      "html_angle_bracket_count": 0,
+      "double_space_count": 0,
+      "non_nfc_count": 0
+    },
     "eng0015": {
       "eng0015_extracted_count": 2865,
       "missing_ids": [],
       "extra_ids": [],
-      "exact_folded_word_matches": 2724,
+      "exact_folded_word_matches": 2712,
       "fused_next_heading_stripped_ids": [
         295,
         474,
@@ -3110,15 +3250,8 @@
         2267,
         2436
       ],
-      "minor_lexical_variant_count": 140,
+      "minor_lexical_variant_count": 152,
       "minor_lexical_variants": [
-        {
-          "ccc_id": 9,
-          "norm_token_count": 108,
-          "eng0015_token_count": 108,
-          "token_count_delta": 0,
-          "reason": "ocr_or_1_to_1_lexical_variant"
-        },
         {
           "ccc_id": 10,
           "norm_token_count": 134,
@@ -3141,11 +3274,25 @@
           "reason": "ocr_or_1_to_1_lexical_variant"
         },
         {
+          "ccc_id": 30,
+          "norm_token_count": 160,
+          "eng0015_token_count": 161,
+          "token_count_delta": -1,
+          "reason": "spacing_concatenation_or_minor_variant"
+        },
+        {
           "ccc_id": 35,
           "norm_token_count": 76,
           "eng0015_token_count": 77,
           "token_count_delta": -1,
           "reason": "spacing_concatenation_or_minor_variant"
+        },
+        {
+          "ccc_id": 53,
+          "norm_token_count": 119,
+          "eng0015_token_count": 119,
+          "token_count_delta": 0,
+          "reason": "ocr_or_1_to_1_lexical_variant"
         },
         {
           "ccc_id": 57,
@@ -3239,6 +3386,13 @@
           "reason": "spacing_concatenation_or_minor_variant"
         },
         {
+          "ccc_id": 258,
+          "norm_token_count": 129,
+          "eng0015_token_count": 129,
+          "token_count_delta": 0,
+          "reason": "ocr_or_1_to_1_lexical_variant"
+        },
+        {
           "ccc_id": 322,
           "norm_token_count": 42,
           "eng0015_token_count": 42,
@@ -3274,6 +3428,13 @@
           "reason": "ocr_or_1_to_1_lexical_variant"
         },
         {
+          "ccc_id": 425,
+          "norm_token_count": 169,
+          "eng0015_token_count": 170,
+          "token_count_delta": -1,
+          "reason": "spacing_concatenation_or_minor_variant"
+        },
+        {
           "ccc_id": 451,
           "norm_token_count": 47,
           "eng0015_token_count": 45,
@@ -3291,13 +3452,6 @@
           "ccc_id": 511,
           "norm_token_count": 44,
           "eng0015_token_count": 45,
-          "token_count_delta": -1,
-          "reason": "spacing_concatenation_or_minor_variant"
-        },
-        {
-          "ccc_id": 529,
-          "norm_token_count": 95,
-          "eng0015_token_count": 96,
           "token_count_delta": -1,
           "reason": "spacing_concatenation_or_minor_variant"
         },
@@ -3373,9 +3527,9 @@
         },
         {
           "ccc_id": 702,
-          "norm_token_count": 146,
+          "norm_token_count": 147,
           "eng0015_token_count": 143,
-          "token_count_delta": 3,
+          "token_count_delta": 4,
           "reason": "edition_1994_vs_1997_or_epigraph_variant"
         },
         {
@@ -3412,6 +3566,13 @@
           "eng0015_token_count": 141,
           "token_count_delta": 0,
           "reason": "ocr_or_1_to_1_lexical_variant"
+        },
+        {
+          "ccc_id": 797,
+          "norm_token_count": 164,
+          "eng0015_token_count": 165,
+          "token_count_delta": -1,
+          "reason": "spacing_concatenation_or_minor_variant"
         },
         {
           "ccc_id": 816,
@@ -3540,6 +3701,13 @@
           "reason": "spacing_concatenation_or_minor_variant"
         },
         {
+          "ccc_id": 1113,
+          "norm_token_count": 84,
+          "eng0015_token_count": 85,
+          "token_count_delta": -1,
+          "reason": "spacing_concatenation_or_minor_variant"
+        },
+        {
           "ccc_id": 1134,
           "norm_token_count": 47,
           "eng0015_token_count": 47,
@@ -3555,9 +3723,9 @@
         },
         {
           "ccc_id": 1170,
-          "norm_token_count": 89,
+          "norm_token_count": 88,
           "eng0015_token_count": 82,
-          "token_count_delta": 7,
+          "token_count_delta": 6,
           "reason": "edition_1994_vs_1997_or_epigraph_variant"
         },
         {
@@ -3590,9 +3758,9 @@
         },
         {
           "ccc_id": 1289,
-          "norm_token_count": 96,
+          "norm_token_count": 97,
           "eng0015_token_count": 106,
-          "token_count_delta": -10,
+          "token_count_delta": -9,
           "reason": "edition_1994_vs_1997_or_epigraph_variant"
         },
         {
@@ -3653,9 +3821,9 @@
         },
         {
           "ccc_id": 1367,
-          "norm_token_count": 87,
+          "norm_token_count": 86,
           "eng0015_token_count": 80,
-          "token_count_delta": 7,
+          "token_count_delta": 6,
           "reason": "edition_1994_vs_1997_or_epigraph_variant"
         },
         {
@@ -3673,11 +3841,25 @@
           "reason": "ocr_or_1_to_1_lexical_variant"
         },
         {
+          "ccc_id": 1405,
+          "norm_token_count": 68,
+          "eng0015_token_count": 68,
+          "token_count_delta": 0,
+          "reason": "ocr_or_1_to_1_lexical_variant"
+        },
+        {
           "ccc_id": 1417,
           "norm_token_count": 30,
           "eng0015_token_count": 31,
           "token_count_delta": -1,
           "reason": "spacing_concatenation_or_minor_variant"
+        },
+        {
+          "ccc_id": 1434,
+          "norm_token_count": 91,
+          "eng0015_token_count": 91,
+          "token_count_delta": 0,
+          "reason": "ocr_or_1_to_1_lexical_variant"
         },
         {
           "ccc_id": 1454,
@@ -3688,10 +3870,10 @@
         },
         {
           "ccc_id": 1471,
-          "norm_token_count": 114,
+          "norm_token_count": 118,
           "eng0015_token_count": 115,
-          "token_count_delta": -1,
-          "reason": "spacing_concatenation_or_minor_variant"
+          "token_count_delta": 3,
+          "reason": "edition_1994_vs_1997_or_epigraph_variant"
         },
         {
           "ccc_id": 1476,
@@ -3699,13 +3881,6 @@
           "eng0015_token_count": 94,
           "token_count_delta": 0,
           "reason": "ocr_or_1_to_1_lexical_variant"
-        },
-        {
-          "ccc_id": 1477,
-          "norm_token_count": 75,
-          "eng0015_token_count": 98,
-          "token_count_delta": -23,
-          "reason": "edition_1994_vs_1997_or_epigraph_variant"
         },
         {
           "ccc_id": 1481,
@@ -3755,6 +3930,13 @@
           "eng0015_token_count": 63,
           "token_count_delta": -1,
           "reason": "spacing_concatenation_or_minor_variant"
+        },
+        {
+          "ccc_id": 1584,
+          "norm_token_count": 101,
+          "eng0015_token_count": 101,
+          "token_count_delta": 0,
+          "reason": "ocr_or_1_to_1_lexical_variant"
         },
         {
           "ccc_id": 1590,
@@ -3855,6 +4037,13 @@
           "reason": "ocr_or_1_to_1_lexical_variant"
         },
         {
+          "ccc_id": 1965,
+          "norm_token_count": 94,
+          "eng0015_token_count": 94,
+          "token_count_delta": 0,
+          "reason": "ocr_or_1_to_1_lexical_variant"
+        },
+        {
           "ccc_id": 2041,
           "norm_token_count": 61,
           "eng0015_token_count": 60,
@@ -3919,17 +4108,10 @@
         },
         {
           "ccc_id": 2296,
-          "norm_token_count": 94,
+          "norm_token_count": 97,
           "eng0015_token_count": 101,
-          "token_count_delta": -7,
+          "token_count_delta": -4,
           "reason": "edition_1994_vs_1997_or_epigraph_variant"
-        },
-        {
-          "ccc_id": 2309,
-          "norm_token_count": 144,
-          "eng0015_token_count": 144,
-          "token_count_delta": 0,
-          "reason": "ocr_or_1_to_1_lexical_variant"
         },
         {
           "ccc_id": 2326,
@@ -3940,9 +4122,9 @@
         },
         {
           "ccc_id": 2352,
-          "norm_token_count": 161,
+          "norm_token_count": 162,
           "eng0015_token_count": 157,
-          "token_count_delta": 4,
+          "token_count_delta": 5,
           "reason": "edition_1994_vs_1997_or_epigraph_variant"
         },
         {
@@ -3972,6 +4154,13 @@
           "eng0015_token_count": 83,
           "token_count_delta": 3,
           "reason": "edition_1994_vs_1997_or_epigraph_variant"
+        },
+        {
+          "ccc_id": 2425,
+          "norm_token_count": 107,
+          "eng0015_token_count": 107,
+          "token_count_delta": 0,
+          "reason": "ocr_or_1_to_1_lexical_variant"
         },
         {
           "ccc_id": 2430,
@@ -4023,6 +4212,20 @@
           "reason": "edition_1994_vs_1997_or_epigraph_variant"
         },
         {
+          "ccc_id": 2573,
+          "norm_token_count": 69,
+          "eng0015_token_count": 69,
+          "token_count_delta": 0,
+          "reason": "ocr_or_1_to_1_lexical_variant"
+        },
+        {
+          "ccc_id": 2583,
+          "norm_token_count": 174,
+          "eng0015_token_count": 174,
+          "token_count_delta": 0,
+          "reason": "ocr_or_1_to_1_lexical_variant"
+        },
+        {
           "ccc_id": 2590,
           "norm_token_count": 30,
           "eng0015_token_count": 29,
@@ -4037,6 +4240,13 @@
           "reason": "edition_1994_vs_1997_or_epigraph_variant"
         },
         {
+          "ccc_id": 2616,
+          "norm_token_count": 181,
+          "eng0015_token_count": 180,
+          "token_count_delta": 1,
+          "reason": "spacing_concatenation_or_minor_variant"
+        },
+        {
           "ccc_id": 2641,
           "norm_token_count": 108,
           "eng0015_token_count": 109,
@@ -4044,18 +4254,18 @@
           "reason": "spacing_concatenation_or_minor_variant"
         },
         {
-          "ccc_id": 2648,
-          "norm_token_count": 34,
-          "eng0015_token_count": 34,
+          "ccc_id": 2701,
+          "norm_token_count": 63,
+          "eng0015_token_count": 63,
           "token_count_delta": 0,
           "reason": "ocr_or_1_to_1_lexical_variant"
         },
         {
-          "ccc_id": 2657,
-          "norm_token_count": 96,
-          "eng0015_token_count": 97,
-          "token_count_delta": -1,
-          "reason": "spacing_concatenation_or_minor_variant"
+          "ccc_id": 2710,
+          "norm_token_count": 93,
+          "eng0015_token_count": 93,
+          "token_count_delta": 0,
+          "reason": "ocr_or_1_to_1_lexical_variant"
         },
         {
           "ccc_id": 2715,
@@ -4065,11 +4275,11 @@
           "reason": "edition_1994_vs_1997_or_epigraph_variant"
         },
         {
-          "ccc_id": 2757,
-          "norm_token_count": 24,
-          "eng0015_token_count": 24,
-          "token_count_delta": 0,
-          "reason": "ocr_or_1_to_1_lexical_variant"
+          "ccc_id": 2731,
+          "norm_token_count": 96,
+          "eng0015_token_count": 95,
+          "token_count_delta": 1,
+          "reason": "spacing_concatenation_or_minor_variant"
         },
         {
           "ccc_id": 2795,
@@ -4086,11 +4296,25 @@
           "reason": "ocr_or_1_to_1_lexical_variant"
         },
         {
+          "ccc_id": 2830,
+          "norm_token_count": 111,
+          "eng0015_token_count": 112,
+          "token_count_delta": -1,
+          "reason": "spacing_concatenation_or_minor_variant"
+        },
+        {
           "ccc_id": 2834,
           "norm_token_count": 57,
           "eng0015_token_count": 55,
           "token_count_delta": 2,
           "reason": "edition_1994_vs_1997_or_epigraph_variant"
+        },
+        {
+          "ccc_id": 2845,
+          "norm_token_count": 132,
+          "eng0015_token_count": 132,
+          "token_count_delta": 0,
+          "reason": "ocr_or_1_to_1_lexical_variant"
         }
       ]
     },
