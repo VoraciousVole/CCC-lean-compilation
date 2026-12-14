@@ -110,13 +110,17 @@ One-element hypostasis collapse mutant: forces `DivineHypostasis` to be a single
 domain (`∀ x y, x = y`), violating Trinitarian anti-solitariness.
 -/
 def Mutant_OneElementHypostasisCollapse (M : CanonicalTrinityModel) : Prop :=
-  ∀ x y : M.onto.DivineHypostasis, x = y
+  (∀ x y : M.onto.DivineHypostasis, x = y) ∨
+  (∀ x y : M.HypostasisDomain, x = y)
 
 /-- @mutant id=MUT-004 target=OneElementHypostasisCollapse target_ccc=[254,255,266] -/
 theorem refutes_one_element_hypostasis_collapse
     (M : CanonicalTrinityModel) (hBody : CanonicalTrinityBody M) :
     ¬ Mutant_OneElementHypostasisCollapse M := by
-  exact (canonical_blocks_modalist_collapse M hBody).2.2.2.2.2
+  intro hMut
+  rcases hMut with hOnto | hDom
+  · exact (canonical_blocks_modalist_collapse M hBody).2.2.2.2.2 hOnto
+  · exact (canonical_blocks_hypostasis_domain_collapse M hBody).2.2.2 hDom
 
 /--
 @provenance ccc_id=42 span=0..351 register=R1_ONTOLOGY
@@ -173,17 +177,22 @@ reciprocal generation between Persons (`CCC 240, 242, 254`).
 -/
 def Mutant_SymmetricGeneration (M : CanonicalTrinityModel) : Prop :=
   (∃ x : M.onto.DivineHypostasis, M.onto.generates x x) ∨
-  (∃ x y : M.onto.DivineHypostasis, M.onto.generates x y ∧ M.onto.generates y x)
+  (∃ x y : M.onto.DivineHypostasis, M.onto.generates x y ∧ M.onto.generates y x) ∨
+  (∃ x : M.HypostasisDomain, M.hypostasisGenerates x x) ∨
+  (∃ x y : M.HypostasisDomain, M.hypostasisGenerates x y ∧ M.hypostasisGenerates y x)
 
 /-- @mutant id=MUT-007 target=SymmetricGeneration target_ccc=[240,242,254] -/
 theorem refutes_symmetric_generation
     (M : CanonicalTrinityModel) (hBody : CanonicalTrinityBody M) :
     ¬ Mutant_SymmetricGeneration M := by
   intro hMut
-  have hAsym := canonical_generation_asymmetric M hBody
-  rcases hMut with ⟨x, hxx⟩ | ⟨x, y, hxy, hyx⟩
-  · exact hAsym.1 x hxx
-  · exact hAsym.2 x y hxy hyx
+  have hAsymOnto := canonical_generation_asymmetric M hBody
+  have hAsymDom := canonical_hypostasis_generation_asymmetric M hBody
+  rcases hMut with ⟨x, hxx⟩ | ⟨x, y, hxy, hyx⟩ | ⟨x, hxx⟩ | ⟨x, y, hxy, hyx⟩
+  · exact hAsymOnto.1 x hxx
+  · exact hAsymOnto.2 x y hxy hyx
+  · exact hAsymDom.1 x hxx
+  · exact hAsymDom.2 x y hxy hyx
 
 /--
 @provenance ccc_id=254 span=0..548 register=R1_ONTOLOGY
@@ -193,18 +202,26 @@ without opposition of relation, or opposition of relation between identical Pers
 -/
 def Mutant_RelativeDistinctionViolation (M : CanonicalTrinityModel) : Prop :=
   (∃ h1 h2 : M.onto.DivineHypostasis, h1 ≠ h2 ∧ ¬ M.onto.opposedByOrigin h1 h2) ∨
-  (∃ h1 h2 : M.onto.DivineHypostasis, M.onto.opposedByOrigin h1 h2 ∧ h1 = h2)
+  (∃ h1 h2 : M.onto.DivineHypostasis, M.onto.opposedByOrigin h1 h2 ∧ h1 = h2) ∨
+  (∃ h1 h2 : M.HypostasisDomain, h1 ≠ h2 ∧ ¬ M.hypostasisOpposedByOrigin h1 h2) ∨
+  (∃ h1 h2 : M.HypostasisDomain, M.hypostasisOpposedByOrigin h1 h2 ∧ h1 = h2)
 
 /-- @mutant id=MUT-008 target=RelativeDistinctionViolation target_ccc=[254,255] -/
 theorem refutes_relative_distinction_violation
     (M : CanonicalTrinityModel) (hBody : CanonicalTrinityBody M) :
     ¬ Mutant_RelativeDistinctionViolation M := by
   intro hMut
-  rcases hMut with ⟨h1, h2, hne, hnopp⟩ | ⟨h1, h2, hopp, heq⟩
+  have hRelDom := canonical_hypostasis_relatio_oppositionis M hBody
+  rcases hMut with ⟨h1, h2, hne, hnopp⟩ | ⟨h1, h2, hopp, heq⟩ |
+    ⟨h1, h2, hne, hnopp⟩ | ⟨h1, h2, hopp, heq⟩
   · rcases (hBody.relatioOppositionis h1 h2).1 with heq | hopp
     · exact hne heq
     · exact hnopp hopp
   · exact (hBody.relatioOppositionis h1 h2).2 hopp heq
+  · rcases (hRelDom h1 h2).1 with heq | hopp
+    · exact hne heq
+    · exact hnopp hopp
+  · exact (hRelDom h1 h2).2 hopp heq
 
 /--
 @provenance ccc_id=42 span=0..351 register=R1_ONTOLOGY

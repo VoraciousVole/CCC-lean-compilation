@@ -221,6 +221,18 @@ structure CanonicalTrinityModel where
   worshipOneGodInTrinityAndTrinityInUnity : Prop
   /-- @provenance ccc_id=266 span=243..345 register=R1_ONTOLOGY -/
   equalGloryAndCoeternalMajesty : Prop
+  /-- @provenance ccc_id=254 span=0..548 register=R1_ONTOLOGY -/
+  HypostasisDomain : Type
+  /-- @provenance ccc_id=254 span=0..362 register=R1_ONTOLOGY -/
+  fatherHypostasis : HypostasisDomain
+  /-- @provenance ccc_id=254 span=0..362 register=R1_ONTOLOGY -/
+  sonHypostasis : HypostasisDomain
+  /-- @provenance ccc_id=254 span=0..362 register=R1_ONTOLOGY -/
+  holySpiritHypostasis : HypostasisDomain
+  /-- @provenance ccc_id=240 span=98..202 register=R1_ONTOLOGY -/
+  hypostasisGenerates : HypostasisDomain → HypostasisDomain → Prop
+  /-- @provenance ccc_id=255 span=0..528 register=R1_ONTOLOGY -/
+  hypostasisOpposedByOrigin : HypostasisDomain → HypostasisDomain → Prop
 
 /-!
 ### 3. Canonical Body Doctrine (`CanonicalTrinityBody`)
@@ -352,6 +364,31 @@ structure CanonicalTrinityBody (M : CanonicalTrinityModel) : Prop where
   ultimateEndEntryIntoTrinity : M.ultimateEntryIntoTrinity
   presentDwellingCall : M.presentDwellingCall
   doxologicalAdoration : M.doxologicalPrayerOfAdoration
+  hypostasisDomainDistinct :
+    M.fatherHypostasis ≠ M.sonHypostasis ∧
+    M.sonHypostasis ≠ M.holySpiritHypostasis ∧
+    M.fatherHypostasis ≠ M.holySpiritHypostasis
+  hypostasisDomainCompleteTriad :
+    ∀ h : M.HypostasisDomain,
+      h = M.fatherHypostasis ∨ h = M.sonHypostasis ∨ h = M.holySpiritHypostasis
+  hypostasisGenerationLaws :
+    M.hypostasisGenerates M.fatherHypostasis M.sonHypostasis ∧
+    (∀ a b : M.HypostasisDomain,
+      M.hypostasisGenerates a b → a = M.fatherHypostasis ∧ b = M.sonHypostasis)
+  hypostasisRelatioOppositionis :
+    ∀ h1 h2 : M.HypostasisDomain,
+      (h1 = h2 ∨ M.hypostasisOpposedByOrigin h1 h2) ∧
+      (M.hypostasisOpposedByOrigin h1 h2 → h1 ≠ h2)
+  hypostasisMirrorsOntology :
+    ∃ (toOnto : M.HypostasisDomain → M.onto.DivineHypostasis)
+      (fromOnto : M.onto.DivineHypostasis → M.HypostasisDomain),
+      (∀ x, fromOnto (toOnto x) = x) ∧
+      (∀ y, toOnto (fromOnto y) = y) ∧
+      toOnto M.fatherHypostasis = M.onto.father ∧
+      toOnto M.sonHypostasis = M.onto.son ∧
+      toOnto M.holySpiritHypostasis = M.onto.holySpirit ∧
+      (∀ a b, M.hypostasisGenerates a b ↔ M.onto.generates (toOnto a) (toOnto b)) ∧
+      (∀ a b, M.hypostasisOpposedByOrigin a b ↔ M.onto.opposedByOrigin (toOnto a) (toOnto b))
 
 /-!
 ### 4. Locked *In Brief* Target Predicates (`CCC 261..267`)
@@ -530,6 +567,54 @@ theorem canonical_generation_asymmetric
     (∀ x : M.onto.DivineHypostasis, ¬ M.onto.generates x x) ∧
     (∀ x y : M.onto.DivineHypostasis, M.onto.generates x y → ¬ M.onto.generates y x) :=
   generation_irreflexive_and_asymmetric M.onto
+
+/--
+@provenance ccc_id=254 span=0..362 register=R1_ONTOLOGY
+@provenance ccc_id=255 span=0..215 register=R1_ONTOLOGY
+@provenance ccc_id=266 span=0..379 register=R1_ONTOLOGY
+Body-dependent anti-solitariness and distinctness theorem on `M.HypostasisDomain`:
+`CanonicalTrinityBody M` strictly prevents 1-element collapse of `M.HypostasisDomain`.
+-/
+theorem canonical_blocks_hypostasis_domain_collapse
+    (M : CanonicalTrinityModel) (hBody : CanonicalTrinityBody M) :
+    M.fatherHypostasis ≠ M.sonHypostasis ∧
+    M.sonHypostasis ≠ M.holySpiritHypostasis ∧
+    M.fatherHypostasis ≠ M.holySpiritHypostasis ∧
+    ¬ (∀ x y : M.HypostasisDomain, x = y) :=
+  ⟨hBody.hypostasisDomainDistinct.1,
+    hBody.hypostasisDomainDistinct.2.1,
+    hBody.hypostasisDomainDistinct.2.2,
+    fun hcol => hBody.hypostasisDomainDistinct.1 (hcol M.fatherHypostasis M.sonHypostasis)⟩
+
+/--
+@provenance ccc_id=240 span=98..202 register=R1_ONTOLOGY
+@provenance ccc_id=254 span=363..520 register=R1_ONTOLOGY
+Body-dependent irreflexivity and asymmetry of eternal generation on `M.HypostasisDomain`.
+-/
+theorem canonical_hypostasis_generation_asymmetric
+    (M : CanonicalTrinityModel) (hBody : CanonicalTrinityBody M) :
+    (∀ x : M.HypostasisDomain, ¬ M.hypostasisGenerates x x) ∧
+    (∀ x y : M.HypostasisDomain, M.hypostasisGenerates x y → ¬ M.hypostasisGenerates y x) := by
+  constructor
+  · intro x hxx
+    have h := hBody.hypostasisGenerationLaws.2 x x hxx
+    exact hBody.hypostasisDomainDistinct.1 (h.1.symm.trans h.2)
+  · intro x y hxy hyx
+    have h1 := hBody.hypostasisGenerationLaws.2 x y hxy
+    have h2 := hBody.hypostasisGenerationLaws.2 y x hyx
+    exact hBody.hypostasisDomainDistinct.1 (h1.1.symm.trans h2.2)
+
+/--
+@provenance ccc_id=254 span=0..548 register=R1_ONTOLOGY
+@provenance ccc_id=255 span=0..215 register=R1_ONTOLOGY
+Body-dependent *relatio oppositionis* theorem on `M.HypostasisDomain`.
+-/
+theorem canonical_hypostasis_relatio_oppositionis
+    (M : CanonicalTrinityModel) (hBody : CanonicalTrinityBody M) :
+    ∀ h1 h2 : M.HypostasisDomain,
+      (h1 = h2 ∨ M.hypostasisOpposedByOrigin h1 h2) ∧
+      (M.hypostasisOpposedByOrigin h1 h2 → h1 ≠ h2) :=
+  hBody.hypostasisRelatioOppositionis
 
 /--
 @provenance ccc_id=232 span=0..90 register=R1_ONTOLOGY
@@ -1181,7 +1266,13 @@ def blindBToCanonical
     hereOnEarthInObscurityOfFaith := S.hereOnEarthInObscurityOfFaith
     afterDeathInEternalLight := S.afterDeathInEternalLight
     worshipOneGodInTrinityAndTrinityInUnity := S.confessOneGodInTrinityNotThreeGods
-    equalGloryAndCoeternalMajesty := S.equalGloryAndCoeternalMajesty }
+    equalGloryAndCoeternalMajesty := S.equalGloryAndCoeternalMajesty
+    HypostasisDomain := S.onto.DivineHypostasis
+    fatherHypostasis := S.onto.father
+    sonHypostasis := S.onto.son
+    holySpiritHypostasis := S.onto.holySpirit
+    hypostasisGenerates := S.onto.generates
+    hypostasisOpposedByOrigin := S.onto.opposedByOrigin }
 
 /-- Lift `FormalCCC.BlindA.Pillar1.Trinity.TrinityBodyDoctrine` into `CanonicalTrinityModel`. -/
 def blindAToCanonical
@@ -1353,6 +1444,12 @@ def blindAToCanonical
   afterDeathInEternalLight := A.sharesTrinitarianLifeInStage .afterDeathInEternalLight
   worshipOneGodInTrinityAndTrinityInUnity := A.worshipOneGodInTrinityAndTrinityInUnity
   equalGloryAndCoeternalMajesty := A.equalGloryAndCoeternalMajesty
+  HypostasisDomain := A.kernel.DivineHypostasis
+  fatherHypostasis := A.kernel.father
+  sonHypostasis := A.kernel.son
+  holySpiritHypostasis := A.kernel.holySpirit
+  hypostasisGenerates := A.kernel.generates
+  hypostasisOpposedByOrigin := A.kernel.opposedByOrigin
 
 theorem canonicalBody_implies_blindB
     (M : CanonicalTrinityModel) (hBody : CanonicalTrinityBody M) :
@@ -1533,7 +1630,15 @@ theorem blindB_implies_canonicalBody
     communionWithThreePersons := hB.dogma.communionWithThreePersons
     ultimateEndEntryIntoTrinity := hB.dogma.ultimateEndEntryIntoTrinity
     presentDwellingCall := hB.dogma.presentDwellingCall
-    doxologicalAdoration := hB.dogma.doxologicalAdoration }
+    doxologicalAdoration := hB.dogma.doxologicalAdoration
+    hypostasisDomainDistinct := hB.dogma.reallyDistinctNotSolitary
+    hypostasisDomainCompleteTriad := S.onto.completeTriad
+    hypostasisGenerationLaws :=
+      ⟨hB.dogma.originRelations.1, S.onto.generatesOnlyFatherToSon⟩
+    hypostasisRelatioOppositionis := hB.dogma.relatioOppositionis
+    hypostasisMirrorsOntology :=
+      ⟨id, id, fun _ => rfl, fun _ => rfl, rfl, rfl, rfl,
+        fun _ _ => Iff.rfl, fun _ _ => Iff.rfl⟩ }
 
 theorem blindA_implies_canonicalBody_and_ip001
     (A : FormalCCC.BlindA.Pillar1.Trinity.TrinityBodyDoctrine)
@@ -1645,7 +1750,15 @@ theorem blindA_implies_canonicalBody_and_ip001
            A.dogmaticBodyConstraintsHold.2.2.2.2.2.2.2.2.2⟩
         ultimateEndEntryIntoTrinity := A.dogmaticBodyConstraintsHold.2.2.2.2.2.2.2.2.1
         presentDwellingCall := A.dogmaticBodyConstraintsHold.2.2.2.2.2.2.2.2.2
-        doxologicalAdoration := A.dogmaticBodyConstraintsHold.2.2.2.2.2.2.2.2.2 }
+        doxologicalAdoration := A.dogmaticBodyConstraintsHold.2.2.2.2.2.2.2.2.2
+        hypostasisDomainDistinct := A.dogma.realDistinctionRejectsModalism
+        hypostasisDomainCompleteTriad := A.kernel.completeTriad
+        hypostasisGenerationLaws :=
+          ⟨A.dogma.distinctInOriginRelationsTriuneUnity.1, A.kernel.generatesOnlyFatherToSon⟩
+        hypostasisRelatioOppositionis := A.dogma.relativeDistinctionSolelyByOppositionOfRelation
+        hypostasisMirrorsOntology :=
+          ⟨id, id, fun _ => rfl, fun _ => rfl, rfl, rfl, rfl,
+            fun _ _ => Iff.rfl, fun _ _ => Iff.rfl⟩ }
   have hip001 : StrictMysteryTriuneSelfDisclosureBridge
       (blindAToCanonical A g c hg hc).strictMysteryOnlyIfRevealedByGod
       (blindAToCanonical A g c hg hc).inaccessibleBeforeMissions

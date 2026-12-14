@@ -412,6 +412,12 @@ def witnessTrinityModel : CanonicalTrinityModel where
     (∀ h1 h2 : witnessOntology.DivineHypostasis,
       witnessOntology.ousiaOf h1 = witnessOntology.ousiaOf h2) ∧
     witnessCreatorDomain.isEternal = true
+  HypostasisDomain := CanonicalDivineHypostasis
+  fatherHypostasis := .father
+  sonHypostasis := .son
+  holySpiritHypostasis := .holySpirit
+  hypostasisGenerates := fun a b => a = .father ∧ b = .son
+  hypostasisOpposedByOrigin := witnessOpposedByOrigin
 
 /--
 @provenance ccc_id=41 span=0..431 register=R1_ONTOLOGY
@@ -514,6 +520,13 @@ theorem witnessTrinityBody : CanonicalTrinityBody witnessTrinityModel where
   ultimateEndEntryIntoTrinity := creator_ne_creature_witness
   presentDwellingCall := rfl
   doxologicalAdoration := rfl
+  hypostasisDomainDistinct := canonicalHypostasis_distinct
+  hypostasisDomainCompleteTriad := witnessOntology.completeTriad
+  hypostasisGenerationLaws := ⟨⟨rfl, rfl⟩, fun _ _ h => h⟩
+  hypostasisRelatioOppositionis := witnessOntology.everythingOneExceptOpposition
+  hypostasisMirrorsOntology :=
+    ⟨id, id, fun _ => rfl, fun _ => rfl, rfl, rfl, rfl,
+      fun _ _ => Iff.rfl, fun _ _ => Iff.rfl⟩
 
 /-!
 ### 3. Concrete Witnesses for `IP-001 .. IP-010` & `TrinityInBriefPredicates` (`CCC 261..267`)
@@ -780,6 +793,29 @@ theorem witnessTrinity_analogical_and_tradition_distinctness :
   · exact witnessOpposedByOrigin_of_ne canonicalHypostasis_distinct.2.2
   · exact witnessOpposedByOrigin_of_ne canonicalHypostasis_distinct.2.1
 
+/--
+@provenance ccc_id=240 span=98..202 register=R1_ONTOLOGY
+@provenance ccc_id=254 span=0..548 register=R1_ONTOLOGY
+@provenance ccc_id=255 span=0..528 register=R1_ONTOLOGY
+Witness confirming `witnessTrinityModel.HypostasisDomain` realizes three distinct
+hypostases, asymmetric eternal generation, and *relatio oppositionis*.
+-/
+theorem witnessTrinity_hypostasisDomain_nontrivial :
+    witnessTrinityModel.fatherHypostasis ≠ witnessTrinityModel.sonHypostasis ∧
+    witnessTrinityModel.sonHypostasis ≠ witnessTrinityModel.holySpiritHypostasis ∧
+    witnessTrinityModel.fatherHypostasis ≠ witnessTrinityModel.holySpiritHypostasis ∧
+    (∀ x : witnessTrinityModel.HypostasisDomain,
+      ¬ witnessTrinityModel.hypostasisGenerates x x) ∧
+    (∀ x y : witnessTrinityModel.HypostasisDomain,
+      witnessTrinityModel.hypostasisGenerates x y →
+      ¬ witnessTrinityModel.hypostasisGenerates y x) ∧
+    witnessTrinityModel.hypostasisOpposedByOrigin
+      witnessTrinityModel.fatherHypostasis witnessTrinityModel.sonHypostasis := by
+  have hblk := canonical_blocks_hypostasis_domain_collapse witnessTrinityModel witnessTrinityBody
+  have hasym := canonical_hypostasis_generation_asymmetric witnessTrinityModel witnessTrinityBody
+  refine ⟨hblk.1, hblk.2.1, hblk.2.2.1, hasym.1, hasym.2, ?_⟩
+  exact witnessOpposedByOrigin_of_ne canonicalHypostasis_distinct.1
+
 /-!
 ### 5. Unbridged *In Brief* Countermodels (`DIV-P1-18`)
 Prove that `CanonicalTrinityBody` (and direct `InBrief267`) remain satisfiable
@@ -891,6 +927,11 @@ theorem countermodelUnbridged265_satisfies_body :
   ultimateEndEntryIntoTrinity := witnessTrinityBody.ultimateEndEntryIntoTrinity
   presentDwellingCall := witnessTrinityBody.presentDwellingCall
   doxologicalAdoration := witnessTrinityBody.doxologicalAdoration
+  hypostasisDomainDistinct := witnessTrinityBody.hypostasisDomainDistinct
+  hypostasisDomainCompleteTriad := witnessTrinityBody.hypostasisDomainCompleteTriad
+  hypostasisGenerationLaws := witnessTrinityBody.hypostasisGenerationLaws
+  hypostasisRelatioOppositionis := witnessTrinityBody.hypostasisRelatioOppositionis
+  hypostasisMirrorsOntology := witnessTrinityBody.hypostasisMirrorsOntology
 
 /--
 @provenance ccc_id=265 span=0..247 register=R1_ONTOLOGY

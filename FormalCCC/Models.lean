@@ -1,6 +1,37 @@
 import FormalCCC.Models.Pillar1.Trinity
 import FormalCCC.Models.Pillar2.Baptism
 import FormalCCC.Models.Pillar3.MoralityOfHumanActs
+import FormalCCC.Models.Pillar1.Prologue
+import FormalCCC.Models.Pillar1.CapacityForGod
+import FormalCCC.Models.Pillar1.RevelationOfGod
+import FormalCCC.Models.Pillar1.TransmissionOfRevelation
+import FormalCCC.Models.Pillar1.SacredScripture
+import FormalCCC.Models.Pillar1.ResponseOfFaith
+import FormalCCC.Models.Pillar1.CreedsIntro
+import FormalCCC.Models.Pillar1.BelieveInOneGod
+import FormalCCC.Models.Pillar1.GodTheAlmighty
+import FormalCCC.Models.Pillar1.CreatorAndProvidence
+import FormalCCC.Models.Pillar1.HeavenAndEarth
+import FormalCCC.Models.Pillar1.CreationOfMan
+import FormalCCC.Models.Pillar1.TheFall_OriginalSin
+import FormalCCC.Models.Pillar1.JesusChristTitles
+import FormalCCC.Models.Pillar1.Incarnation_SonOfGod
+import FormalCCC.Models.Pillar1.VirginBirth
+import FormalCCC.Models.Pillar1.MysteriesOfChristsLife
+import FormalCCC.Models.Pillar1.JesusAndIsrael
+import FormalCCC.Models.Pillar1.CrucifixionAndBurial
+import FormalCCC.Models.Pillar1.DescentAndResurrection
+import FormalCCC.Models.Pillar1.AscensionAndJudgment
+import FormalCCC.Models.Pillar1.HolySpirit
+import FormalCCC.Models.Pillar1.ChurchInGodsPlan
+import FormalCCC.Models.Pillar1.ChurchBodyAndTemple
+import FormalCCC.Models.Pillar1.FourMarksOfChurch
+import FormalCCC.Models.Pillar1.HierarchyLaityConsecrated
+import FormalCCC.Models.Pillar1.CommunionOfSaints
+import FormalCCC.Models.Pillar1.MaryMotherOfChurch
+import FormalCCC.Models.Pillar1.ForgivenessOfSins
+import FormalCCC.Models.Pillar1.ResurrectionOfTheDead
+import FormalCCC.Models.Pillar1.LifeEverlastingAndAmen
 
 /-!
 Top-level import hub for constructive non-trivial model witnesses (`FormalCCC.Models`).
@@ -8,4 +39,35 @@ Re-exports:
 - `Pillar1.Trinity`: Pilot 1 (`R1_ONTOLOGY`, `CCC 41..43`, `232..267`, `WIT-001 .. WIT-003`, and unbridged countermodels)
 - `Pillar2.Baptism`: Pilot 2 (`R2_SACRAMENTAL` / `R4_PASTORAL`, `CCC 1213..1284`, `WIT-020 .. WIT-021`, and unbridged countermodels)
 - `Pillar3.MoralityOfHumanActs`: Pilot 3 (`R3_DEONTIC`, `CCC 1749..1761`, `WIT-040 .. WIT-043`, and unbridged countermodel)
+- `Pillar1.Prologue`: `M3.1-W1A` (`CCC 1..25`, `WIT-1020 .. WIT-1022`, and unbridged countermodel)
+- `Pillar1.CapacityForGod`: `M3.1-W1A` (`CCC 26..49`, `WIT-1040 .. WIT-1042`, and unbridged countermodel)
+- `Pillar1.RevelationOfGod`: `M3.1-W1A` (`CCC 50..73`, `WIT-1060 .. WIT-1062`, and unbridged countermodels)
+- `Pillar1.TransmissionOfRevelation`: `M3.1-W1A` (`CCC 74..100`, `WIT-1080 .. WIT-1082`, and unbridged countermodels)
+- `Pillar1.SacredScripture`: `M3.1-W1A` (`CCC 101..141`, `WIT-1100 .. WIT-1102`, and unbridged countermodels)
+- `Pillar1.ResponseOfFaith`: `M3.1-W1A` (`CCC 142..184`, `WIT-1120 .. WIT-1122`, and unbridged countermodels)
+- `Pillar1.CreedsIntro`: `M3.1-W1B` (`CCC 185..198`, `WIT-1140 .. WIT-1142`, and unbridged countermodel)
+- `Pillar1.BelieveInOneGod`: `M3.1-W1B` (`CCC 199..231`, `WIT-1160 .. WIT-1162`, and unbridged countermodels)
+- `Pillar1.GodTheAlmighty`: `M3.1-W1B` (`CCC 268..278`, `WIT-1200 .. WIT-1202`, and unbridged countermodels)
+- `Pillar1.CreatorAndProvidence`: `M3.1-W1B` (`CCC 279..324`, `WIT-1220 .. WIT-1222`, and unbridged countermodels)
+- `Pillar1.HeavenAndEarth`: `M3.1-W1B` (`CCC 325..354`, `WIT-1240 .. WIT-1242`, and unbridged countermodels)
+- `Pillar1.CreationOfMan`: `M3.1-W1B` (`CCC 355..384`, `WIT-1260 .. WIT-1262`, and unbridged countermodels)
+- `Pillar1.TheFall_OriginalSin`: `M3.1-W1B` (`CCC 385..421`, `WIT-1280 .. WIT-1282`, and unbridged countermodels)
+- `Pillar1.JesusChristTitles`: `M3.1-W1C` (`CCC 422..455`, `WIT-1300 .. WIT-1302`, and unbridged countermodels)
+- `Pillar1.Incarnation_SonOfGod`: `M3.1-W1C` (`CCC 456..483`, `WIT-1320 .. WIT-1322`, and unbridged countermodels)
+- `Pillar1.VirginBirth`: `M3.1-W1C` (`CCC 484..511`, `WIT-1340 .. WIT-1342`, and unbridged countermodels)
+- `Pillar1.MysteriesOfChristsLife`: `M3.1-W1C` (`CCC 512..570`, `WIT-1360 .. WIT-1362`, and unbridged countermodels)
+- `Pillar1.JesusAndIsrael`: `M3.1-W1C` (`CCC 571..594`, `WIT-1380 .. WIT-1382`, and unbridged countermodels)
+- `Pillar1.CrucifixionAndBurial`: `M3.1-W1C` (`CCC 595..630`, `WIT-1400 .. WIT-1402`, and unbridged countermodels)
+- `Pillar1.DescentAndResurrection`: `M3.1-W1C` (`CCC 631..658`, `WIT-1420 .. WIT-1422`, and unbridged countermodels)
+- `Pillar1.AscensionAndJudgment`: `M3.1-W1C` (`CCC 659..682`, `WIT-1440 .. WIT-1442`, and unbridged countermodels)
+- `Pillar1.HolySpirit`: `M3.1-W1D` (`CCC 683..747`, `WIT-1460 .. WIT-1462`, and unbridged countermodels)
+- `Pillar1.ChurchInGodsPlan`: `M3.1-W1D` (`CCC 748..780`, `WIT-1480 .. WIT-1482`, and unbridged countermodels)
+- `Pillar1.ChurchBodyAndTemple`: `M3.1-W1D` (`CCC 781..810`, `WIT-1500 .. WIT-1502`, and unbridged countermodels)
+- `Pillar1.FourMarksOfChurch`: `M3.1-W1D` (`CCC 811..870`, `WIT-1520 .. WIT-1522`, and unbridged countermodels)
+- `Pillar1.HierarchyLaityConsecrated`: `M3.1-W1D` (`CCC 871..945`, `WIT-1540 .. WIT-1542`, and unbridged countermodels)
+- `Pillar1.CommunionOfSaints`: `M3.1-W1D` (`CCC 946..962`, `WIT-1560 .. WIT-1562`, and unbridged countermodels)
+- `Pillar1.MaryMotherOfChurch`: `M3.1-W1D` (`CCC 963..975`, `WIT-1580 .. WIT-1582`, and unbridged countermodels)
+- `Pillar1.ForgivenessOfSins`: `M3.1-W1D` (`CCC 976..987`, `WIT-1600 .. WIT-1602`, and unbridged countermodels)
+- `Pillar1.ResurrectionOfTheDead`: `M3.1-W1D` (`CCC 988..1019`, `WIT-1620 .. WIT-1622`, and unbridged countermodels)
+- `Pillar1.LifeEverlastingAndAmen`: `M3.1-W1D` (`CCC 1020..1065`, `WIT-1640 .. WIT-1642`, and unbridged countermodels)
 -/
