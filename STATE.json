@@ -2,7 +2,7 @@
   "project": "CCC-lean-compilation",
   "charter_drive_id": "1_3_WGlQx7BuDD8o6NOPs2X7GdwWd-ANJ",
   "current_phase": "PHASE_2_VERIFIED",
-  "active_wave": "M3.2-W2B_VERIFIED",
+  "active_wave": "M3.3-W3D_VERIFIED",
   "toolchain": {
     "lean4_installed": true,
     "z3_installed": true
@@ -43,8 +43,8 @@
     "total_target_paragraphs": 2865,
     "normalized_paragraphs": 2865,
     "classified_paragraphs": 2865,
-    "adjudicated_clusters": 47,
-    "implicit_premises_cataloged": 267,
-    "mutants_refuted": 284
+    "adjudicated_clusters": 71,
+    "implicit_premises_cataloged": 443,
+    "mutants_refuted": 561
   }
 }

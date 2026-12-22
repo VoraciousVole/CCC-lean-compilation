@@ -45,6 +45,30 @@ import FormalCCC.Mutants.Pillar2.AnointingOfTheSick
 import FormalCCC.Mutants.Pillar2.HolyOrders
 import FormalCCC.Mutants.Pillar2.Matrimony
 import FormalCCC.Mutants.Pillar2.Sacramentals
+import FormalCCC.Mutants.Pillar3.ImageOfGod
+import FormalCCC.Mutants.Pillar3.VocationToBeatitude
+import FormalCCC.Mutants.Pillar3.MansFreedom
+import FormalCCC.Mutants.Pillar3.MoralityOfPassions
+import FormalCCC.Mutants.Pillar3.MoralConscience
+import FormalCCC.Mutants.Pillar3.TheVirtues
+import FormalCCC.Mutants.Pillar3.Sin
+import FormalCCC.Mutants.Pillar3.PersonAndSociety
+import FormalCCC.Mutants.Pillar3.ParticipationSocialLife
+import FormalCCC.Mutants.Pillar3.SocialJustice
+import FormalCCC.Mutants.Pillar3.MoralLaw
+import FormalCCC.Mutants.Pillar3.GraceAndJustification
+import FormalCCC.Mutants.Pillar3.ChurchMotherAndTeacher
+import FormalCCC.Mutants.Pillar3.TenCommandmentsOverview
+import FormalCCC.Mutants.Pillar3.FirstCommandment
+import FormalCCC.Mutants.Pillar3.SecondCommandment
+import FormalCCC.Mutants.Pillar3.ThirdCommandment
+import FormalCCC.Mutants.Pillar3.FourthCommandment
+import FormalCCC.Mutants.Pillar3.FifthCommandment
+import FormalCCC.Mutants.Pillar3.SixthCommandment
+import FormalCCC.Mutants.Pillar3.SeventhCommandment
+import FormalCCC.Mutants.Pillar3.EighthCommandment
+import FormalCCC.Mutants.Pillar3.NinthCommandment
+import FormalCCC.Mutants.Pillar3.TenthCommandment
 
 /-!
 Top-level import hub for adversarial heresy-mutant refutations (`FormalCCC.Mutants`).
@@ -96,4 +120,28 @@ Re-exports:
 - `Pillar2.HolyOrders`: `M3.2-W2B` (`MUT-1880 .. MUT-1889, MUT-1899`, episcopal ordination, character, sex, celibacy & priesthood mutants)
 - `Pillar2.Matrimony`: `M3.2-W2B` (`MUT-1900 .. MUT-1909, MUT-1919`, consent, Eastern/Latin minister, indissolubility & union mutants)
 - `Pillar2.Sacramentals`: `M3.2-W2B` (`MUT-1920 .. MUT-1928, MUT-1939`, ex opere operato, consecration, exorcism & piety mutants)
+- `Pillar3.ImageOfGod`: `M3.3-W3A` (`MUT-1980 .. MUT-1988`, imago Dei, soul immortality, dignity & original-sin mutants)
+- `Pillar3.VocationToBeatitude`: `M3.3-W3A` (`MUT-2000 .. MUT-2009`, beatitude teleology, idolatry, grace & Decalogue mutants)
+- `Pillar3.MansFreedom`: `M3.3-W3A` (`MUT-2020 .. MUT-2029`, license, determinism, double-effect & imputability mutants)
+- `Pillar3.MoralityOfPassions`: `M3.3-W3A` (`MUT-2060 .. MUT-2067`, Stoic apatheia, sentimentalism & passion-order mutants)
+- `Pillar3.MoralConscience`: `M3.3-W3A` (`MUT-2080 .. MUT-2089`, relativism, coercion, proportionalism & ignorance mutants)
+- `Pillar3.TheVirtues`: `M3.3-W3A` (`MUT-2100 .. MUT-2109`, Pelagianism, Stoicism, dead faith, hope & charity mutants)
+- `Pillar3.Sin`: `M3.3-W3A` (`MUT-2120 .. MUT-2129`, laxism, rigorism, Manichaeism, mercy & social-sin mutants)
+- `Pillar3.PersonAndSociety`: `M3.3-W3B` (`MUT-2140 .. MUT-2149`, individualism, collectivism, subsidiarity & reform mutants)
+- `Pillar3.ParticipationSocialLife`: `M3.3-W3B` (`MUT-2160 .. MUT-2169`, authority, unjust-statute, common-good & tyranny mutants)
+- `Pillar3.SocialJustice`: `M3.3-W3B` (`MUT-2180 .. MUT-2193`, equal-dignity, discrimination, solidarity & property mutants)
+- `Pillar3.MoralLaw`: `M3.3-W3B` (`MUT-2200 .. MUT-2210`, positivism, relativism, Old/New Law & proportionalism mutants)
+- `Pillar3.GraceAndJustification`: `M3.3-W3B` (`MUT-2220 .. MUT-2229`, Pelagianism, Semi-Pelagianism, forensic-only & merit mutants)
+- `Pillar3.ChurchMotherAndTeacher`: `M3.3-W3B` (`MUT-2240 .. MUT-2247`, Magisterium, infallibility, precepts & antinomianism mutants)
+- `Pillar3.TenCommandmentsOverview`: `M3.3-W3C` (`MUT-2260 .. MUT-2271`, Decalogue unity, covenant, gravity & B60 bridge mutants)
+- `Pillar3.FirstCommandment`: `M3.3-W3C` (`MUT-2280 .. MUT-2291`, idolatry, superstition, simony, atheism & icon mutants)
+- `Pillar3.SecondCommandment`: `M3.3-W3C` (`MUT-2300 .. MUT-2311`, blasphemy, perjury, baptismal-naming & character mutants)
+- `Pillar3.ThirdCommandment`: `M3.3-W3C` (`MUT-2320 .. MUT-2331`, Sunday Eucharist, Mass gravity, excuse & rest mutants)
+- `Pillar3.FourthCommandment`: `M3.3-W3C` (`MUT-2340 .. MUT-2353`, family, subsidiarity, unjust-law, vocation & resistance mutants)
+- `Pillar3.FifthCommandment`: `M3.3-W3D` (`MUT-2360 .. MUT-2375`, homicide, defense, 2018 `CCC 2267` death penalty, abortion, euthanasia, torture & war mutants)
+- `Pillar3.SixthCommandment`: `M3.3-W3D` (`MUT-2380 .. MUT-2393`, chastity, lust, masturbation, rape, contraception & marriage mutants)
+- `Pillar3.SeventhCommandment`: `M3.3-W3D` (`MUT-2400 .. MUT-2413`, property, theft, restitution, wages, restored `CCC 2436` social security & justice mutants)
+- `Pillar3.EighthCommandment`: `M3.3-W3D` (`MUT-2420 .. MUT-2433`, lying, seal, reparation, slander, martyrdom & media mutants)
+- `Pillar3.NinthCommandment`: `M3.3-W3D` (`MUT-2440 .. MUT-2452`, concupiscence, purity of heart, modesty & battle mutants)
+- `Pillar3.TenthCommandment`: `M3.3-W3D` (`MUT-2460 .. MUT-2473`, avarice, envy, law-grace, detachment & desire mutants)
 -/

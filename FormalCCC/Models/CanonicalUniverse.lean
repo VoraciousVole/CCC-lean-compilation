@@ -35,6 +35,10 @@ Single concrete shared universe unifying Pillars 1–4 under Tightened Option B:
      (total 26), 19 Pillar 2 sacrament events (total 27), 8 post-Baptism lifecycle
      stages (total 20), 8 stage-derived ledger fields, and 9 shared `SacramentsExt`
      singletons with exact `rfl` baseConfig/trinity projections.
+   - Pillar 3 additive extensions (CCC 1691..2557): 8 Pillar 3 moral-act exemplars
+     (total 34), 2 mortal-sin lifecycle stages preserving marriage bond and anointing
+     status (total 22), `EucharisticSpecies` witness carrier upgrade, and 7 shared
+     `MoralLawExt` singletons with exact `rfl` cross-singleton projections.
 -/
 
 namespace FormalCCC.Models.CanonicalUniverse
@@ -447,6 +451,15 @@ inductive CanonicalAct where
   | unworthyCommunionAct
   | sacramentalSealBreachAct
   | faithfulMaritalConsentAct
+  -- Pillar 3 additive exemplars (8)
+  | virtuousPrudenceAct
+  | mortalSinFullConsentAct
+  | venialImperfectionAct
+  | culpableErroneousConscienceAct
+  | unjustLawRefusalAct
+  | justWagePaymentAct
+  | defenseDoubleEffectAct
+  | charitableMeritAct
   deriving DecidableEq, Repr, BEq
 
 private def mkGoodEnd (lbl : String) : IntentionEnd :=
@@ -848,6 +861,102 @@ def toKernelAct : CanonicalAct → MoralAct
           { voluntary :=
               { isDeliberate := true
                 primaryEnd := mkGoodEnd "lifelongMaritalCommunion"
+                secondaryEnds := []
+                directedToEcclesialAct := true } }
+        circumstances := [circFittingContext, circGoodConsequence] }
+  | .virtuousPrudenceAct =>
+      { isDeliberate := true
+        followedConscienceJudgment := true
+        conscience := conscienceAttuned
+        object := mkGoodObject "prudentMoralDecision"
+        intention :=
+          { voluntary :=
+              { isDeliberate := true
+                primaryEnd := mkGoodEnd "orderActionToTrueGood"
+                secondaryEnds := []
+                directedToEcclesialAct := false } }
+        circumstances := [circFittingContext, circGoodConsequence] }
+  | .mortalSinFullConsentAct =>
+      { isDeliberate := true
+        followedConscienceJudgment := false
+        conscience := conscienceAttuned
+        object := mkDisorderedObject "deliberateGraveInjustice" true
+        intention :=
+          { voluntary :=
+              { isDeliberate := true
+                primaryEnd := mkDisorderedEnd "willGraveHarm" true
+                secondaryEnds := []
+                directedToEcclesialAct := false } }
+        circumstances := [circFittingContext] }
+  | .venialImperfectionAct =>
+      { isDeliberate := true
+        followedConscienceJudgment := false
+        conscience := conscienceAttuned
+        object := mkGoodObject "truthfulConversation"
+        intention :=
+          { voluntary :=
+              { isDeliberate := true
+                primaryEnd := mkGoodEnd "shareInformation"
+                secondaryEnds := [mkDisorderedEnd "mildSelfDisplay" false]
+                directedToEcclesialAct := false } }
+        circumstances := [circFittingContext] }
+  | .culpableErroneousConscienceAct =>
+      { isDeliberate := true
+        followedConscienceJudgment := true
+        conscience := conscienceCulpablyUnattuned
+        object := mkDisorderedObject "neglectedMoralDuty" true
+        intention :=
+          { voluntary :=
+              { isDeliberate := true
+                primaryEnd := mkDisorderedEnd "evadeFormingConscience" false
+                secondaryEnds := []
+                directedToEcclesialAct := false } }
+        circumstances := [circFittingContext] }
+  | .unjustLawRefusalAct =>
+      { isDeliberate := true
+        followedConscienceJudgment := true
+        conscience := conscienceAttuned
+        object := mkGoodObject "refuseUnjustMandate"
+        intention :=
+          { voluntary :=
+              { isDeliberate := true
+                primaryEnd := mkGoodEnd "upholdNaturalLaw"
+                secondaryEnds := []
+                directedToEcclesialAct := false } }
+        circumstances := [circFittingContext, circGoodConsequence] }
+  | .justWagePaymentAct =>
+      { isDeliberate := true
+        followedConscienceJudgment := true
+        conscience := conscienceAttuned
+        object := mkGoodObject "payJustWage"
+        intention :=
+          { voluntary :=
+              { isDeliberate := true
+                primaryEnd := mkGoodEnd "renderJusticeToWorker"
+                secondaryEnds := []
+                directedToEcclesialAct := false } }
+        circumstances := [circFittingContext, circGoodConsequence] }
+  | .defenseDoubleEffectAct =>
+      { isDeliberate := true
+        followedConscienceJudgment := true
+        conscience := conscienceAttuned
+        object := mkGoodObject "proportionateSelfProtection"
+        intention :=
+          { voluntary :=
+              { isDeliberate := true
+                primaryEnd := mkGoodEnd "safeguardInnocentLife"
+                secondaryEnds := []
+                directedToEcclesialAct := false } }
+        circumstances := [circFittingContext, circGoodConsequence] }
+  | .charitableMeritAct =>
+      { isDeliberate := true
+        followedConscienceJudgment := true
+        conscience := conscienceAttuned
+        object := mkGoodObject "workOfMercyInGrace"
+        intention :=
+          { voluntary :=
+              { isDeliberate := true
+                primaryEnd := mkGoodEnd "loveGodAndNeighbor"
                 secondaryEnds := []
                 directedToEcclesialAct := true } }
         circumstances := [circFittingContext, circGoodConsequence] }
@@ -1432,6 +1541,9 @@ inductive CanonicalSoulStage where
   | ordainedDeaconInGrace
   | ordainedBishopInGrace
   | marriedCovenantInGrace
+  -- Pillar 3 additive mortal-sin lifecycle stages preserving bond/anointing
+  | marriedCovenantMortalSin
+  | anointedSickMortalSin
   deriving DecidableEq, Repr, BEq
 
 /-- Product type cleanly decoupling persistent `id` from mutable `stage`. -/
@@ -1459,7 +1571,9 @@ def CanonicalPerson.isWellFormed (p : CanonicalPerson) : Bool :=
   | .infantCandidate, .confirmedMortalSinCharactersIntact
   | .infantCandidate, .confirmedReconciledPostPenance
   | .infantCandidate, .anointedSickInGrace
-  | .infantCandidate, .marriedCovenantInGrace => true
+  | .infantCandidate, .anointedSickMortalSin
+  | .infantCandidate, .marriedCovenantInGrace
+  | .infantCandidate, .marriedCovenantMortalSin => true
   | .unbaptizedInfant, .preBaptismOriginalSin
   | .unbaptizedInfant, .baptizedInGrace
   | .unbaptizedInfant, .deceasedUnbaptizedInfantMercy
@@ -1475,7 +1589,9 @@ def CanonicalPerson.isWellFormed (p : CanonicalPerson) : Bool :=
   | .adultConvert, .confirmedMortalSinCharactersIntact
   | .adultConvert, .confirmedReconciledPostPenance
   | .adultConvert, .anointedSickInGrace
+  | .adultConvert, .anointedSickMortalSin
   | .adultConvert, .marriedCovenantInGrace
+  | .adultConvert, .marriedCovenantMortalSin
   | .adultConvert, .ordainedDeaconInGrace
   | .adultConvert, .ordainedBishopInGrace => true
   | .lapsedAdult, .preBaptismOriginalSin
@@ -1489,7 +1605,9 @@ def CanonicalPerson.isWellFormed (p : CanonicalPerson) : Bool :=
   | .lapsedAdult, .confirmedMortalSinCharactersIntact
   | .lapsedAdult, .confirmedReconciledPostPenance
   | .lapsedAdult, .anointedSickInGrace
-  | .lapsedAdult, .marriedCovenantInGrace => true
+  | .lapsedAdult, .anointedSickMortalSin
+  | .lapsedAdult, .marriedCovenantInGrace
+  | .lapsedAdult, .marriedCovenantMortalSin => true
   | .separatedChristian, .preBaptismOriginalSin
   | .separatedChristian, .catechumenDesire
   | .separatedChristian, .baptizedInGrace
@@ -1501,7 +1619,9 @@ def CanonicalPerson.isWellFormed (p : CanonicalPerson) : Bool :=
   | .separatedChristian, .confirmedMortalSinCharactersIntact
   | .separatedChristian, .confirmedReconciledPostPenance
   | .separatedChristian, .anointedSickInGrace
-  | .separatedChristian, .marriedCovenantInGrace => true
+  | .separatedChristian, .anointedSickMortalSin
+  | .separatedChristian, .marriedCovenantInGrace
+  | .separatedChristian, .marriedCovenantMortalSin => true
   | .catechumen, .preBaptismOriginalSin
   | .catechumen, .catechumenDesire
   | .catechumen, .baptizedInGrace
@@ -1514,7 +1634,9 @@ def CanonicalPerson.isWellFormed (p : CanonicalPerson) : Bool :=
   | .catechumen, .confirmedMortalSinCharactersIntact
   | .catechumen, .confirmedReconciledPostPenance
   | .catechumen, .anointedSickInGrace
-  | .catechumen, .marriedCovenantInGrace => true
+  | .catechumen, .anointedSickMortalSin
+  | .catechumen, .marriedCovenantInGrace
+  | .catechumen, .marriedCovenantMortalSin => true
   | .deceasedCatechumenId, .deceasedCatechumenDesire => true
   | .martyrWitness, .preBaptismOriginalSin
   | .martyrWitness, .catechumenDesire
@@ -1533,13 +1655,16 @@ def CanonicalPerson.isWellFormed (p : CanonicalPerson) : Bool :=
   | .sincereSeeker, .confirmedMortalSinCharactersIntact
   | .sincereSeeker, .confirmedReconciledPostPenance
   | .sincereSeeker, .anointedSickInGrace
-  | .sincereSeeker, .marriedCovenantInGrace => true
+  | .sincereSeeker, .anointedSickMortalSin
+  | .sincereSeeker, .marriedCovenantInGrace
+  | .sincereSeeker, .marriedCovenantMortalSin => true
   | .parishPriest, .ordainedMinisterInGrace
   | .parishPriest, .unworthyOrdainedMinister
   | .parishPriest, .beatificVision
   | .parishPriest, .confirmedInGrace
   | .parishPriest, .eucharisticCommunicantInGrace
   | .parishPriest, .anointedSickInGrace
+  | .parishPriest, .anointedSickMortalSin
   | .parishPriest, .ordainedDeaconInGrace
   | .parishPriest, .ordainedBishopInGrace => true
   | .unworthyPriest, .ordainedMinisterInGrace
@@ -1608,8 +1733,9 @@ private def stageIsBaptized : CanonicalSoulStage → Bool
   | .baptizedInGrace | .baptizedMortalSinCharacterIntact | .reconciledPostPenance
   | .ordainedMinisterInGrace | .unworthyOrdainedMinister | .beatificVision
   | .confirmedInGrace | .eucharisticCommunicantInGrace | .confirmedMortalSinCharactersIntact
-  | .confirmedReconciledPostPenance | .anointedSickInGrace | .ordainedDeaconInGrace
-  | .ordainedBishopInGrace | .marriedCovenantInGrace => true
+  | .confirmedReconciledPostPenance | .anointedSickInGrace | .anointedSickMortalSin
+  | .ordainedDeaconInGrace | .ordainedBishopInGrace | .marriedCovenantInGrace
+  | .marriedCovenantMortalSin => true
   | _ => false
 
 private def stageHasSanctifyingGrace : CanonicalSoulStage → Bool
@@ -1680,11 +1806,11 @@ def personLedger (p : CanonicalPerson) : CanonicalPersonLedger :=
     isConfirmed := conf
     hasIndelibleConfirmationCharacter := conf
     hasReceivedEucharist := p.stage == .eucharisticCommunicantInGrace
-    isAnointedSick := p.stage == .anointedSickInGrace
+    isAnointedSick := p.stage == .anointedSickInGrace || p.stage == .anointedSickMortalSin
     isOrdained := ord
     hasIndelibleHolyOrdersCharacter := ord
     isBishop := p.stage == .ordainedBishopInGrace
-    isMarriedInCovenant := p.stage == .marriedCovenantInGrace }
+    isMarriedInCovenant := p.stage == .marriedCovenantInGrace || p.stage == .marriedCovenantMortalSin }
 
 /--
 Identity-preserving sacramental transition operator (`stepSacrament`).
@@ -1724,9 +1850,13 @@ def stepSacrament (p : CanonicalPerson) (ev : CanonicalSacramentEvent) : Canonic
       | .validPenanceAbsolution, .baptizedMortalSinCharacterIntact => .reconciledPostPenance
       | .validPenanceAbsolution, .confirmedMortalSinCharactersIntact => .confirmedReconciledPostPenance
       | .validPenanceAbsolution, .unworthyOrdainedMinister => .ordainedMinisterInGrace
+      | .validPenanceAbsolution, .marriedCovenantMortalSin => .marriedCovenantInGrace
+      | .validPenanceAbsolution, .anointedSickMortalSin => .anointedSickInGrace
       | .validPenanceDangerOfDeath, .baptizedMortalSinCharacterIntact => .reconciledPostPenance
       | .validPenanceDangerOfDeath, .confirmedMortalSinCharactersIntact => .confirmedReconciledPostPenance
       | .validPenanceDangerOfDeath, .unworthyOrdainedMinister => .ordainedMinisterInGrace
+      | .validPenanceDangerOfDeath, .marriedCovenantMortalSin => .marriedCovenantInGrace
+      | .validPenanceDangerOfDeath, .anointedSickMortalSin => .anointedSickInGrace
       | .validAnointingOfSick, .baptizedInGrace => .anointedSickInGrace
       | .validAnointingOfSick, .confirmedInGrace => .anointedSickInGrace
       | .validAnointingOfSick, .eucharisticCommunicantInGrace => .anointedSickInGrace
@@ -1738,7 +1868,9 @@ def stepSacrament (p : CanonicalPerson) (ev : CanonicalSacramentEvent) : Canonic
       | .validAnointingOfSick, .ordainedMinisterInGrace => .anointedSickInGrace
       | .validAnointingOfSick, .ordainedBishopInGrace => .anointedSickInGrace
       | .validAnointingOfSick, .marriedCovenantInGrace => .anointedSickInGrace
+      | .validAnointingOfSick, .marriedCovenantMortalSin => .anointedSickInGrace
       | .validAnointingOfSick, .anointedSickInGrace => .anointedSickInGrace
+      | .validAnointingOfSick, .anointedSickMortalSin => .anointedSickInGrace
       | .validHolyOrdersDiaconate, .confirmedInGrace => .ordainedDeaconInGrace
       | .validHolyOrdersDiaconate, .eucharisticCommunicantInGrace => .ordainedDeaconInGrace
       | .validHolyOrdersPresbyterate, .ordainedDeaconInGrace => .ordainedMinisterInGrace
@@ -1761,6 +1893,8 @@ def reconcileByPenance (p : CanonicalPerson) : CanonicalPerson :=
       | .baptizedMortalSinCharacterIntact => .reconciledPostPenance
       | .confirmedMortalSinCharactersIntact => .confirmedReconciledPostPenance
       | .unworthyOrdainedMinister => .ordainedMinisterInGrace
+      | .marriedCovenantMortalSin => .marriedCovenantInGrace
+      | .anointedSickMortalSin => .anointedSickInGrace
       | s => s }
 
 /--
@@ -1847,6 +1981,47 @@ def stepAct (p : CanonicalPerson) (a : CanonicalAct) : CanonicalPerson :=
       | .sacramentalSealBreachAct, .confirmedReconciledPostPenance => .confirmedMortalSinCharactersIntact
       | .sacramentalSealBreachAct, .ordainedMinisterInGrace => .unworthyOrdainedMinister
       | .sacramentalSealBreachAct, .ordainedBishopInGrace => .unworthyOrdainedMinister
+      -- Pillar 3 additive mortal-sin transitions preserving marriage bond & anointing status
+      | .disorderedObjectGoodEnd, .marriedCovenantInGrace => .marriedCovenantMortalSin
+      | .disorderedObjectGoodEnd, .anointedSickInGrace => .anointedSickMortalSin
+      | .calumnyAct, .marriedCovenantInGrace => .marriedCovenantMortalSin
+      | .calumnyAct, .anointedSickInGrace => .anointedSickMortalSin
+      | .idolatrousSubstitutionAct, .marriedCovenantInGrace => .marriedCovenantMortalSin
+      | .idolatrousSubstitutionAct, .anointedSickInGrace => .anointedSickMortalSin
+      | .disorderedExploitationAct, .marriedCovenantInGrace => .marriedCovenantMortalSin
+      | .disorderedExploitationAct, .anointedSickInGrace => .anointedSickMortalSin
+      | .exclusionaryDiscriminationAct, .marriedCovenantInGrace => .marriedCovenantMortalSin
+      | .exclusionaryDiscriminationAct, .anointedSickInGrace => .anointedSickMortalSin
+      | .bodyDespisingAct, .marriedCovenantInGrace => .marriedCovenantMortalSin
+      | .bodyDespisingAct, .anointedSickInGrace => .anointedSickMortalSin
+      | .arbitraryDominationAct, .marriedCovenantInGrace => .marriedCovenantMortalSin
+      | .arbitraryDominationAct, .anointedSickInGrace => .anointedSickMortalSin
+      | .primalDisobedienceAct, .marriedCovenantInGrace => .marriedCovenantMortalSin
+      | .primalDisobedienceAct, .anointedSickInGrace => .anointedSickMortalSin
+      | .subsequentPersonalSinAct, .marriedCovenantInGrace => .marriedCovenantMortalSin
+      | .subsequentPersonalSinAct, .anointedSickInGrace => .anointedSickMortalSin
+      | .unworthyCommunionAct, .marriedCovenantInGrace => .marriedCovenantMortalSin
+      | .unworthyCommunionAct, .anointedSickInGrace => .anointedSickMortalSin
+      | .sacramentalSealBreachAct, .marriedCovenantInGrace => .marriedCovenantMortalSin
+      | .sacramentalSealBreachAct, .anointedSickInGrace => .anointedSickMortalSin
+      | .mortalSinFullConsentAct, .baptizedInGrace => .baptizedMortalSinCharacterIntact
+      | .mortalSinFullConsentAct, .reconciledPostPenance => .baptizedMortalSinCharacterIntact
+      | .mortalSinFullConsentAct, .confirmedInGrace => .confirmedMortalSinCharactersIntact
+      | .mortalSinFullConsentAct, .eucharisticCommunicantInGrace => .confirmedMortalSinCharactersIntact
+      | .mortalSinFullConsentAct, .confirmedReconciledPostPenance => .confirmedMortalSinCharactersIntact
+      | .mortalSinFullConsentAct, .ordainedMinisterInGrace => .unworthyOrdainedMinister
+      | .mortalSinFullConsentAct, .ordainedBishopInGrace => .unworthyOrdainedMinister
+      | .mortalSinFullConsentAct, .marriedCovenantInGrace => .marriedCovenantMortalSin
+      | .mortalSinFullConsentAct, .anointedSickInGrace => .anointedSickMortalSin
+      | .culpableErroneousConscienceAct, .baptizedInGrace => .baptizedMortalSinCharacterIntact
+      | .culpableErroneousConscienceAct, .reconciledPostPenance => .baptizedMortalSinCharacterIntact
+      | .culpableErroneousConscienceAct, .confirmedInGrace => .confirmedMortalSinCharactersIntact
+      | .culpableErroneousConscienceAct, .eucharisticCommunicantInGrace => .confirmedMortalSinCharactersIntact
+      | .culpableErroneousConscienceAct, .confirmedReconciledPostPenance => .confirmedMortalSinCharactersIntact
+      | .culpableErroneousConscienceAct, .ordainedMinisterInGrace => .unworthyOrdainedMinister
+      | .culpableErroneousConscienceAct, .ordainedBishopInGrace => .unworthyOrdainedMinister
+      | .culpableErroneousConscienceAct, .marriedCovenantInGrace => .marriedCovenantMortalSin
+      | .culpableErroneousConscienceAct, .anointedSickInGrace => .anointedSickMortalSin
       | _, s => s }
 
 /-- `stepSacrament` preserves persistent `CanonicalPersonId` definitionally. -/
@@ -1945,11 +2120,11 @@ def canonicalEucharisticPresence : EucharisticPresence where
   baseConfig := toSacramentalConfig .validEucharistWorthy
   transubstantiation :=
     { Substance := Bool
-      Accidents := Unit
+      Accidents := EucharisticSpecies
       priorSubstance := false
       consecratedSubstance := true
-      priorAccidents := ()
-      consecratedAccidents := ()
+      priorAccidents := .breadSpecies
+      consecratedAccidents := .breadSpecies
       substanceChanged := by decide
       accidentsPreserved := rfl
       presenceMode := .substantialTransubstantiation
@@ -2059,6 +2234,14 @@ structure CanonicalCatholicUniverse where
   holyOrdersConfig : HolyOrdersConfig
   matrimonialCovenant : MatrimonialCovenant
   sacramentalSign : SacramentalSign
+  -- Pillar 3 additive shared singletons (`MoralLawExt`)
+  beatitudeTeleology : BeatitudeTeleology
+  virtueHabit : VirtueHabit
+  sinGravity : SinGravity
+  lawHierarchy : LawHierarchy
+  justificationOrder : JustificationOrder
+  moralPreceptPolarity : MoralPreceptPolarity
+  socialJusticePrinciples : SocialJusticePrinciples
   Person : Type
   personLedger : Person → CanonicalPersonLedger
   Act : Type
@@ -2107,6 +2290,110 @@ def canonicalCatholicUniverse : CanonicalCatholicUniverse where
   holyOrdersConfig := canonicalHolyOrdersConfig
   matrimonialCovenant := canonicalMatrimonialCovenant
   sacramentalSign := canonicalSacramentalSign
+  beatitudeTeleology :=
+    { creator := canonicalCreator
+      ultimateEndKind := .beatificVisionGod
+      End := BeatitudeEndKind
+      godUltimateEnd := .beatificVisionGod
+      createdGoodEnd := .finiteCreatedGood
+      distinctEnds := by intro h; cases h
+      satisfiesInfiniteDesire := fun e => e = .beatificVisionGod
+      godAloneSatisfies := fun _ => Iff.rfl
+      orderedToCharity := true
+      transcendsEarthlyProsperity := true
+      giftOfGraceNotSelfAchieved := true }
+  virtueHabit :=
+    { Virtue := SampleVirtueKind
+      cardinalExemplar := .prudence
+      theologicalExemplar := .charity
+      distinctVirtueOrders := by intro h; cases h
+      originOf := fun
+        | .prudence => .acquiredByHumanEffort
+        | .charity => .infusedByGod
+      originCardinal := rfl
+      originTheological := rfl
+      isFirmHabitualDisposition := true
+      prudenceGovernsOtherCardinals := true
+      charityIsFormOfVirtues := true
+      rootedInSupernaturalLife := canonicalLife }
+  sinGravity :=
+    { Act := SinGravityKind
+      mortalSample := .mortal
+      venialSample := .venial
+      distinctGravities := by intro h; cases h
+      gravityOf := id
+      mortalCheck := rfl
+      venialCheck := rfl
+      mortalDestroysSanctifyingGrace := true
+      venialWoundsNotDestroysCharity := true
+      mortalRequiresPenanceForOrdinaryRestoration := true
+      noSinBeyondGodsMercyIfRepented := true
+      kernelEval := fun
+        | .mortal => toKernelAct .mortalSinFullConsentAct
+        | .venial => toKernelAct .venialImperfectionAct
+        | .none => toKernelAct .virtuousPrudenceAct }
+  lawHierarchy :=
+    { Law := MoralLawLevel
+      eternalLaw := .eternalLaw
+      naturalLaw := .naturalLaw
+      oldLaw := .oldLaw
+      newLaw := .newLaw
+      eternalNeNatural := by intro h; cases h
+      naturalNeOld := by intro h; cases h
+      oldNeNew := by intro h; cases h
+      eternalNeOld := by intro h; cases h
+      eternalNeNew := by intro h; cases h
+      naturalNeNew := by intro h; cases h
+      naturalParticipatesInEternal := true
+      naturalUniversalImmutable := true
+      newLawFulfilsOldLaw := true
+      newLawIsLawOfGraceAndCharity := true
+      humanLawBindingIffConsistentWithNatural := true }
+  justificationOrder :=
+    { State := JustificationStateKind
+      unjustifiedState := .unjustified
+      justifiedState := .justified
+      distinctStates := by intro h; cases h
+      cooperation := canonicalCooperation
+      life := canonicalLife
+      firstGraceStrictlyUnmerited := true
+      precedingGraceInitiatesConversion := true
+      justificationRemitsSinAndSanctifies := true
+      meritPossibleOnlyWithinGrace := true
+      noStrictClaimOverGod := true
+      freedomCooperatesWithoutPelagianSelfSalvation := true }
+  moralPreceptPolarity :=
+    { negativeSample :=
+        { label := "doNotBearFalseWitness"
+          polarity := .negativeUniversal
+          bindsSemperEtProSemper := true
+          admitsNoProportionateException := true
+          permitsPrudentialApplication := false }
+      positiveSample :=
+        { label := "honorParentsAndCare"
+          polarity := .positiveAffirmative
+          bindsSemperEtProSemper := false
+          admitsNoProportionateException := false
+          permitsPrudentialApplication := true }
+      distinctPolarities := by intro h; cases h
+      negativeAlwaysBinding := ⟨rfl, rfl⟩
+      decalogueIsOrganicWhole := true
+      conscienceAppliesLawWithoutInventingTruth := true }
+  socialJusticePrinciples :=
+    { commonGoodHasThreeElements := true
+      subsidiarityProtectsLowerCommunities := true
+      solidarityUnitesHumanFamily := true
+      authorityDerivesFromMoralOrder := true
+      propertyMode := .privatePropertySubordinated
+      propertySubordinatedToUniversalDestination := rfl
+      privatePropertyLegitimateYetNotAbsolute := true
+      deathPenaltyInadmissibleInModernContext := true
+      justWageOwedInJustice := true
+      legitimateDefenseBoundedByDoubleEffect :=
+        { chosenObjectGoodOrNeutral := true
+          evilEffectUnintendedSideEffect := true
+          goodEffectNotViaEvilMeans := true
+          proportionatelyGraveReason := true } }
   Person := CanonicalPerson
   personLedger := personLedger
   Act := CanonicalAct
@@ -2180,6 +2467,27 @@ theorem Ω₀_holyOrders_baseConfig :
 
 theorem Ω₀_matrimony_baseConfig :
     Ω₀.matrimonialCovenant.baseConfig = Ω₀.toSacramentalConfig .validSacramentalMatrimony := rfl
+
+theorem Ω₀_beatitudeTeleology_creator :
+    Ω₀.beatitudeTeleology.creator = Ω₀.creator := rfl
+
+theorem Ω₀_virtueHabit_life :
+    Ω₀.virtueHabit.rootedInSupernaturalLife = Ω₀.life := rfl
+
+theorem Ω₀_justificationOrder_cooperation :
+    Ω₀.justificationOrder.cooperation = Ω₀.cooperation := rfl
+
+theorem Ω₀_justificationOrder_life :
+    Ω₀.justificationOrder.life = Ω₀.life := rfl
+
+theorem Ω₀_sinGravity_mortal_kernelAct :
+    Ω₀.sinGravity.kernelEval .mortal = Ω₀.toKernelAct .mortalSinFullConsentAct := rfl
+
+theorem Ω₀_sinGravity_venial_kernelAct :
+    Ω₀.sinGravity.kernelEval .venial = Ω₀.toKernelAct .venialImperfectionAct := rfl
+
+theorem Ω₀_socialJustice_defense_doubleEffect :
+    Ω₀.socialJusticePrinciples.legitimateDefenseBoundedByDoubleEffect.isAdmissible = true := rfl
 
 theorem Ω₀_analogical_creator_and_two_creatures_distinct :
     canonicalCreatorSubject ≠ canonicalCreatureSubject ∧
@@ -2335,5 +2643,67 @@ theorem witness_pillar2_events_rites_and_singletons :
   refine ⟨?_, ?_, ?_, ?_, ?_, Ω₀.liturgicalEconomy.diversity.distinctRites,
     rfl, rfl, rfl, rfl, rfl, rfl, rfl,
     rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩ <;> intro h <;> cases h
+
+/--
+@non_trivial_witness id=WIT-SPINE-007 register=R3_DEONTIC
+Proves canonical validity and non-degeneracy (`|carrier| > 1`) across all seven
+Pillar 3 `MoralLawExt` singletons on `Ω₀`, distinctness and objective evaluation
+of Pillar 3 `CanonicalAct` exemplars, non-degenerate `EucharisticSpecies` accidents,
+and identity/bond/anointing preservation across mortal-sin and penance transitions
+for `.marriedCovenantInGrace` and `.anointedSickInGrace`.
+-/
+theorem witness_pillar3_morallaw_singletons_and_bond_transitions :
+    let m0 : CanonicalPerson := ⟨.adultConvert, .marriedCovenantInGrace⟩
+    let m1 : CanonicalPerson := Ω₀.stepAct m0 .mortalSinFullConsentAct
+    let m2 : CanonicalPerson := Ω₀.stepSacrament m1 .validPenanceAbsolution
+    let a0 : CanonicalPerson := ⟨.adultConvert, .anointedSickInGrace⟩
+    let a1 : CanonicalPerson := Ω₀.stepAct a0 .culpableErroneousConscienceAct
+    let a2 : CanonicalPerson := Ω₀.stepSacrament a1 .validPenanceAbsolution
+    Ω₀.beatitudeTeleology.isCanonical = true ∧
+    Ω₀.beatitudeTeleology.godUltimateEnd ≠ Ω₀.beatitudeTeleology.createdGoodEnd ∧
+    Ω₀.virtueHabit.isCanonical = true ∧
+    Ω₀.virtueHabit.cardinalExemplar ≠ Ω₀.virtueHabit.theologicalExemplar ∧
+    Ω₀.sinGravity.isCanonical = true ∧
+    Ω₀.sinGravity.mortalSample ≠ Ω₀.sinGravity.venialSample ∧
+    Ω₀.lawHierarchy.isCanonical = true ∧
+    Ω₀.lawHierarchy.eternalLaw ≠ Ω₀.lawHierarchy.naturalLaw ∧
+    Ω₀.lawHierarchy.naturalLaw ≠ Ω₀.lawHierarchy.oldLaw ∧
+    Ω₀.lawHierarchy.oldLaw ≠ Ω₀.lawHierarchy.newLaw ∧
+    Ω₀.justificationOrder.isCanonical = true ∧
+    Ω₀.justificationOrder.unjustifiedState ≠ Ω₀.justificationOrder.justifiedState ∧
+    Ω₀.moralPreceptPolarity.isCanonical = true ∧
+    Ω₀.moralPreceptPolarity.negativeSample.polarity ≠
+      Ω₀.moralPreceptPolarity.positiveSample.polarity ∧
+    Ω₀.socialJusticePrinciples.isCanonical = true ∧
+    Ω₀.socialJusticePrinciples.propertyMode ≠ .absolutePropertyUnbounded ∧
+    CanonicalAct.mortalSinFullConsentAct ≠ CanonicalAct.venialImperfectionAct ∧
+    CanonicalAct.virtuousPrudenceAct ≠ CanonicalAct.culpableErroneousConscienceAct ∧
+    CanonicalAct.unjustLawRefusalAct ≠ CanonicalAct.justWagePaymentAct ∧
+    (Ω₀.toKernelAct .mortalSinFullConsentAct).evaluateObjective = .morallyEvil ∧
+    (Ω₀.toKernelAct .mortalSinFullConsentAct).evaluateSubjectiveCulpability = .fullCulpability ∧
+    (Ω₀.toKernelAct .virtuousPrudenceAct).evaluateObjective = .morallyGood ∧
+    (Ω₀.toKernelAct .defenseDoubleEffectAct).evaluateObjective = .morallyGood ∧
+    EucharisticSpecies.breadSpecies ≠ EucharisticSpecies.wineSpecies ∧
+    m0 ≠ m1 ∧ m1.id = m0.id ∧ m2.id = m0.id ∧
+    (Ω₀.personLedger m1).isMarriedInCovenant = true ∧
+    (Ω₀.personLedger m1).hasSanctifyingGrace = false ∧
+    (Ω₀.personLedger m2).isMarriedInCovenant = true ∧
+    (Ω₀.personLedger m2).hasSanctifyingGrace = true ∧
+    a0 ≠ a1 ∧ a1.id = a0.id ∧ a2.id = a0.id ∧
+    (Ω₀.personLedger a1).isAnointedSick = true ∧
+    (Ω₀.personLedger a1).hasSanctifyingGrace = false ∧
+    (Ω₀.personLedger a2).isAnointedSick = true ∧
+    (Ω₀.personLedger a2).hasSanctifyingGrace = true := by
+  refine ⟨rfl, Ω₀.beatitudeTeleology.distinctEnds,
+    rfl, Ω₀.virtueHabit.distinctVirtueOrders,
+    rfl, Ω₀.sinGravity.distinctGravities,
+    rfl, Ω₀.lawHierarchy.eternalNeNatural,
+    Ω₀.lawHierarchy.naturalNeOld, Ω₀.lawHierarchy.oldNeNew,
+    rfl, Ω₀.justificationOrder.distinctStates,
+    rfl, Ω₀.moralPreceptPolarity.distinctPolarities,
+    rfl, (socialJustice_blocks_absolute_property_and_collectivism Ω₀.socialJusticePrinciples).1,
+    ?_, ?_, ?_, rfl, rfl, rfl, rfl, ?_,
+    ?_, rfl, rfl, rfl, rfl, rfl, rfl,
+    ?_, rfl, rfl, rfl, rfl, rfl, rfl⟩ <;> intro h <;> cases h
 
 end FormalCCC.Models.CanonicalUniverse

@@ -937,11 +937,11 @@ theorem eucharisticPresence_satisfiable :
       e.transubstantiation.consecratedAccidents = e.transubstantiation.priorAccidents := by
   let t : Transubstantiation :=
     { Substance := Bool
-      Accidents := Unit
+      Accidents := EucharisticSpecies
       priorSubstance := false
       consecratedSubstance := true
-      priorAccidents := ()
-      consecratedAccidents := ()
+      priorAccidents := .breadSpecies
+      consecratedAccidents := .breadSpecies
       substanceChanged := fun h => by cases h
       accidentsPreserved := rfl
       presenceMode := .substantialTransubstantiation

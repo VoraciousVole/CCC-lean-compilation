@@ -45,6 +45,30 @@ import FormalCCC.Adjudicated.Pillar2.AnointingOfTheSick
 import FormalCCC.Adjudicated.Pillar2.HolyOrders
 import FormalCCC.Adjudicated.Pillar2.Matrimony
 import FormalCCC.Adjudicated.Pillar2.Sacramentals
+import FormalCCC.Adjudicated.Pillar3.ImageOfGod
+import FormalCCC.Adjudicated.Pillar3.VocationToBeatitude
+import FormalCCC.Adjudicated.Pillar3.MansFreedom
+import FormalCCC.Adjudicated.Pillar3.MoralityOfPassions
+import FormalCCC.Adjudicated.Pillar3.MoralConscience
+import FormalCCC.Adjudicated.Pillar3.TheVirtues
+import FormalCCC.Adjudicated.Pillar3.Sin
+import FormalCCC.Adjudicated.Pillar3.PersonAndSociety
+import FormalCCC.Adjudicated.Pillar3.ParticipationSocialLife
+import FormalCCC.Adjudicated.Pillar3.SocialJustice
+import FormalCCC.Adjudicated.Pillar3.MoralLaw
+import FormalCCC.Adjudicated.Pillar3.GraceAndJustification
+import FormalCCC.Adjudicated.Pillar3.ChurchMotherAndTeacher
+import FormalCCC.Adjudicated.Pillar3.TenCommandmentsOverview
+import FormalCCC.Adjudicated.Pillar3.FirstCommandment
+import FormalCCC.Adjudicated.Pillar3.SecondCommandment
+import FormalCCC.Adjudicated.Pillar3.ThirdCommandment
+import FormalCCC.Adjudicated.Pillar3.FourthCommandment
+import FormalCCC.Adjudicated.Pillar3.FifthCommandment
+import FormalCCC.Adjudicated.Pillar3.SixthCommandment
+import FormalCCC.Adjudicated.Pillar3.SeventhCommandment
+import FormalCCC.Adjudicated.Pillar3.EighthCommandment
+import FormalCCC.Adjudicated.Pillar3.NinthCommandment
+import FormalCCC.Adjudicated.Pillar3.TenthCommandment
 
 /-!
 Top-level import hub for adjudicated canonical formalizations (`FormalCCC.Adjudicated`).
@@ -96,4 +120,28 @@ Re-exports:
 - `Pillar2.HolyOrders`: `M3.2-W2B` (`R1_ONTOLOGY` / `R2_SACRAMENTAL`, `CCC 1533..1600`, *In Brief* `B43`)
 - `Pillar2.Matrimony`: `M3.2-W2B` (`R1_ONTOLOGY` / `R2_SACRAMENTAL` / `R3_DEONTIC` / `R4_PASTORAL`, `CCC 1601..1666`, *In Brief* `B44`)
 - `Pillar2.Sacramentals`: `M3.2-W2B` (`R2_SACRAMENTAL` / `R4_PASTORAL`, `CCC 1667..1679`, *In Brief* `B45`)
+- `Pillar3.ImageOfGod`: `M3.3-W3A` (`R1_ONTOLOGY`, `CCC 1701..1715`, *In Brief* `B46`)
+- `Pillar3.VocationToBeatitude`: `M3.3-W3A` (`R1_ONTOLOGY` / `R3_DEONTIC` / `R4_PASTORAL`, `CCC 1716..1729`, *In Brief* `B47`)
+- `Pillar3.MansFreedom`: `M3.3-W3A` (`R1_ONTOLOGY` / `R3_DEONTIC`, `CCC 1730..1748`, *In Brief* `B48`)
+- `Pillar3.MoralityOfPassions`: `M3.3-W3A` (`R3_DEONTIC`, `CCC 1762..1775`, *In Brief* `B50`)
+- `Pillar3.MoralConscience`: `M3.3-W3A` (`R3_DEONTIC` / `R4_PASTORAL`, `CCC 1776..1802`, *In Brief* `B51`)
+- `Pillar3.TheVirtues`: `M3.3-W3A` (`R1_ONTOLOGY` / `R3_DEONTIC` / `R4_PASTORAL`, `CCC 1803..1845`, *In Brief* `B52`)
+- `Pillar3.Sin`: `M3.3-W3A` (`R1_ONTOLOGY` / `R3_DEONTIC` / `R4_PASTORAL`, `CCC 1846..1876`, *In Brief* `B53`)
+- `Pillar3.PersonAndSociety`: `M3.3-W3B` (`R1_ONTOLOGY` / `R3_DEONTIC`, `CCC 1877..1896`, *In Brief* `B54`)
+- `Pillar3.ParticipationSocialLife`: `M3.3-W3B` (`R3_DEONTIC`, `CCC 1897..1927`, *In Brief* `B55`)
+- `Pillar3.SocialJustice`: `M3.3-W3B` (`R1_ONTOLOGY` / `R3_DEONTIC` / `R4_PASTORAL`, `CCC 1928..1948`, *In Brief* `B56`)
+- `Pillar3.MoralLaw`: `M3.3-W3B` (`R1_ONTOLOGY` / `R3_DEONTIC` / `R4_PASTORAL`, `CCC 1949..1986`, *In Brief* `B57`)
+- `Pillar3.GraceAndJustification`: `M3.3-W3B` (`R1_ONTOLOGY` / `R4_PASTORAL`, `CCC 1987..2029`, *In Brief* `B58`)
+- `Pillar3.ChurchMotherAndTeacher`: `M3.3-W3B` (`R1_ONTOLOGY` / `R2_SACRAMENTAL` / `R3_DEONTIC` / `R4_PASTORAL`, `CCC 2030..2051`, *In Brief* `B59`)
+- `Pillar3.TenCommandmentsOverview`: `M3.3-W3C` (`R1_ONTOLOGY` / `R3_DEONTIC` / `R4_PASTORAL`, `CCC 2052..2082`, *In Brief* `B60`)
+- `Pillar3.FirstCommandment`: `M3.3-W3C` (`R1_ONTOLOGY` / `R2_SACRAMENTAL` / `R3_DEONTIC` / `R4_PASTORAL`, `CCC 2083..2141`, *In Brief* `B61`)
+- `Pillar3.SecondCommandment`: `M3.3-W3C` (`R1_ONTOLOGY` / `R2_SACRAMENTAL` / `R3_DEONTIC` / `R4_PASTORAL`, `CCC 2142..2167`, *In Brief* `B62`)
+- `Pillar3.ThirdCommandment`: `M3.3-W3C` (`R1_ONTOLOGY` / `R2_SACRAMENTAL` / `R3_DEONTIC` / `R4_PASTORAL`, `CCC 2168..2195`, *In Brief* `B63`)
+- `Pillar3.FourthCommandment`: `M3.3-W3C` (`R1_ONTOLOGY` / `R3_DEONTIC`, `CCC 2196..2257`, *In Brief* `B64`)
+- `Pillar3.FifthCommandment`: `M3.3-W3D` (`R1_ONTOLOGY` / `R3_DEONTIC` / `R4_PASTORAL`, `CCC 2258..2330`, *In Brief* `B65`)
+- `Pillar3.SixthCommandment`: `M3.3-W3D` (`R1_ONTOLOGY` / `R2_SACRAMENTAL` / `R3_DEONTIC` / `R4_PASTORAL`, `CCC 2331..2400`, *In Brief* `B66`)
+- `Pillar3.SeventhCommandment`: `M3.3-W3D` (`R1_ONTOLOGY` / `R3_DEONTIC` / `R4_PASTORAL`, `CCC 2401..2463`, *In Brief* `B67`)
+- `Pillar3.EighthCommandment`: `M3.3-W3D` (`R1_ONTOLOGY` / `R2_SACRAMENTAL` / `R3_DEONTIC` / `R4_PASTORAL`, `CCC 2464..2513`, *In Brief* `B68`)
+- `Pillar3.NinthCommandment`: `M3.3-W3D` (`R1_ONTOLOGY` / `R3_DEONTIC` / `R4_PASTORAL`, `CCC 2514..2533`, *In Brief* `B69`)
+- `Pillar3.TenthCommandment`: `M3.3-W3D` (`R1_ONTOLOGY` / `R3_DEONTIC` / `R4_PASTORAL`, `CCC 2534..2557`, *In Brief* `B70`)
 -/

@@ -55,6 +55,35 @@ import FormalCCC.Models.Pillar2.Sacramentals
 import FormalCCC.Models.Spine.Pillar2W2A
 import FormalCCC.Models.Spine.Pillar2W2B
 import FormalCCC.Models.Pillar2.Pillar2Coherence
+import FormalCCC.Models.Pillar3.ImageOfGod
+import FormalCCC.Models.Pillar3.VocationToBeatitude
+import FormalCCC.Models.Pillar3.MansFreedom
+import FormalCCC.Models.Pillar3.MoralityOfPassions
+import FormalCCC.Models.Pillar3.MoralConscience
+import FormalCCC.Models.Pillar3.TheVirtues
+import FormalCCC.Models.Pillar3.Sin
+import FormalCCC.Models.Spine.Pillar3W3A
+import FormalCCC.Models.Pillar3.PersonAndSociety
+import FormalCCC.Models.Pillar3.ParticipationSocialLife
+import FormalCCC.Models.Pillar3.SocialJustice
+import FormalCCC.Models.Pillar3.MoralLaw
+import FormalCCC.Models.Pillar3.GraceAndJustification
+import FormalCCC.Models.Pillar3.ChurchMotherAndTeacher
+import FormalCCC.Models.Spine.Pillar3W3B
+import FormalCCC.Models.Pillar3.TenCommandmentsOverview
+import FormalCCC.Models.Pillar3.FirstCommandment
+import FormalCCC.Models.Pillar3.SecondCommandment
+import FormalCCC.Models.Pillar3.ThirdCommandment
+import FormalCCC.Models.Pillar3.FourthCommandment
+import FormalCCC.Models.Spine.Pillar3W3C
+import FormalCCC.Models.Pillar3.FifthCommandment
+import FormalCCC.Models.Pillar3.SixthCommandment
+import FormalCCC.Models.Pillar3.SeventhCommandment
+import FormalCCC.Models.Pillar3.EighthCommandment
+import FormalCCC.Models.Pillar3.NinthCommandment
+import FormalCCC.Models.Pillar3.TenthCommandment
+import FormalCCC.Models.Spine.Pillar3W3D
+import FormalCCC.Models.Pillar3.Pillar3Coherence
 
 /-!
 Top-level import hub for constructive non-trivial model witnesses (`FormalCCC.Models`).
@@ -116,4 +145,33 @@ Re-exports:
 - `Spine.Pillar2W2A`: `M3.2-SPINE` (`W2A` 7 clusters over `Ω₀`, `WIT-SPINE-070 .. WIT-SPINE-071`)
 - `Spine.Pillar2W2B`: `M3.2-SPINE` (`W2B` 6 clusters over `Ω₀`, `WIT-SPINE-080 .. WIT-SPINE-081`)
 - `Pillar2.Pillar2Coherence`: `M3.2-SPINE` (cross-wave `= rfl` equalities, Initiation–Fall–Reconciliation–Eucharist & Service/Healing pointwise traces, `WIT-SPINE-090 .. WIT-SPINE-092`)
+- `Pillar3.ImageOfGod`: `M3.3-W3A` (`CCC 1701..1715`, direct `Ω₀` model, `WIT-1980 .. WIT-1982`)
+- `Pillar3.VocationToBeatitude`: `M3.3-W3A` (`CCC 1716..1729`, direct `Ω₀` model, `WIT-2000 .. WIT-2002`)
+- `Pillar3.MansFreedom`: `M3.3-W3A` (`CCC 1730..1748`, direct `Ω₀` model, `WIT-2020 .. WIT-2022`)
+- `Pillar3.MoralityOfPassions`: `M3.3-W3A` (`CCC 1762..1775`, direct `Ω₀` model, `WIT-2060 .. WIT-2062`)
+- `Pillar3.MoralConscience`: `M3.3-W3A` (`CCC 1776..1802`, direct `Ω₀` model, `WIT-2080 .. WIT-2083`)
+- `Pillar3.TheVirtues`: `M3.3-W3A` (`CCC 1803..1845`, direct `Ω₀` model, `WIT-2100 .. WIT-2102`)
+- `Pillar3.Sin`: `M3.3-W3A` (`CCC 1846..1876`, direct `Ω₀` model, `WIT-2120 .. WIT-2122`)
+- `Spine.Pillar3W3A`: `M3.3-W3A` (8 Pillar 3 W3A clusters over `Ω₀`, pointwise action/lifecycle traces, `WIT-SPINE-008 .. WIT-SPINE-009`)
+- `Pillar3.PersonAndSociety`: `M3.3-W3B` (`CCC 1877..1896`, direct `Ω₀` model, `WIT-2140 .. WIT-2142`)
+- `Pillar3.ParticipationSocialLife`: `M3.3-W3B` (`CCC 1897..1927`, direct `Ω₀` model, `WIT-2160 .. WIT-2162`)
+- `Pillar3.SocialJustice`: `M3.3-W3B` (`CCC 1928..1948`, direct `Ω₀` model, `WIT-2180 .. WIT-2182`)
+- `Pillar3.MoralLaw`: `M3.3-W3B` (`CCC 1949..1986`, direct `Ω₀` model, `WIT-2200 .. WIT-2202`)
+- `Pillar3.GraceAndJustification`: `M3.3-W3B` (`CCC 1987..2029`, direct `Ω₀` model, `WIT-2220 .. WIT-2222`)
+- `Pillar3.ChurchMotherAndTeacher`: `M3.3-W3B` (`CCC 2030..2051`, direct `Ω₀` model, `WIT-2240 .. WIT-2242`)
+- `Spine.Pillar3W3B`: `M3.3-W3B` (6 Pillar 3 W3B clusters over `Ω₀`, pointwise lifecycle/social-action traces, `WIT-SPINE-100 .. WIT-SPINE-101`)
+- `Pillar3.TenCommandmentsOverview`: `M3.3-W3C` (`CCC 2052..2082`, direct `Ω₀` model, `WIT-2260 .. WIT-2262`)
+- `Pillar3.FirstCommandment`: `M3.3-W3C` (`CCC 2083..2141`, direct `Ω₀` model, `WIT-2280 .. WIT-2282`)
+- `Pillar3.SecondCommandment`: `M3.3-W3C` (`CCC 2142..2167`, direct `Ω₀` model, `WIT-2300 .. WIT-2302`)
+- `Pillar3.ThirdCommandment`: `M3.3-W3C` (`CCC 2168..2195`, direct `Ω₀` model, `WIT-2320 .. WIT-2322`)
+- `Pillar3.FourthCommandment`: `M3.3-W3C` (`CCC 2196..2257`, direct `Ω₀` model, `WIT-2340 .. WIT-2342`)
+- `Spine.Pillar3W3C`: `M3.3-W3C` (5 Pillar 3 W3C clusters over `Ω₀`, pointwise initiation/`ex opere operato`/covenant-deontic traces, `WIT-SPINE-102 .. WIT-SPINE-103`)
+- `Pillar3.FifthCommandment`: `M3.3-W3D` (`CCC 2258..2330`, incl. 2018 `CCC 2267`, direct `Ω₀` model, `WIT-2360 .. WIT-2363`)
+- `Pillar3.SixthCommandment`: `M3.3-W3D` (`CCC 2331..2400`, direct `Ω₀` model, `WIT-2380 .. WIT-2383`)
+- `Pillar3.SeventhCommandment`: `M3.3-W3D` (`CCC 2401..2463`, incl. restored `CCC 2436`, direct `Ω₀` model, `WIT-2400 .. WIT-2403`)
+- `Pillar3.EighthCommandment`: `M3.3-W3D` (`CCC 2464..2513`, direct `Ω₀` model, `WIT-2420 .. WIT-2423`)
+- `Pillar3.NinthCommandment`: `M3.3-W3D` (`CCC 2514..2533`, direct `Ω₀` model, `WIT-2440 .. WIT-2443`)
+- `Pillar3.TenthCommandment`: `M3.3-W3D` (`CCC 2534..2557`, direct `Ω₀` model, `WIT-2460 .. WIT-2463`)
+- `Spine.Pillar3W3D`: `M3.3-W3D` (6 Pillar 3 W3D clusters over `Ω₀`, pointwise calumny/theft/penance, chastity/heart-purity, dying-anointed/martyrdom traces, `WIT-SPINE-104 .. WIT-SPINE-105`)
+- `Pillar3.Pillar3Coherence`: `M3.3-SPINE` (`P3_01` R4 prologue anchor, cross-wave `= rfl` equalities across all 25 formalized Pillar 3 clusters, infant-baptism/vainglory, married mortal-sin/penance, and Decalogue/objective-deontic pointwise traces, `WIT-SPINE-110 .. WIT-SPINE-112`)
 -/
