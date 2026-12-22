@@ -67,8 +67,19 @@ def _transitive_imports(repo_root: Path, root_module: str) -> tuple[set[str], li
     return visited_mods, visited_files
 
 
-def _setup_phase4_sandbox(sandbox: Path, *, include_global: bool = True, audit_bytes: int | None = 4500) -> None:
-    """Create minimal Phase 0..4 sandbox in tmp_sandbox_repo WITHOUT lakefile.*."""
+def _setup_phase4_sandbox(
+    sandbox: Path,
+    *,
+    include_global: bool = True,
+    audit_bytes: int | None = 4500,
+    include_lakefile: bool = False,
+) -> None:
+    """Create minimal Phase 0..4 sandbox in tmp_sandbox_repo (without lakefile.* by default)."""
+    if include_lakefile:
+        (sandbox / "lakefile.lean").write_text(
+            "import Lake\nopen Lake DSL\npackage «sandbox»\n",
+            encoding="utf-8",
+        )
     for doc in ("ARCHITECTURE.md", "EXECUTION_PLAN.md", "REPRODUCE.md"):
         (sandbox / doc).write_text(f"# {doc}\nPlaceholder.\n", encoding="utf-8")
 
@@ -129,8 +140,36 @@ def test_t1_f13_01_global_coherence_imports_four_pillars(repo_root: Path) -> Non
     gc_path = repo_root / "FormalCCC" / "GlobalCoherence.lean"
     assert gc_path.is_file(), f"Missing {gc_path}"
 
-    direct_imports = extract_imports(gc_path.read_text(encoding="utf-8"))
+    direct_imports = set(extract_imports(gc_path.read_text(encoding="utf-8")))
     assert direct_imports, "GlobalCoherence.lean declares zero imports"
+
+    required_spine_imports = (
+        "FormalCCC.Models.CanonicalUniverse",
+        "FormalCCC.Models.Pillar1.Pillar1Coherence",
+        "FormalCCC.Models.Pillar2.Pillar2Coherence",
+        "FormalCCC.Models.Pillar3.Pillar3Coherence",
+        "FormalCCC.Models.Pillar4.Pillar4Coherence",
+    )
+    missing_spine_imports = [m for m in required_spine_imports if m not in direct_imports]
+    assert not missing_spine_imports, (
+        f"GlobalCoherence.lean missing required spine imports: {missing_spine_imports}"
+    )
+
+    spine_dir = repo_root / "FormalCCC" / "Models" / "Spine"
+    spine_files = _lean_files_under(spine_dir)
+    assert spine_files, f"Expected >= 1 wave-sharded spine file under {spine_dir}"
+    coherence_names = {f"Pillar{p}Coherence" for p in (1, 2, 3, 4)}
+    for sf in spine_files:
+        sf_imps = extract_imports(sf.read_text(encoding="utf-8"))
+        clusters = {
+            m.group(1)
+            for imp in sf_imps
+            if (m := re.fullmatch(r"FormalCCC\.(?:Adjudicated|Models)\.Pillar[1-4]\.(\w+)", imp))
+            and m.group(1) not in coherence_names
+        }
+        assert len(clusters) <= 10, (
+            f"Spine shard {sf.relative_to(repo_root)} imports {len(clusters)} distinct clusters (> 10)"
+        )
 
     mods, files = _transitive_imports(repo_root, "FormalCCC.GlobalCoherence")
     assert any(m.startswith("FormalCCC.Kernel") for m in mods), (
@@ -180,6 +219,19 @@ def test_t1_f13_02_global_coherence_unifies_four_pillars(repo_root: Path) -> Non
     assert re.search(r"\b(structure|class|theorem|def)\b", stripped), (
         "GlobalCoherence.lean contains no substantive Lean declarations"
     )
+    spine_checks = [
+        ("pointwise theorem", r"\btheorem\b"),
+        ("shared universe Ω₀", r"(?:Ω₀|\bcanonicalCatholicUniverse\b)"),
+        ("state transition operator", r"\b(?:stepSacrament|stepAct)\b"),
+        ("ledger/kernel factorization", r"\b(?:personLedger|toKernelAct)\b"),
+        ("rfl projection/identity", r"\brfl\b"),
+        ("shared person/act carrier", r"\b(?:CanonicalPerson|CanonicalAct)\b|Ω₀\.(?:Person|Act)\b"),
+    ]
+    missing_spine = [label for label, pat in spine_checks if not re.search(pat, stripped)]
+    assert not missing_spine, (
+        f"GlobalCoherence.lean lacks Tightened Option B pointwise trace element(s): {missing_spine}"
+    )
+
     combined = (raw + "\n" + stripped).lower()
     checks = [
         ("Part 1 Grace/Free Will", r"grace|free.?will|merit|trinit"),
@@ -325,6 +377,87 @@ def test_t2_f13_05_global_coherence_and_root_trap_free(repo_root: Path) -> None:
             f"Double-quote char-literal hazard in {target.name}"
         )
         assert find_forbidden_tokens(src) == [], f"Forbidden token in {target.name}"
+
+
+@pytest.mark.tier2
+@pytest.mark.always
+def test_t2_f13_06_sandbox_missing_spine_fails_phase3(tmp_sandbox_repo: Path) -> None:
+    """T2-F13-06: Sandbox with lakefile.lean but missing spine artifacts fails verify_gate --phase 3."""
+    _setup_phase4_sandbox(
+        tmp_sandbox_repo,
+        include_global=False,
+        audit_bytes=None,
+        include_lakefile=True,
+    )
+    res = _run_gate(tmp_sandbox_repo, "--phase", "3")
+    out = res.stdout + res.stderr
+    assert res.returncode == 1
+    assert "Phase 3 spine missing FormalCCC/Models/CanonicalUniverse.lean" in out
+    assert "Phase 3 spine requires >= 1 shard under FormalCCC/Models/Spine/" in out
+    for p in (1, 2, 3, 4):
+        assert f"Phase 3 spine missing FormalCCC/Models/Pillar{p}/Pillar{p}Coherence.lean" in out
+
+
+@pytest.mark.tier2
+@pytest.mark.always
+def test_t2_f13_07_sandbox_shallow_global_coherence_fails_phase4(tmp_sandbox_repo: Path) -> None:
+    """T2-F13-07: Shallow tuple-bundled GlobalCoherence.lean fails verify_gate --phase 4 even with valid spine."""
+    _setup_phase4_sandbox(
+        tmp_sandbox_repo,
+        include_global=True,
+        audit_bytes=4500,
+        include_lakefile=True,
+    )
+    models = tmp_sandbox_repo / "FormalCCC" / "Models"
+    (models / "CanonicalUniverse.lean").write_text(
+        "\n".join([
+            "structure CanonicalCatholicUniverse where",
+            "  id : Nat",
+            "inductive CanonicalPersonId | a | b",
+            "inductive CanonicalSoulStage | pre | post",
+            "def personLedger := 0",
+            "def stepSacrament := 0",
+            "def stepAct := 0",
+            "def toKernelAct := 0",
+            "def toSacramentalConfig := 0",
+            "def Ω₀ : CanonicalCatholicUniverse := ⟨1⟩",
+            "/-- @non_trivial_witness id=W_UNIV -/",
+            "theorem w_univ : CanonicalPersonId.a ≠ CanonicalPersonId.b := by decide",
+            "",
+        ]),
+        encoding="utf-8",
+    )
+    spine_dir = models / "Spine"
+    spine_dir.mkdir(parents=True, exist_ok=True)
+    (spine_dir / "S.lean").write_text(
+        "import FormalCCC.Models.CanonicalUniverse\ntheorem s_eq : Ω₀.id = 1 := rfl\n",
+        encoding="utf-8",
+    )
+    for p in (1, 2, 3, 4):
+        pdir = models / f"Pillar{p}"
+        pdir.mkdir(parents=True, exist_ok=True)
+        (pdir / f"Pillar{p}Coherence.lean").write_text(
+            "import FormalCCC.Models.CanonicalUniverse\n"
+            "import FormalCCC.Models.Spine.S\n"
+            f"theorem p{p}_eq : Ω₀.id = 1 := rfl\n"
+            f"/-- @non_trivial_witness id=W_P{p} -/\n"
+            f"theorem w_p{p} : 1 ≠ 2 := by decide\n",
+            encoding="utf-8",
+        )
+
+    res = _run_gate(tmp_sandbox_repo, "--phase", "4")
+    out = res.stdout + res.stderr
+    assert res.returncode == 1
+    assert "Phase 3 spine" not in out
+    assert "Phase 4 GlobalCoherence.lean must import `FormalCCC.Models.CanonicalUniverse`" in out
+    for p in (1, 2, 3, 4):
+        assert f"Phase 4 GlobalCoherence.lean must import `FormalCCC.Models.Pillar{p}.Pillar{p}Coherence`" in out
+    assert "shallow tuple bundle rejected" in out
+    assert "must trace `stepSacrament` or `stepAct`" in out
+    assert "must reference `personLedger` or `toKernelAct`" in out
+    assert "must prove identity/projection equalities using `rfl`" in out
+    assert "CanonicalPerson" in out
+
 
 
 # =============================================================================

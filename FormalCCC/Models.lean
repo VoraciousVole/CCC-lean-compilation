@@ -32,6 +32,13 @@ import FormalCCC.Models.Pillar1.MaryMotherOfChurch
 import FormalCCC.Models.Pillar1.ForgivenessOfSins
 import FormalCCC.Models.Pillar1.ResurrectionOfTheDead
 import FormalCCC.Models.Pillar1.LifeEverlastingAndAmen
+import FormalCCC.Models.CanonicalUniverse
+import FormalCCC.Models.Spine.PilotsSpine
+import FormalCCC.Models.Spine.Pillar1W1A
+import FormalCCC.Models.Spine.Pillar1W1B
+import FormalCCC.Models.Spine.Pillar1W1C
+import FormalCCC.Models.Spine.Pillar1W1D
+import FormalCCC.Models.Pillar1.Pillar1Coherence
 
 /-!
 Top-level import hub for constructive non-trivial model witnesses (`FormalCCC.Models`).
@@ -70,4 +77,11 @@ Re-exports:
 - `Pillar1.ForgivenessOfSins`: `M3.1-W1D` (`CCC 976..987`, `WIT-1600 .. WIT-1602`, and unbridged countermodels)
 - `Pillar1.ResurrectionOfTheDead`: `M3.1-W1D` (`CCC 988..1019`, `WIT-1620 .. WIT-1622`, and unbridged countermodels)
 - `Pillar1.LifeEverlastingAndAmen`: `M3.1-W1D` (`CCC 1020..1065`, `WIT-1640 .. WIT-1642`, and unbridged countermodels)
+- `CanonicalUniverse`: `M3.1-SPINE` (`Ω₀`, `CanonicalPersonId × CanonicalSoulStage`, `personLedger`, `stepSacrament`, `stepAct`, `toKernelAct`, `toSacramentalConfig`, `WIT-SPINE-001 .. WIT-SPINE-004`)
+- `Spine.PilotsSpine`: `M3.1-SPINE` (`Trinity`, `Baptism`, `MoralityOfHumanActs` over `Ω₀`, `WIT-SPINE-010 .. WIT-SPINE-012`)
+- `Spine.Pillar1W1A`: `M3.1-SPINE` (`P1_01..P1_06` over `Ω₀`, `WIT-SPINE-020 .. WIT-SPINE-022`)
+- `Spine.Pillar1W1B`: `M3.1-SPINE` (`P1_07, P1_08, P1_10..P1_14` over `Ω₀`, `WIT-SPINE-030 .. WIT-SPINE-032`)
+- `Spine.Pillar1W1C`: `M3.1-SPINE` (`P1_15..P1_22` over `Ω₀`, `WIT-SPINE-040 .. WIT-SPINE-042`)
+- `Spine.Pillar1W1D`: `M3.1-SPINE` (`P1_23..P1_32` over `Ω₀`, `WIT-SPINE-050 .. WIT-SPINE-052`)
+- `Pillar1.Pillar1Coherence`: `M3.1-SPINE` (cross-wave `= rfl` equalities, `.baptismWithVainglory` & 4-stage lifecycle pointwise traces, `WIT-SPINE-060 .. WIT-SPINE-062`)
 -/
