@@ -39,6 +39,22 @@ import FormalCCC.Models.Spine.Pillar1W1B
 import FormalCCC.Models.Spine.Pillar1W1C
 import FormalCCC.Models.Spine.Pillar1W1D
 import FormalCCC.Models.Pillar1.Pillar1Coherence
+import FormalCCC.Models.Pillar2.LiturgyIntro
+import FormalCCC.Models.Pillar2.LiturgyWorkOfTrinity
+import FormalCCC.Models.Pillar2.PaschalMysteryInSacraments
+import FormalCCC.Models.Pillar2.CelebratingLiturgy
+import FormalCCC.Models.Pillar2.LiturgicalDiversity
+import FormalCCC.Models.Pillar2.SevenSacramentsIntro
+import FormalCCC.Models.Pillar2.SacramentOfConfirmation
+import FormalCCC.Models.Pillar2.SacramentOfEucharist
+import FormalCCC.Models.Pillar2.PenanceAndReconciliation
+import FormalCCC.Models.Pillar2.AnointingOfTheSick
+import FormalCCC.Models.Pillar2.HolyOrders
+import FormalCCC.Models.Pillar2.Matrimony
+import FormalCCC.Models.Pillar2.Sacramentals
+import FormalCCC.Models.Spine.Pillar2W2A
+import FormalCCC.Models.Spine.Pillar2W2B
+import FormalCCC.Models.Pillar2.Pillar2Coherence
 
 /-!
 Top-level import hub for constructive non-trivial model witnesses (`FormalCCC.Models`).
@@ -84,4 +100,20 @@ Re-exports:
 - `Spine.Pillar1W1C`: `M3.1-SPINE` (`P1_15..P1_22` over `Ω₀`, `WIT-SPINE-040 .. WIT-SPINE-042`)
 - `Spine.Pillar1W1D`: `M3.1-SPINE` (`P1_23..P1_32` over `Ω₀`, `WIT-SPINE-050 .. WIT-SPINE-052`)
 - `Pillar1.Pillar1Coherence`: `M3.1-SPINE` (cross-wave `= rfl` equalities, `.baptismWithVainglory` & 4-stage lifecycle pointwise traces, `WIT-SPINE-060 .. WIT-SPINE-062`)
+- `Pillar2.LiturgyIntro`: `M3.2-W2A` (`CCC 1066..1076`, direct `Ω₀` model, `WIT-1660 .. WIT-1661`)
+- `Pillar2.LiturgyWorkOfTrinity`: `M3.2-W2A` (`CCC 1077..1112`, direct `Ω₀` model, `WIT-1680 .. WIT-1682`)
+- `Pillar2.PaschalMysteryInSacraments`: `M3.2-W2A` (`CCC 1113..1134`, direct `Ω₀` model, `WIT-1700 .. WIT-1703`)
+- `Pillar2.CelebratingLiturgy`: `M3.2-W2A` (`CCC 1135..1199`, direct `Ω₀` model, `WIT-1720 .. WIT-1722`)
+- `Pillar2.LiturgicalDiversity`: `M3.2-W2A` (`CCC 1200..1209`, direct `Ω₀` model, `WIT-1740 .. WIT-1741`)
+- `Pillar2.SevenSacramentsIntro`: `M3.2-W2A` (`CCC 1210..1212`, direct `Ω₀` model, `WIT-1760 .. WIT-1761`)
+- `Pillar2.SacramentOfConfirmation`: `M3.2-W2A` (`CCC 1285..1321`, direct `Ω₀` model, `WIT-1800 .. WIT-1802`)
+- `Pillar2.SacramentOfEucharist`: `M3.2-W2B` (`CCC 1322..1419`, direct `Ω₀` model, `WIT-1820 .. WIT-1823`)
+- `Pillar2.PenanceAndReconciliation`: `M3.2-W2B` (`CCC 1420..1498`, direct `Ω₀` model, `WIT-1840 .. WIT-1843`)
+- `Pillar2.AnointingOfTheSick`: `M3.2-W2B` (`CCC 1499..1532`, direct `Ω₀` model, `WIT-1860 .. WIT-1862`)
+- `Pillar2.HolyOrders`: `M3.2-W2B` (`CCC 1533..1600`, direct `Ω₀` model, `WIT-1880 .. WIT-1882`)
+- `Pillar2.Matrimony`: `M3.2-W2B` (`CCC 1601..1666`, direct `Ω₀` model, `WIT-1900 .. WIT-1902`)
+- `Pillar2.Sacramentals`: `M3.2-W2B` (`CCC 1667..1679`, direct `Ω₀` model, `WIT-1920 .. WIT-1922`)
+- `Spine.Pillar2W2A`: `M3.2-SPINE` (`W2A` 7 clusters over `Ω₀`, `WIT-SPINE-070 .. WIT-SPINE-071`)
+- `Spine.Pillar2W2B`: `M3.2-SPINE` (`W2B` 6 clusters over `Ω₀`, `WIT-SPINE-080 .. WIT-SPINE-081`)
+- `Pillar2.Pillar2Coherence`: `M3.2-SPINE` (cross-wave `= rfl` equalities, Initiation–Fall–Reconciliation–Eucharist & Service/Healing pointwise traces, `WIT-SPINE-090 .. WIT-SPINE-092`)
 -/

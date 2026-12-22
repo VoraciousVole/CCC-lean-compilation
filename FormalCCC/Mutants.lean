@@ -32,6 +32,19 @@ import FormalCCC.Mutants.Pillar1.MaryMotherOfChurch
 import FormalCCC.Mutants.Pillar1.ForgivenessOfSins
 import FormalCCC.Mutants.Pillar1.ResurrectionOfTheDead
 import FormalCCC.Mutants.Pillar1.LifeEverlastingAndAmen
+import FormalCCC.Mutants.Pillar2.LiturgyIntro
+import FormalCCC.Mutants.Pillar2.LiturgyWorkOfTrinity
+import FormalCCC.Mutants.Pillar2.PaschalMysteryInSacraments
+import FormalCCC.Mutants.Pillar2.CelebratingLiturgy
+import FormalCCC.Mutants.Pillar2.LiturgicalDiversity
+import FormalCCC.Mutants.Pillar2.SevenSacramentsIntro
+import FormalCCC.Mutants.Pillar2.SacramentOfConfirmation
+import FormalCCC.Mutants.Pillar2.SacramentOfEucharist
+import FormalCCC.Mutants.Pillar2.PenanceAndReconciliation
+import FormalCCC.Mutants.Pillar2.AnointingOfTheSick
+import FormalCCC.Mutants.Pillar2.HolyOrders
+import FormalCCC.Mutants.Pillar2.Matrimony
+import FormalCCC.Mutants.Pillar2.Sacramentals
 
 /-!
 Top-level import hub for adversarial heresy-mutant refutations (`FormalCCC.Mutants`).
@@ -70,4 +83,17 @@ Re-exports:
 - `Pillar1.ForgivenessOfSins`: `M3.1-W1D` (`MUT-1600 .. MUT-1604`, Spirit-divorce, Donatist, Novatian, deontic & collapse mutants)
 - `Pillar1.ResurrectionOfTheDead`: `M3.1-W1D` (`MUT-1620 .. MUT-1624`, Gnostic flesh-denial, reincarnation, numerical-identity, Donatist & collapse mutants)
 - `Pillar1.LifeEverlastingAndAmen`: `M3.1-W1D` (`MUT-1640 .. MUT-1644`, soul-sleep, universalism, Purgatory, pantheist & collapse mutants)
+- `Pillar2.LiturgyIntro`: `M3.2-W2A` (`MUT-1660 .. MUT-1664, MUT-1679`, liturgical intro mutants)
+- `Pillar2.LiturgyWorkOfTrinity`: `M3.2-W2A` (`MUT-1680 .. MUT-1689, MUT-1699`, Trinitarian liturgy & blessing polarity mutants)
+- `Pillar2.PaschalMysteryInSacraments`: `M3.2-W2A` (`MUT-1700 .. MUT-1709, MUT-1719`, ex opere operato, character & stewardship mutants)
+- `Pillar2.CelebratingLiturgy`: `M3.2-W2A` (`MUT-1720 .. MUT-1726, MUT-1739`, celebrating liturgy & sacred images mutants)
+- `Pillar2.LiturgicalDiversity`: `M3.2-W2A` (`MUT-1740 .. MUT-1744, MUT-1759`, liturgical diversity & adaptation mutants)
+- `Pillar2.SevenSacramentsIntro`: `M3.2-W2A` (`MUT-1760 .. MUT-1764, MUT-1779`, seven-sacrament partition & teleology mutants)
+- `Pillar2.SacramentOfConfirmation`: `M3.2-W2A` (`MUT-1800 .. MUT-1806, MUT-1819`, Confirmation rite, minister & character mutants)
+- `Pillar2.SacramentOfEucharist`: `M3.2-W2B` (`MUT-1820 .. MUT-1829, MUT-1839`, Real Presence, consecration, grace & intercommunion mutants)
+- `Pillar2.PenanceAndReconciliation`: `M3.2-W2B` (`MUT-1840 .. MUT-1849, MUT-1859`, faculty, seal, contrition, general absolution & indulgence mutants)
+- `Pillar2.AnointingOfTheSick`: `M3.2-W2B` (`MUT-1860 .. MUT-1867, MUT-1879`, minister, oil blessing, site & healing/forgiveness mutants)
+- `Pillar2.HolyOrders`: `M3.2-W2B` (`MUT-1880 .. MUT-1889, MUT-1899`, episcopal ordination, character, sex, celibacy & priesthood mutants)
+- `Pillar2.Matrimony`: `M3.2-W2B` (`MUT-1900 .. MUT-1909, MUT-1919`, consent, Eastern/Latin minister, indissolubility & union mutants)
+- `Pillar2.Sacramentals`: `M3.2-W2B` (`MUT-1920 .. MUT-1928, MUT-1939`, ex opere operato, consecration, exorcism & piety mutants)
 -/

@@ -32,6 +32,17 @@ import FormalCCC.ImplicitPremises.Pillar1.MaryMotherOfChurch
 import FormalCCC.ImplicitPremises.Pillar1.ForgivenessOfSins
 import FormalCCC.ImplicitPremises.Pillar1.ResurrectionOfTheDead
 import FormalCCC.ImplicitPremises.Pillar1.LifeEverlastingAndAmen
+import FormalCCC.ImplicitPremises.Pillar2.LiturgyWorkOfTrinity
+import FormalCCC.ImplicitPremises.Pillar2.PaschalMysteryInSacraments
+import FormalCCC.ImplicitPremises.Pillar2.CelebratingLiturgy
+import FormalCCC.ImplicitPremises.Pillar2.LiturgicalDiversity
+import FormalCCC.ImplicitPremises.Pillar2.SacramentOfConfirmation
+import FormalCCC.ImplicitPremises.Pillar2.SacramentOfEucharist
+import FormalCCC.ImplicitPremises.Pillar2.PenanceAndReconciliation
+import FormalCCC.ImplicitPremises.Pillar2.AnointingOfTheSick
+import FormalCCC.ImplicitPremises.Pillar2.HolyOrders
+import FormalCCC.ImplicitPremises.Pillar2.Matrimony
+import FormalCCC.ImplicitPremises.Pillar2.Sacramentals
 
 /-!
 Top-level import hub for cataloged implicit Scholastic, Patristic, canonical,
@@ -71,4 +82,15 @@ Re-exports:
 - `Pillar1.ForgivenessOfSins`: `IP-1600 .. IP-1603` (`CCC 976..987`)
 - `Pillar1.ResurrectionOfTheDead`: `IP-1620 .. IP-1624` (`CCC 988..1019`)
 - `Pillar1.LifeEverlastingAndAmen`: `IP-1640 .. IP-1648` (`CCC 1020..1065`)
+- `Pillar2.LiturgyWorkOfTrinity`: `IP-1680 .. IP-1683` (`CCC 1077..1112`)
+- `Pillar2.PaschalMysteryInSacraments`: `IP-1700 .. IP-1704` (`CCC 1113..1134`)
+- `Pillar2.CelebratingLiturgy`: `IP-1720 .. IP-1728` (`CCC 1135..1199`)
+- `Pillar2.LiturgicalDiversity`: `IP-1740 .. IP-1742` (`CCC 1200..1209`)
+- `Pillar2.SacramentOfConfirmation`: `IP-1800 .. IP-1804` (`CCC 1285..1321`)
+- `Pillar2.SacramentOfEucharist`: `IP-1820 .. IP-1825` (`CCC 1322..1419`)
+- `Pillar2.PenanceAndReconciliation`: `IP-1840 .. IP-1846` (`CCC 1420..1498`)
+- `Pillar2.AnointingOfTheSick`: `IP-1860 .. IP-1863` (`CCC 1499..1532`)
+- `Pillar2.HolyOrders`: `IP-1880 .. IP-1885` (`CCC 1533..1600`)
+- `Pillar2.Matrimony`: `IP-1900 .. IP-1907` (`CCC 1601..1666`)
+- `Pillar2.Sacramentals`: `IP-1920 .. IP-1922` (`CCC 1667..1679`)
 -/

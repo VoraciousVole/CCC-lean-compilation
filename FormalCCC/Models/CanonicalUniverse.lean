@@ -31,6 +31,10 @@ Single concrete shared universe unifying Pillars 1–4 under Tightened Option B:
    `(toKernelAct .baptismWithVainglory).intention.voluntary` (CCC 1239–1256, 1272).
 6. **Non-Triviality Witnesses** proving multi-element separation across persons,
    lifecycle stages, created beings, acts, sacrament events, and divine hypostases.
+   - Pillar 2 additive extensions (CCC 1077..1679): 4 Pillar 2 moral-act exemplars
+     (total 26), 19 Pillar 2 sacrament events (total 27), 8 post-Baptism lifecycle
+     stages (total 20), 8 stage-derived ledger fields, and 9 shared `SacramentsExt`
+     singletons with exact `rfl` baseConfig/trinity projections.
 -/
 
 namespace FormalCCC.Models.CanonicalUniverse
@@ -438,6 +442,11 @@ inductive CanonicalAct where
   | primalDisobedienceAct
   | subsequentPersonalSinAct
   | spiritualCombatCharityAct
+  -- Pillar 2 additive exemplars (4)
+  | reverentEucharistReceptionAct
+  | unworthyCommunionAct
+  | sacramentalSealBreachAct
+  | faithfulMaritalConsentAct
   deriving DecidableEq, Repr, BEq
 
 private def mkGoodEnd (lbl : String) : IntentionEnd :=
@@ -794,6 +803,54 @@ def toKernelAct : CanonicalAct → MoralAct
                 secondaryEnds := []
                 directedToEcclesialAct := true } }
         circumstances := [circCostlyGraceStruggle] }
+  | .reverentEucharistReceptionAct =>
+      { isDeliberate := true
+        followedConscienceJudgment := true
+        conscience := conscienceAttuned
+        object := mkGoodObject "reverentEucharistReception"
+        intention :=
+          { voluntary :=
+              { isDeliberate := true
+                primaryEnd := mkGoodEnd "unionWithChristInEucharist"
+                secondaryEnds := []
+                directedToEcclesialAct := true } }
+        circumstances := [circFittingContext, circGoodConsequence] }
+  | .unworthyCommunionAct =>
+      { isDeliberate := true
+        followedConscienceJudgment := false
+        conscience := conscienceCulpablyUnattuned
+        object := mkDisorderedObject "sacrilegiousCommunion" true
+        intention :=
+          { voluntary :=
+              { isDeliberate := true
+                primaryEnd := mkDisorderedEnd "receiveUnworthilyInGraveSin" true
+                secondaryEnds := []
+                directedToEcclesialAct := true } }
+        circumstances := [circFittingContext] }
+  | .sacramentalSealBreachAct =>
+      { isDeliberate := true
+        followedConscienceJudgment := false
+        conscience := conscienceCulpablyUnattuned
+        object := mkDisorderedObject "violateSacramentalSeal" true
+        intention :=
+          { voluntary :=
+              { isDeliberate := true
+                primaryEnd := mkDisorderedEnd "betraySacramentalConfession" true
+                secondaryEnds := []
+                directedToEcclesialAct := true } }
+        circumstances := [circFittingContext] }
+  | .faithfulMaritalConsentAct =>
+      { isDeliberate := true
+        followedConscienceJudgment := true
+        conscience := conscienceAttuned
+        object := mkGoodObject "faithfulConjugalCovenant"
+        intention :=
+          { voluntary :=
+              { isDeliberate := true
+                primaryEnd := mkGoodEnd "lifelongMaritalCommunion"
+                secondaryEnds := []
+                directedToEcclesialAct := true } }
+        circumstances := [circFittingContext, circGoodConsequence] }
 
 /-- Derived double-effect boundary for a `CanonicalAct` (CCC 1753, 2263). -/
 def canonicalDoubleEffectBoundary (a : CanonicalAct) : DoubleEffectBoundary :=
@@ -851,6 +908,26 @@ inductive CanonicalSacramentEvent where
   | invalidNonTrinitarianBaptism
   | infantBaptismInGrace
   | baptismWithVaingloryEvent
+  -- Pillar 2 additive sacrament events (P2_08..P2_13, excluding Sacramentals P2_14)
+  | validConfirmation
+  | validDelegatedPriestConfirmation
+  | invalidConfirmationUnbaptized
+  | invalidConfirmationUnauthorizedPriest
+  | validEucharistWorthy
+  | validEucharistUnworthyRecipient
+  | invalidEucharistDeacon
+  | validPenanceAbsolution
+  | validPenanceDangerOfDeath
+  | invalidPenanceNoFacultyOutsideDanger
+  | validAnointingOfSick
+  | invalidAnointingDeacon
+  | validHolyOrdersEpiscopate
+  | validHolyOrdersPresbyterate
+  | validHolyOrdersDiaconate
+  | invalidHolyOrdersPriestMinister
+  | validSacramentalMatrimony
+  | validNaturalMatrimony
+  | invalidMatrimonyNoConsent
   deriving DecidableEq, Repr, BEq
 
 private def standardBaptismIntention : MinisterialIntention :=
@@ -938,6 +1015,367 @@ def toSacramentalConfig : CanonicalSacramentEvent → SacramentalConfig
           toDoWhatChurchDoes := true }
         true true true true
         { isEmergencyNecessity := false, followsLiturgicalNorms := true }
+  | .validConfirmation =>
+      { sacrament := .confirmation
+        matter := { kind := .confirmation, isProperMatter := true, physicalSign := "chrism" }
+        form := { kind := .confirmation, isProperForm := true, trinitarianInvocation := true }
+        minister := { role := .bishop, isInStateOfGrace := true, hasCanonicalJurisdictionOrNecessity := true }
+        intention :=
+          { voluntary :=
+              { isDeliberate := true
+                primaryEnd := mkGoodEnd "confirmWithSpirit"
+                secondaryEnds := []
+                directedToEcclesialAct := true }
+            toDoWhatChurchDoes := true }
+        recipient :=
+          { isLivingHuman := true
+            eligibleRecipient := true
+            hasFaithOrEcclesialProxy := true
+            freeOfMoralObstacle := true
+            openToGrace := true }
+        context := { isEmergencyNecessity := false, followsLiturgicalNorms := true } }
+  | .validDelegatedPriestConfirmation =>
+      { sacrament := .confirmation
+        matter := { kind := .confirmation, isProperMatter := true, physicalSign := "chrism" }
+        form := { kind := .confirmation, isProperForm := true, trinitarianInvocation := true }
+        minister := { role := .priest, isInStateOfGrace := true, hasCanonicalJurisdictionOrNecessity := true }
+        intention :=
+          { voluntary :=
+              { isDeliberate := true
+                primaryEnd := mkGoodEnd "confirmWithSpirit"
+                secondaryEnds := []
+                directedToEcclesialAct := true }
+            toDoWhatChurchDoes := true }
+        recipient :=
+          { isLivingHuman := true
+            eligibleRecipient := true
+            hasFaithOrEcclesialProxy := true
+            freeOfMoralObstacle := true
+            openToGrace := true }
+        context := { isEmergencyNecessity := false, followsLiturgicalNorms := true } }
+  | .invalidConfirmationUnbaptized =>
+      { sacrament := .confirmation
+        matter := { kind := .confirmation, isProperMatter := true, physicalSign := "chrism" }
+        form := { kind := .confirmation, isProperForm := true, trinitarianInvocation := true }
+        minister := { role := .bishop, isInStateOfGrace := true, hasCanonicalJurisdictionOrNecessity := true }
+        intention :=
+          { voluntary :=
+              { isDeliberate := true
+                primaryEnd := mkGoodEnd "confirmWithSpirit"
+                secondaryEnds := []
+                directedToEcclesialAct := true }
+            toDoWhatChurchDoes := true }
+        recipient :=
+          { isLivingHuman := true
+            eligibleRecipient := false
+            hasFaithOrEcclesialProxy := true
+            freeOfMoralObstacle := true
+            openToGrace := true }
+        context := { isEmergencyNecessity := false, followsLiturgicalNorms := true } }
+  | .invalidConfirmationUnauthorizedPriest =>
+      { sacrament := .confirmation
+        matter := { kind := .confirmation, isProperMatter := true, physicalSign := "chrism" }
+        form := { kind := .confirmation, isProperForm := true, trinitarianInvocation := true }
+        minister := { role := .priest, isInStateOfGrace := true, hasCanonicalJurisdictionOrNecessity := false }
+        intention :=
+          { voluntary :=
+              { isDeliberate := true
+                primaryEnd := mkGoodEnd "confirmWithSpirit"
+                secondaryEnds := []
+                directedToEcclesialAct := true }
+            toDoWhatChurchDoes := true }
+        recipient :=
+          { isLivingHuman := true
+            eligibleRecipient := true
+            hasFaithOrEcclesialProxy := true
+            freeOfMoralObstacle := true
+            openToGrace := true }
+        context := { isEmergencyNecessity := false, followsLiturgicalNorms := true } }
+  | .validEucharistWorthy =>
+      { sacrament := .eucharist
+        matter := { kind := .eucharist, isProperMatter := true, physicalSign := "wheatBreadAndGrapeWine" }
+        form := { kind := .eucharist, isProperForm := true, trinitarianInvocation := true }
+        minister := { role := .priest, isInStateOfGrace := true, hasCanonicalJurisdictionOrNecessity := true }
+        intention :=
+          { voluntary :=
+              { isDeliberate := true
+                primaryEnd := mkGoodEnd "consecrateEucharist"
+                secondaryEnds := []
+                directedToEcclesialAct := true }
+            toDoWhatChurchDoes := true }
+        recipient :=
+          { isLivingHuman := true
+            eligibleRecipient := true
+            hasFaithOrEcclesialProxy := true
+            freeOfMoralObstacle := true
+            openToGrace := true }
+        context := { isEmergencyNecessity := false, followsLiturgicalNorms := true } }
+  | .validEucharistUnworthyRecipient =>
+      { sacrament := .eucharist
+        matter := { kind := .eucharist, isProperMatter := true, physicalSign := "wheatBreadAndGrapeWine" }
+        form := { kind := .eucharist, isProperForm := true, trinitarianInvocation := true }
+        minister := { role := .priest, isInStateOfGrace := true, hasCanonicalJurisdictionOrNecessity := true }
+        intention :=
+          { voluntary :=
+              { isDeliberate := true
+                primaryEnd := mkGoodEnd "consecrateEucharist"
+                secondaryEnds := []
+                directedToEcclesialAct := true }
+            toDoWhatChurchDoes := true }
+        recipient :=
+          { isLivingHuman := true
+            eligibleRecipient := true
+            hasFaithOrEcclesialProxy := true
+            freeOfMoralObstacle := false
+            openToGrace := false }
+        context := { isEmergencyNecessity := false, followsLiturgicalNorms := true } }
+  | .invalidEucharistDeacon =>
+      { sacrament := .eucharist
+        matter := { kind := .eucharist, isProperMatter := true, physicalSign := "wheatBreadAndGrapeWine" }
+        form := { kind := .eucharist, isProperForm := true, trinitarianInvocation := true }
+        minister := { role := .deacon, isInStateOfGrace := true, hasCanonicalJurisdictionOrNecessity := true }
+        intention :=
+          { voluntary :=
+              { isDeliberate := true
+                primaryEnd := mkGoodEnd "consecrateEucharist"
+                secondaryEnds := []
+                directedToEcclesialAct := true }
+            toDoWhatChurchDoes := true }
+        recipient :=
+          { isLivingHuman := true
+            eligibleRecipient := true
+            hasFaithOrEcclesialProxy := true
+            freeOfMoralObstacle := true
+            openToGrace := true }
+        context := { isEmergencyNecessity := false, followsLiturgicalNorms := true } }
+  | .validPenanceAbsolution =>
+      { sacrament := .penance
+        matter := { kind := .penance, isProperMatter := true, physicalSign := "penitentActs" }
+        form := { kind := .penance, isProperForm := true, trinitarianInvocation := true }
+        minister := { role := .priest, isInStateOfGrace := true, hasCanonicalJurisdictionOrNecessity := true }
+        intention :=
+          { voluntary :=
+              { isDeliberate := true
+                primaryEnd := mkGoodEnd "absolvePenitent"
+                secondaryEnds := []
+                directedToEcclesialAct := true }
+            toDoWhatChurchDoes := true }
+        recipient :=
+          { isLivingHuman := true
+            eligibleRecipient := true
+            hasFaithOrEcclesialProxy := true
+            freeOfMoralObstacle := true
+            openToGrace := true }
+        context := { isEmergencyNecessity := false, followsLiturgicalNorms := true } }
+  | .validPenanceDangerOfDeath =>
+      { sacrament := .penance
+        matter := { kind := .penance, isProperMatter := true, physicalSign := "penitentActs" }
+        form := { kind := .penance, isProperForm := true, trinitarianInvocation := true }
+        minister := { role := .priest, isInStateOfGrace := true, hasCanonicalJurisdictionOrNecessity := false }
+        intention :=
+          { voluntary :=
+              { isDeliberate := true
+                primaryEnd := mkGoodEnd "absolvePenitentInDangerOfDeath"
+                secondaryEnds := []
+                directedToEcclesialAct := true }
+            toDoWhatChurchDoes := true }
+        recipient :=
+          { isLivingHuman := true
+            eligibleRecipient := true
+            hasFaithOrEcclesialProxy := true
+            freeOfMoralObstacle := true
+            openToGrace := true }
+        context := { isEmergencyNecessity := true, followsLiturgicalNorms := true } }
+  | .invalidPenanceNoFacultyOutsideDanger =>
+      { sacrament := .penance
+        matter := { kind := .penance, isProperMatter := true, physicalSign := "penitentActs" }
+        form := { kind := .penance, isProperForm := true, trinitarianInvocation := true }
+        minister := { role := .priest, isInStateOfGrace := true, hasCanonicalJurisdictionOrNecessity := false }
+        intention :=
+          { voluntary :=
+              { isDeliberate := true
+                primaryEnd := mkGoodEnd "absolvePenitent"
+                secondaryEnds := []
+                directedToEcclesialAct := true }
+            toDoWhatChurchDoes := true }
+        recipient :=
+          { isLivingHuman := true
+            eligibleRecipient := true
+            hasFaithOrEcclesialProxy := true
+            freeOfMoralObstacle := true
+            openToGrace := true }
+        context := { isEmergencyNecessity := false, followsLiturgicalNorms := false } }
+  | .validAnointingOfSick =>
+      { sacrament := .anointingOfSick
+        matter := { kind := .anointingOfSick, isProperMatter := true, physicalSign := "oilOfTheSick" }
+        form := { kind := .anointingOfSick, isProperForm := true, trinitarianInvocation := true }
+        minister := { role := .priest, isInStateOfGrace := true, hasCanonicalJurisdictionOrNecessity := true }
+        intention :=
+          { voluntary :=
+              { isDeliberate := true
+                primaryEnd := mkGoodEnd "anointSickFaithful"
+                secondaryEnds := []
+                directedToEcclesialAct := true }
+            toDoWhatChurchDoes := true }
+        recipient :=
+          { isLivingHuman := true
+            eligibleRecipient := true
+            hasFaithOrEcclesialProxy := true
+            freeOfMoralObstacle := true
+            openToGrace := true }
+        context := { isEmergencyNecessity := false, followsLiturgicalNorms := true } }
+  | .invalidAnointingDeacon =>
+      { sacrament := .anointingOfSick
+        matter := { kind := .anointingOfSick, isProperMatter := true, physicalSign := "oilOfTheSick" }
+        form := { kind := .anointingOfSick, isProperForm := true, trinitarianInvocation := true }
+        minister := { role := .deacon, isInStateOfGrace := true, hasCanonicalJurisdictionOrNecessity := true }
+        intention :=
+          { voluntary :=
+              { isDeliberate := true
+                primaryEnd := mkGoodEnd "anointSickFaithful"
+                secondaryEnds := []
+                directedToEcclesialAct := true }
+            toDoWhatChurchDoes := true }
+        recipient :=
+          { isLivingHuman := true
+            eligibleRecipient := true
+            hasFaithOrEcclesialProxy := true
+            freeOfMoralObstacle := true
+            openToGrace := true }
+        context := { isEmergencyNecessity := false, followsLiturgicalNorms := true } }
+  | .validHolyOrdersEpiscopate =>
+      { sacrament := .holyOrders
+        matter := { kind := .holyOrders, isProperMatter := true, physicalSign := "layingOnOfHands" }
+        form := { kind := .holyOrders, isProperForm := true, trinitarianInvocation := true }
+        minister := { role := .bishop, isInStateOfGrace := true, hasCanonicalJurisdictionOrNecessity := true }
+        intention :=
+          { voluntary :=
+              { isDeliberate := true
+                primaryEnd := mkGoodEnd "ordainBishop"
+                secondaryEnds := []
+                directedToEcclesialAct := true }
+            toDoWhatChurchDoes := true }
+        recipient :=
+          { isLivingHuman := true
+            eligibleRecipient := true
+            hasFaithOrEcclesialProxy := true
+            freeOfMoralObstacle := true
+            openToGrace := true }
+        context := { isEmergencyNecessity := false, followsLiturgicalNorms := true } }
+  | .validHolyOrdersPresbyterate =>
+      { sacrament := .holyOrders
+        matter := { kind := .holyOrders, isProperMatter := true, physicalSign := "layingOnOfHands" }
+        form := { kind := .holyOrders, isProperForm := true, trinitarianInvocation := true }
+        minister := { role := .bishop, isInStateOfGrace := true, hasCanonicalJurisdictionOrNecessity := true }
+        intention :=
+          { voluntary :=
+              { isDeliberate := true
+                primaryEnd := mkGoodEnd "ordainPresbyter"
+                secondaryEnds := []
+                directedToEcclesialAct := true }
+            toDoWhatChurchDoes := true }
+        recipient :=
+          { isLivingHuman := true
+            eligibleRecipient := true
+            hasFaithOrEcclesialProxy := true
+            freeOfMoralObstacle := true
+            openToGrace := true }
+        context := { isEmergencyNecessity := false, followsLiturgicalNorms := true } }
+  | .validHolyOrdersDiaconate =>
+      { sacrament := .holyOrders
+        matter := { kind := .holyOrders, isProperMatter := true, physicalSign := "layingOnOfHands" }
+        form := { kind := .holyOrders, isProperForm := true, trinitarianInvocation := true }
+        minister := { role := .bishop, isInStateOfGrace := true, hasCanonicalJurisdictionOrNecessity := true }
+        intention :=
+          { voluntary :=
+              { isDeliberate := true
+                primaryEnd := mkGoodEnd "ordainDeacon"
+                secondaryEnds := []
+                directedToEcclesialAct := true }
+            toDoWhatChurchDoes := true }
+        recipient :=
+          { isLivingHuman := true
+            eligibleRecipient := true
+            hasFaithOrEcclesialProxy := true
+            freeOfMoralObstacle := true
+            openToGrace := true }
+        context := { isEmergencyNecessity := false, followsLiturgicalNorms := true } }
+  | .invalidHolyOrdersPriestMinister =>
+      { sacrament := .holyOrders
+        matter := { kind := .holyOrders, isProperMatter := true, physicalSign := "layingOnOfHands" }
+        form := { kind := .holyOrders, isProperForm := true, trinitarianInvocation := true }
+        minister := { role := .priest, isInStateOfGrace := true, hasCanonicalJurisdictionOrNecessity := true }
+        intention :=
+          { voluntary :=
+              { isDeliberate := true
+                primaryEnd := mkGoodEnd "ordainPresbyter"
+                secondaryEnds := []
+                directedToEcclesialAct := true }
+            toDoWhatChurchDoes := true }
+        recipient :=
+          { isLivingHuman := true
+            eligibleRecipient := true
+            hasFaithOrEcclesialProxy := true
+            freeOfMoralObstacle := true
+            openToGrace := true }
+        context := { isEmergencyNecessity := false, followsLiturgicalNorms := true } }
+  | .validSacramentalMatrimony =>
+      { sacrament := .matrimony
+        matter := { kind := .matrimony, isProperMatter := true, physicalSign := "spousalConsent" }
+        form := { kind := .matrimony, isProperForm := true, trinitarianInvocation := true }
+        minister := { role := .layOrUnbaptized, isInStateOfGrace := true, hasCanonicalJurisdictionOrNecessity := true }
+        intention :=
+          { voluntary :=
+              { isDeliberate := true
+                primaryEnd := mkGoodEnd "sacramentalMarriageCovenant"
+                secondaryEnds := []
+                directedToEcclesialAct := true }
+            toDoWhatChurchDoes := true }
+        recipient :=
+          { isLivingHuman := true
+            eligibleRecipient := true
+            hasFaithOrEcclesialProxy := true
+            freeOfMoralObstacle := true
+            openToGrace := true }
+        context := { isEmergencyNecessity := false, followsLiturgicalNorms := true } }
+  | .validNaturalMatrimony =>
+      { sacrament := .matrimony
+        matter := { kind := .matrimony, isProperMatter := true, physicalSign := "naturalSpousalConsent" }
+        form := { kind := .matrimony, isProperForm := true, trinitarianInvocation := true }
+        minister := { role := .layOrUnbaptized, isInStateOfGrace := true, hasCanonicalJurisdictionOrNecessity := true }
+        intention :=
+          { voluntary :=
+              { isDeliberate := true
+                primaryEnd := mkGoodEnd "naturalMarriageCovenant"
+                secondaryEnds := []
+                directedToEcclesialAct := true }
+            toDoWhatChurchDoes := true }
+        recipient :=
+          { isLivingHuman := true
+            eligibleRecipient := true
+            hasFaithOrEcclesialProxy := true
+            freeOfMoralObstacle := true
+            openToGrace := true }
+        context := { isEmergencyNecessity := false, followsLiturgicalNorms := true } }
+  | .invalidMatrimonyNoConsent =>
+      { sacrament := .matrimony
+        matter := { kind := .matrimony, isProperMatter := false, physicalSign := "spousalConsent" }
+        form := { kind := .matrimony, isProperForm := false, trinitarianInvocation := true }
+        minister := { role := .layOrUnbaptized, isInStateOfGrace := true, hasCanonicalJurisdictionOrNecessity := true }
+        intention :=
+          { voluntary :=
+              { isDeliberate := true
+                primaryEnd := mkGoodEnd "sacramentalMarriageCovenant"
+                secondaryEnds := []
+                directedToEcclesialAct := true }
+            toDoWhatChurchDoes := true }
+        recipient :=
+          { isLivingHuman := true
+            eligibleRecipient := false
+            hasFaithOrEcclesialProxy := true
+            freeOfMoralObstacle := true
+            openToGrace := true }
+        context := { isEmergencyNecessity := false, followsLiturgicalNorms := true } }
 
 /--
 *Ex opere operato* verification for `baptismWithVaingloryEvent` (CCC 1128, 1256, 1272):
@@ -985,6 +1423,15 @@ inductive CanonicalSoulStage where
   | unworthyOrdainedMinister
   | beatificVision
   | deceasedCatechumenDesire
+  -- Pillar 2 additive lifecycle stages
+  | confirmedInGrace
+  | eucharisticCommunicantInGrace
+  | confirmedMortalSinCharactersIntact
+  | confirmedReconciledPostPenance
+  | anointedSickInGrace
+  | ordainedDeaconInGrace
+  | ordainedBishopInGrace
+  | marriedCovenantInGrace
   deriving DecidableEq, Repr, BEq
 
 /-- Product type cleanly decoupling persistent `id` from mutable `stage`. -/
@@ -1006,7 +1453,13 @@ def CanonicalPerson.isWellFormed (p : CanonicalPerson) : Bool :=
   | .infantCandidate, .baptizedMortalSinCharacterIntact
   | .infantCandidate, .reconciledPostPenance
   | .infantCandidate, .deceasedUnbaptizedInfantMercy
-  | .infantCandidate, .beatificVision => true
+  | .infantCandidate, .beatificVision
+  | .infantCandidate, .confirmedInGrace
+  | .infantCandidate, .eucharisticCommunicantInGrace
+  | .infantCandidate, .confirmedMortalSinCharactersIntact
+  | .infantCandidate, .confirmedReconciledPostPenance
+  | .infantCandidate, .anointedSickInGrace
+  | .infantCandidate, .marriedCovenantInGrace => true
   | .unbaptizedInfant, .preBaptismOriginalSin
   | .unbaptizedInfant, .baptizedInGrace
   | .unbaptizedInfant, .deceasedUnbaptizedInfantMercy
@@ -1016,26 +1469,52 @@ def CanonicalPerson.isWellFormed (p : CanonicalPerson) : Bool :=
   | .adultConvert, .baptizedInGrace
   | .adultConvert, .baptizedMortalSinCharacterIntact
   | .adultConvert, .reconciledPostPenance
-  | .adultConvert, .beatificVision => true
+  | .adultConvert, .beatificVision
+  | .adultConvert, .confirmedInGrace
+  | .adultConvert, .eucharisticCommunicantInGrace
+  | .adultConvert, .confirmedMortalSinCharactersIntact
+  | .adultConvert, .confirmedReconciledPostPenance
+  | .adultConvert, .anointedSickInGrace
+  | .adultConvert, .marriedCovenantInGrace
+  | .adultConvert, .ordainedDeaconInGrace
+  | .adultConvert, .ordainedBishopInGrace => true
   | .lapsedAdult, .preBaptismOriginalSin
   | .lapsedAdult, .catechumenDesire
   | .lapsedAdult, .baptizedInGrace
   | .lapsedAdult, .baptizedMortalSinCharacterIntact
   | .lapsedAdult, .reconciledPostPenance
-  | .lapsedAdult, .beatificVision => true
+  | .lapsedAdult, .beatificVision
+  | .lapsedAdult, .confirmedInGrace
+  | .lapsedAdult, .eucharisticCommunicantInGrace
+  | .lapsedAdult, .confirmedMortalSinCharactersIntact
+  | .lapsedAdult, .confirmedReconciledPostPenance
+  | .lapsedAdult, .anointedSickInGrace
+  | .lapsedAdult, .marriedCovenantInGrace => true
   | .separatedChristian, .preBaptismOriginalSin
   | .separatedChristian, .catechumenDesire
   | .separatedChristian, .baptizedInGrace
   | .separatedChristian, .baptizedMortalSinCharacterIntact
   | .separatedChristian, .reconciledPostPenance
-  | .separatedChristian, .beatificVision => true
+  | .separatedChristian, .beatificVision
+  | .separatedChristian, .confirmedInGrace
+  | .separatedChristian, .eucharisticCommunicantInGrace
+  | .separatedChristian, .confirmedMortalSinCharactersIntact
+  | .separatedChristian, .confirmedReconciledPostPenance
+  | .separatedChristian, .anointedSickInGrace
+  | .separatedChristian, .marriedCovenantInGrace => true
   | .catechumen, .preBaptismOriginalSin
   | .catechumen, .catechumenDesire
   | .catechumen, .baptizedInGrace
   | .catechumen, .baptizedMortalSinCharacterIntact
   | .catechumen, .reconciledPostPenance
   | .catechumen, .deceasedCatechumenDesire
-  | .catechumen, .beatificVision => true
+  | .catechumen, .beatificVision
+  | .catechumen, .confirmedInGrace
+  | .catechumen, .eucharisticCommunicantInGrace
+  | .catechumen, .confirmedMortalSinCharactersIntact
+  | .catechumen, .confirmedReconciledPostPenance
+  | .catechumen, .anointedSickInGrace
+  | .catechumen, .marriedCovenantInGrace => true
   | .deceasedCatechumenId, .deceasedCatechumenDesire => true
   | .martyrWitness, .preBaptismOriginalSin
   | .martyrWitness, .catechumenDesire
@@ -1048,13 +1527,26 @@ def CanonicalPerson.isWellFormed (p : CanonicalPerson) : Bool :=
   | .sincereSeeker, .baptizedInGrace
   | .sincereSeeker, .baptizedMortalSinCharacterIntact
   | .sincereSeeker, .reconciledPostPenance
-  | .sincereSeeker, .beatificVision => true
+  | .sincereSeeker, .beatificVision
+  | .sincereSeeker, .confirmedInGrace
+  | .sincereSeeker, .eucharisticCommunicantInGrace
+  | .sincereSeeker, .confirmedMortalSinCharactersIntact
+  | .sincereSeeker, .confirmedReconciledPostPenance
+  | .sincereSeeker, .anointedSickInGrace
+  | .sincereSeeker, .marriedCovenantInGrace => true
   | .parishPriest, .ordainedMinisterInGrace
   | .parishPriest, .unworthyOrdainedMinister
-  | .parishPriest, .beatificVision => true
+  | .parishPriest, .beatificVision
+  | .parishPriest, .confirmedInGrace
+  | .parishPriest, .eucharisticCommunicantInGrace
+  | .parishPriest, .anointedSickInGrace
+  | .parishPriest, .ordainedDeaconInGrace
+  | .parishPriest, .ordainedBishopInGrace => true
   | .unworthyPriest, .ordainedMinisterInGrace
   | .unworthyPriest, .unworthyOrdainedMinister
-  | .unworthyPriest, .beatificVision => true
+  | .unworthyPriest, .beatificVision
+  | .unworthyPriest, .ordainedDeaconInGrace
+  | .unworthyPriest, .ordainedBishopInGrace => true
   | _, _ => false
 
 /-- Visible and sacramental ecclesial communion classification (CCC 1249, 1271). -/
@@ -1085,6 +1577,15 @@ structure CanonicalPersonLedger where
   -- Derived relational/status projections
   communionStatus : CanonicalCommunionStatus
   bornWithFallenNatureAndOriginalSin : Bool
+  -- Pillar 2 additive lifecycle properties (computed strictly from `p.stage`)
+  isConfirmed : Bool
+  hasIndelibleConfirmationCharacter : Bool
+  hasReceivedEucharist : Bool
+  isAnointedSick : Bool
+  isOrdained : Bool
+  hasIndelibleHolyOrdersCharacter : Bool
+  isBishop : Bool
+  isMarriedInCovenant : Bool
   deriving DecidableEq, Repr, BEq
 
 private def idIsChild : CanonicalPersonId → Bool
@@ -1105,11 +1606,17 @@ private def stageIsLiving : CanonicalSoulStage → Bool
 
 private def stageIsBaptized : CanonicalSoulStage → Bool
   | .baptizedInGrace | .baptizedMortalSinCharacterIntact | .reconciledPostPenance
-  | .ordainedMinisterInGrace | .unworthyOrdainedMinister | .beatificVision => true
+  | .ordainedMinisterInGrace | .unworthyOrdainedMinister | .beatificVision
+  | .confirmedInGrace | .eucharisticCommunicantInGrace | .confirmedMortalSinCharactersIntact
+  | .confirmedReconciledPostPenance | .anointedSickInGrace | .ordainedDeaconInGrace
+  | .ordainedBishopInGrace | .marriedCovenantInGrace => true
   | _ => false
 
 private def stageHasSanctifyingGrace : CanonicalSoulStage → Bool
-  | .baptizedInGrace | .reconciledPostPenance | .ordainedMinisterInGrace | .beatificVision => true
+  | .baptizedInGrace | .reconciledPostPenance | .ordainedMinisterInGrace | .beatificVision
+  | .confirmedInGrace | .eucharisticCommunicantInGrace | .confirmedReconciledPostPenance
+  | .anointedSickInGrace | .ordainedDeaconInGrace | .ordainedBishopInGrace
+  | .marriedCovenantInGrace => true
   | _ => false
 
 private def stageIsCatechumen : CanonicalSoulStage → Bool
@@ -1119,7 +1626,21 @@ private def stageIsCatechumen : CanonicalSoulStage → Bool
 private def stageCanBeSaved : CanonicalSoulStage → Bool
   | .baptizedInGrace | .reconciledPostPenance | .ordainedMinisterInGrace | .beatificVision
   | .martyrdomOfBlood | .catechumenDesire | .deceasedCatechumenDesire
-  | .invincibleIgnoranceGoodFaith => true
+  | .invincibleIgnoranceGoodFaith
+  | .confirmedInGrace | .eucharisticCommunicantInGrace | .confirmedReconciledPostPenance
+  | .anointedSickInGrace | .ordainedDeaconInGrace | .ordainedBishopInGrace
+  | .marriedCovenantInGrace => true
+  | _ => false
+
+private def stageIsConfirmed : CanonicalSoulStage → Bool
+  | .confirmedInGrace | .eucharisticCommunicantInGrace | .confirmedMortalSinCharactersIntact
+  | .confirmedReconciledPostPenance | .ordainedDeaconInGrace | .ordainedMinisterInGrace
+  | .unworthyOrdainedMinister | .ordainedBishopInGrace => true
+  | _ => false
+
+private def stageIsOrdained : CanonicalSoulStage → Bool
+  | .ordainedDeaconInGrace | .ordainedMinisterInGrace
+  | .unworthyOrdainedMinister | .ordainedBishopInGrace => true
   | _ => false
 
 /--
@@ -1132,6 +1653,8 @@ def personLedger (p : CanonicalPerson) : CanonicalPersonLedger :=
   let sep := idIsSeparatedOrigin p.id
   let bap := stageIsBaptized p.stage
   let cat := stageIsCatechumen p.stage
+  let conf := stageIsConfirmed p.stage
+  let ord := stageIsOrdained p.stage
   let comm : CanonicalCommunionStatus :=
     if bap then
       if sep then .imperfectBaptismalCommunion else .fullCatholicCommunion
@@ -1153,7 +1676,15 @@ def personLedger (p : CanonicalPerson) : CanonicalPersonLedger :=
     childDiedWithoutBaptism := p.stage == .deceasedUnbaptizedInfantMercy
     canBeSaved := stageCanBeSaved p.stage
     communionStatus := comm
-    bornWithFallenNatureAndOriginalSin := p.stage == .preBaptismOriginalSin }
+    bornWithFallenNatureAndOriginalSin := p.stage == .preBaptismOriginalSin
+    isConfirmed := conf
+    hasIndelibleConfirmationCharacter := conf
+    hasReceivedEucharist := p.stage == .eucharisticCommunicantInGrace
+    isAnointedSick := p.stage == .anointedSickInGrace
+    isOrdained := ord
+    hasIndelibleHolyOrdersCharacter := ord
+    isBishop := p.stage == .ordainedBishopInGrace
+    isMarriedInCovenant := p.stage == .marriedCovenantInGrace }
 
 /--
 Identity-preserving sacramental transition operator (`stepSacrament`).
@@ -1182,6 +1713,41 @@ def stepSacrament (p : CanonicalPerson) (ev : CanonicalSacramentEvent) : Canonic
       | .validLicitUnfruitfulBaptism, .invincibleIgnoranceGoodFaith => .baptizedMortalSinCharacterIntact
       | .invalidRepeatBaptism, s => s
       | .invalidNonTrinitarianBaptism, s => s
+      -- Pillar 2 additive sacramental transitions
+      | .validConfirmation, .baptizedInGrace => .confirmedInGrace
+      | .validConfirmation, .reconciledPostPenance => .confirmedInGrace
+      | .validDelegatedPriestConfirmation, .baptizedInGrace => .confirmedInGrace
+      | .validDelegatedPriestConfirmation, .reconciledPostPenance => .confirmedInGrace
+      | .validEucharistWorthy, .confirmedInGrace => .eucharisticCommunicantInGrace
+      | .validEucharistWorthy, .confirmedReconciledPostPenance => .eucharisticCommunicantInGrace
+      | .validEucharistWorthy, .eucharisticCommunicantInGrace => .eucharisticCommunicantInGrace
+      | .validPenanceAbsolution, .baptizedMortalSinCharacterIntact => .reconciledPostPenance
+      | .validPenanceAbsolution, .confirmedMortalSinCharactersIntact => .confirmedReconciledPostPenance
+      | .validPenanceAbsolution, .unworthyOrdainedMinister => .ordainedMinisterInGrace
+      | .validPenanceDangerOfDeath, .baptizedMortalSinCharacterIntact => .reconciledPostPenance
+      | .validPenanceDangerOfDeath, .confirmedMortalSinCharactersIntact => .confirmedReconciledPostPenance
+      | .validPenanceDangerOfDeath, .unworthyOrdainedMinister => .ordainedMinisterInGrace
+      | .validAnointingOfSick, .baptizedInGrace => .anointedSickInGrace
+      | .validAnointingOfSick, .confirmedInGrace => .anointedSickInGrace
+      | .validAnointingOfSick, .eucharisticCommunicantInGrace => .anointedSickInGrace
+      | .validAnointingOfSick, .reconciledPostPenance => .anointedSickInGrace
+      | .validAnointingOfSick, .confirmedReconciledPostPenance => .anointedSickInGrace
+      | .validAnointingOfSick, .baptizedMortalSinCharacterIntact => .anointedSickInGrace
+      | .validAnointingOfSick, .confirmedMortalSinCharactersIntact => .anointedSickInGrace
+      | .validAnointingOfSick, .ordainedDeaconInGrace => .anointedSickInGrace
+      | .validAnointingOfSick, .ordainedMinisterInGrace => .anointedSickInGrace
+      | .validAnointingOfSick, .ordainedBishopInGrace => .anointedSickInGrace
+      | .validAnointingOfSick, .marriedCovenantInGrace => .anointedSickInGrace
+      | .validAnointingOfSick, .anointedSickInGrace => .anointedSickInGrace
+      | .validHolyOrdersDiaconate, .confirmedInGrace => .ordainedDeaconInGrace
+      | .validHolyOrdersDiaconate, .eucharisticCommunicantInGrace => .ordainedDeaconInGrace
+      | .validHolyOrdersPresbyterate, .ordainedDeaconInGrace => .ordainedMinisterInGrace
+      | .validHolyOrdersPresbyterate, .confirmedInGrace => .ordainedMinisterInGrace
+      | .validHolyOrdersPresbyterate, .eucharisticCommunicantInGrace => .ordainedMinisterInGrace
+      | .validHolyOrdersEpiscopate, .ordainedMinisterInGrace => .ordainedBishopInGrace
+      | .validSacramentalMatrimony, .baptizedInGrace => .marriedCovenantInGrace
+      | .validSacramentalMatrimony, .confirmedInGrace => .marriedCovenantInGrace
+      | .validSacramentalMatrimony, .eucharisticCommunicantInGrace => .marriedCovenantInGrace
       | _, s => s }
 
 /--
@@ -1193,6 +1759,7 @@ def reconcileByPenance (p : CanonicalPerson) : CanonicalPerson :=
     stage :=
       match p.stage with
       | .baptizedMortalSinCharacterIntact => .reconciledPostPenance
+      | .confirmedMortalSinCharactersIntact => .confirmedReconciledPostPenance
       | .unworthyOrdainedMinister => .ordainedMinisterInGrace
       | s => s }
 
@@ -1238,6 +1805,48 @@ def stepAct (p : CanonicalPerson) (a : CanonicalAct) : CanonicalPerson :=
       | .subsequentPersonalSinAct, .baptizedInGrace => .baptizedMortalSinCharacterIntact
       | .subsequentPersonalSinAct, .reconciledPostPenance => .baptizedMortalSinCharacterIntact
       | .subsequentPersonalSinAct, .ordainedMinisterInGrace => .unworthyOrdainedMinister
+      -- Pillar 2 additive mortal-sin transitions preserving BOTH Baptism & Confirmation characters
+      | .disorderedObjectGoodEnd, .confirmedInGrace => .confirmedMortalSinCharactersIntact
+      | .disorderedObjectGoodEnd, .eucharisticCommunicantInGrace => .confirmedMortalSinCharactersIntact
+      | .disorderedObjectGoodEnd, .confirmedReconciledPostPenance => .confirmedMortalSinCharactersIntact
+      | .calumnyAct, .confirmedInGrace => .confirmedMortalSinCharactersIntact
+      | .calumnyAct, .eucharisticCommunicantInGrace => .confirmedMortalSinCharactersIntact
+      | .calumnyAct, .confirmedReconciledPostPenance => .confirmedMortalSinCharactersIntact
+      | .idolatrousSubstitutionAct, .confirmedInGrace => .confirmedMortalSinCharactersIntact
+      | .idolatrousSubstitutionAct, .eucharisticCommunicantInGrace => .confirmedMortalSinCharactersIntact
+      | .idolatrousSubstitutionAct, .confirmedReconciledPostPenance => .confirmedMortalSinCharactersIntact
+      | .disorderedExploitationAct, .confirmedInGrace => .confirmedMortalSinCharactersIntact
+      | .disorderedExploitationAct, .eucharisticCommunicantInGrace => .confirmedMortalSinCharactersIntact
+      | .disorderedExploitationAct, .confirmedReconciledPostPenance => .confirmedMortalSinCharactersIntact
+      | .exclusionaryDiscriminationAct, .confirmedInGrace => .confirmedMortalSinCharactersIntact
+      | .exclusionaryDiscriminationAct, .eucharisticCommunicantInGrace => .confirmedMortalSinCharactersIntact
+      | .exclusionaryDiscriminationAct, .confirmedReconciledPostPenance => .confirmedMortalSinCharactersIntact
+      | .bodyDespisingAct, .confirmedInGrace => .confirmedMortalSinCharactersIntact
+      | .bodyDespisingAct, .eucharisticCommunicantInGrace => .confirmedMortalSinCharactersIntact
+      | .bodyDespisingAct, .confirmedReconciledPostPenance => .confirmedMortalSinCharactersIntact
+      | .arbitraryDominationAct, .confirmedInGrace => .confirmedMortalSinCharactersIntact
+      | .arbitraryDominationAct, .eucharisticCommunicantInGrace => .confirmedMortalSinCharactersIntact
+      | .arbitraryDominationAct, .confirmedReconciledPostPenance => .confirmedMortalSinCharactersIntact
+      | .primalDisobedienceAct, .confirmedInGrace => .confirmedMortalSinCharactersIntact
+      | .primalDisobedienceAct, .eucharisticCommunicantInGrace => .confirmedMortalSinCharactersIntact
+      | .primalDisobedienceAct, .confirmedReconciledPostPenance => .confirmedMortalSinCharactersIntact
+      | .subsequentPersonalSinAct, .confirmedInGrace => .confirmedMortalSinCharactersIntact
+      | .subsequentPersonalSinAct, .eucharisticCommunicantInGrace => .confirmedMortalSinCharactersIntact
+      | .subsequentPersonalSinAct, .confirmedReconciledPostPenance => .confirmedMortalSinCharactersIntact
+      | .unworthyCommunionAct, .baptizedInGrace => .baptizedMortalSinCharacterIntact
+      | .unworthyCommunionAct, .reconciledPostPenance => .baptizedMortalSinCharacterIntact
+      | .unworthyCommunionAct, .confirmedInGrace => .confirmedMortalSinCharactersIntact
+      | .unworthyCommunionAct, .eucharisticCommunicantInGrace => .confirmedMortalSinCharactersIntact
+      | .unworthyCommunionAct, .confirmedReconciledPostPenance => .confirmedMortalSinCharactersIntact
+      | .unworthyCommunionAct, .ordainedMinisterInGrace => .unworthyOrdainedMinister
+      | .unworthyCommunionAct, .ordainedBishopInGrace => .unworthyOrdainedMinister
+      | .sacramentalSealBreachAct, .baptizedInGrace => .baptizedMortalSinCharacterIntact
+      | .sacramentalSealBreachAct, .reconciledPostPenance => .baptizedMortalSinCharacterIntact
+      | .sacramentalSealBreachAct, .confirmedInGrace => .confirmedMortalSinCharactersIntact
+      | .sacramentalSealBreachAct, .eucharisticCommunicantInGrace => .confirmedMortalSinCharactersIntact
+      | .sacramentalSealBreachAct, .confirmedReconciledPostPenance => .confirmedMortalSinCharactersIntact
+      | .sacramentalSealBreachAct, .ordainedMinisterInGrace => .unworthyOrdainedMinister
+      | .sacramentalSealBreachAct, .ordainedBishopInGrace => .unworthyOrdainedMinister
       | _, s => s }
 
 /-- `stepSacrament` preserves persistent `CanonicalPersonId` definitionally. -/
@@ -1281,10 +1890,144 @@ theorem reconcileByPenance_restores_grace (p : CanonicalPerson) :
 
 /-! ## Section 5: `CanonicalCatholicUniverse` & Shared Singleton `Ω₀` -/
 
+/-- Canonical Trinitarian liturgical economy and rite diversity (CCC 1077..1209). -/
+def canonicalLiturgicalEconomy : LiturgicalEconomy where
+  trinitarian :=
+    { trinity := canonicalTrinity
+      fatherSourceAndGoal := true
+      christPriestlyAction := true
+      paschalMysteryMadePresent := true
+      opusOperatumEfficacy := true
+      spiritAnamnesis := true
+      spiritEpiclesis := true
+      synergyWithChurchFaith := true }
+  axes :=
+    { celebratedByWholeChrist := true
+      usesSensibleSignsAndSymbols := true
+      integratesWordAndSacrament := true
+      orderedToSundayAndLiturgicalYear := true
+      anchoredInSacredPlaceOfAssembly := true }
+  diversity :=
+    { Rite := LiturgicalTraditionKind
+      primaryRite := .romanLatin
+      secondaryRite := .byzantine
+      distinctRites := by intro h; cases h
+      sharesOneApostolicFaith := fun _ => True
+      preservesValidSacraments := fun _ => True
+      recognizedByApostolicAuthority := fun _ => True
+      primarySharesFaith := trivial
+      secondarySharesFaith := trivial
+      primaryValidSacraments := trivial
+      secondaryValidSacraments := trivial
+      adaptationSubordinateToTradition := true }
+
+/-- Canonical seven-sacrament taxonomy (CCC 1210..1212). -/
+def canonicalSevenSacramentsTaxonomy : SevenSacramentsTaxonomy :=
+  { allSevenInstitutedByChrist := true
+    coversWholeChristianLifecycle := true
+    eucharistIsCulminationOfInitiation := true
+    characterCountIsThree := true }
+
+/-- Canonical valid and fruitful Confirmation configuration (CCC 1285..1321). -/
+def canonicalConfirmationConfig : ConfirmationConfig :=
+  { baseConfig := toSacramentalConfig .validConfirmation
+    sacredChrismAnointing := true
+    layingOnOfHands := true
+    ministerIsBishopOrDelegatedPriest := true
+    subjectAlreadyBaptized := true
+    perfectsBaptismalGrace := true
+    bestowsSevenfoldSpiritGifts := true
+    imprintsIndelibleCharacter := true
+    strengthensMissionaryWitness := true }
+
+/-- Canonical valid Eucharistic presence and worthy reception (CCC 1322..1419). -/
+def canonicalEucharisticPresence : EucharisticPresence where
+  baseConfig := toSacramentalConfig .validEucharistWorthy
+  transubstantiation :=
+    { Substance := Bool
+      Accidents := Unit
+      priorSubstance := false
+      consecratedSubstance := true
+      priorAccidents := ()
+      consecratedAccidents := ()
+      substanceChanged := by decide
+      accidentsPreserved := rfl
+      presenceMode := .substantialTransubstantiation
+      modeIsTransubstantiation := rfl
+      bodyBloodSoulDivinityPresent := true
+      wholeChristUnderEachSpecies := true
+      persistsWhileSpeciesRemain := true }
+  ministerInPersonaChristiCapitis := true
+  wheatBreadUsed := true
+  grapeWineUsed := true
+  wordsOfInstitutionSpoken := true
+  epiclesisInvoked := true
+  sacramentalSacrificeRepresented := true
+  recipientInStateOfGrace := true
+  recipientConsciousOfGraveSin := false
+
+/-- Canonical valid Penance configuration with inviolable seal (CCC 1420..1498). -/
+def canonicalPenanceActConfig : PenanceActConfig :=
+  { baseConfig := toSacramentalConfig .validPenanceAbsolution
+    penitentActs :=
+      { contrition := .imperfectAttrition
+        integralConfession := true
+        firmPurposeOfAmendment := true
+        willingnessForSatisfaction := true }
+    wordsOfAbsolutionSpoken := true
+    hasCanonicalFaculty := true
+    inDangerOfDeath := false
+    sacramentalSeal := true
+    sealDisclosurePermitted := false }
+
+/-- Canonical valid Anointing of the Sick configuration (CCC 1499..1532). -/
+def canonicalAnointingConfig : AnointingConfig :=
+  { baseConfig := toSacramentalConfig .validAnointingOfSick
+    oilOfTheSickUsed := true
+    anointingForeheadAndHands := true
+    prayerOfFaithSpoken := true
+    subjectInGraveIllnessOrOldAge := true
+    forgivesSinsIfNecessary := true
+    givesStrengthAndPeace := true
+    unitesWithPassion := true }
+
+/-- Canonical valid Holy Orders presbyterate configuration (CCC 1533..1600). -/
+def canonicalHolyOrdersConfig : HolyOrdersConfig :=
+  { baseConfig := toSacramentalConfig .validHolyOrdersPresbyterate
+    degree := .presbyterate
+    layingOnOfHands := true
+    consecratoryPrayerSpoken := true
+    candidateIsBaptizedMale := true
+    imprintsIndelibleCharacter := true
+    actsInPersonaChristiCapitis := true }
+
+/-- Canonical valid indissoluble sacramental Matrimonial covenant (CCC 1601..1666). -/
+def canonicalMatrimonialCovenant : MatrimonialCovenant :=
+  { baseConfig := toSacramentalConfig .validSacramentalMatrimony
+    spousesAreMinisters := true
+    freeInformedConsent := true
+    bothSpousesBaptized := true
+    unityMonogamous := true
+    conjugalFidelity := true
+    opennessToFecundity := true
+    orderedToGoodOfSpouses := true
+    ratified := true
+    consummated := true }
+
+/-- Canonical ecclesial sacramental sign distinct from the seven sacraments (CCC 1667..1679). -/
+def canonicalSacramentalSign : SacramentalSign :=
+  { kind := .blessing
+    institutedByChurch := true
+    confersGraceExOpereOperato := false
+    preparesForSacraments := true
+    reliesOnChurchIntercession := true
+    imprintsCharacter := false }
+
 /--
 Shared concrete universe bundling all ontological singletons, identity/lifecycle
-persons, moral acts, sacramental events, transition operators, and exact `rfl`
-cross-singleton equalities across Pillars 1–4.
+persons, moral acts, sacramental events, transition operators, Pillar 2
+`SacramentsExt` singletons, and exact `rfl` cross-singleton equalities across
+Pillars 1–4.
 -/
 structure CanonicalCatholicUniverse where
   trinity : TrinitarianOntology
@@ -1306,6 +2049,16 @@ structure CanonicalCatholicUniverse where
   postFallFreedom : HumanFreedom
   cooperation : GraceFreeWillCooperation
   conscience : ConscienceJudgment
+  -- Pillar 2 additive shared singletons (`SacramentsExt`)
+  liturgicalEconomy : LiturgicalEconomy
+  sevenSacramentsTaxonomy : SevenSacramentsTaxonomy
+  confirmationConfig : ConfirmationConfig
+  eucharisticPresence : EucharisticPresence
+  penanceActConfig : PenanceActConfig
+  anointingConfig : AnointingConfig
+  holyOrdersConfig : HolyOrdersConfig
+  matrimonialCovenant : MatrimonialCovenant
+  sacramentalSign : SacramentalSign
   Person : Type
   personLedger : Person → CanonicalPersonLedger
   Act : Type
@@ -1345,6 +2098,15 @@ def canonicalCatholicUniverse : CanonicalCatholicUniverse where
   postFallFreedom := canonicalPostFallFreedom
   cooperation := canonicalCooperation
   conscience := canonicalConscience
+  liturgicalEconomy := canonicalLiturgicalEconomy
+  sevenSacramentsTaxonomy := canonicalSevenSacramentsTaxonomy
+  confirmationConfig := canonicalConfirmationConfig
+  eucharisticPresence := canonicalEucharisticPresence
+  penanceActConfig := canonicalPenanceActConfig
+  anointingConfig := canonicalAnointingConfig
+  holyOrdersConfig := canonicalHolyOrdersConfig
+  matrimonialCovenant := canonicalMatrimonialCovenant
+  sacramentalSign := canonicalSacramentalSign
   Person := CanonicalPerson
   personLedger := personLedger
   Act := CanonicalAct
@@ -1397,6 +2159,27 @@ theorem Ω₀_stepAct_preserves_id (p : Ω₀.Person) (a : Ω₀.Act) :
 theorem Ω₀_vainglory_event_shares_act_intention :
     (Ω₀.toSacramentalConfig .baptismWithVaingloryEvent).intention.voluntary =
     (Ω₀.toKernelAct .baptismWithVainglory).intention.voluntary := rfl
+
+theorem Ω₀_liturgicalEconomy_trinity :
+    Ω₀.liturgicalEconomy.trinitarian.trinity = Ω₀.trinity := rfl
+
+theorem Ω₀_confirmation_baseConfig :
+    Ω₀.confirmationConfig.baseConfig = Ω₀.toSacramentalConfig .validConfirmation := rfl
+
+theorem Ω₀_eucharist_baseConfig :
+    Ω₀.eucharisticPresence.baseConfig = Ω₀.toSacramentalConfig .validEucharistWorthy := rfl
+
+theorem Ω₀_penance_baseConfig :
+    Ω₀.penanceActConfig.baseConfig = Ω₀.toSacramentalConfig .validPenanceAbsolution := rfl
+
+theorem Ω₀_anointing_baseConfig :
+    Ω₀.anointingConfig.baseConfig = Ω₀.toSacramentalConfig .validAnointingOfSick := rfl
+
+theorem Ω₀_holyOrders_baseConfig :
+    Ω₀.holyOrdersConfig.baseConfig = Ω₀.toSacramentalConfig .validHolyOrdersPresbyterate := rfl
+
+theorem Ω₀_matrimony_baseConfig :
+    Ω₀.matrimonialCovenant.baseConfig = Ω₀.toSacramentalConfig .validSacramentalMatrimony := rfl
 
 theorem Ω₀_analogical_creator_and_two_creatures_distinct :
     canonicalCreatorSubject ≠ canonicalCreatureSubject ∧
@@ -1476,5 +2259,81 @@ theorem witness_omega0_trinity_hypostases_distinct :
     Ω₀.trinity.father ≠ Ω₀.trinity.holySpirit ∧
     Ω₀.trinity.ousiaOf Ω₀.trinity.father = Ω₀.trinity.ousiaOf Ω₀.trinity.son := by
   refine ⟨?_, ?_, ?_, rfl⟩ <;> intro h <;> cases h
+
+/--
+@non_trivial_witness id=WIT-SPINE-005 register=R2_SACRAMENTAL
+Proves the 6-stage Baptism → Confirmation → Eucharist → Mortal Sin → Penance → Eucharist
+lifecycle trace on `.infantCandidate`: preserves `id = .infantCandidate` throughout,
+keeps both Baptism and Confirmation characters indelible across mortal sin, distinguishes
+adjacent lifecycle stages, and toggles `hasSanctifyingGrace` as
+`false → true → true → true → false → true → true`.
+-/
+theorem witness_baptism_confirmation_eucharist_penance_lifecycle :
+    let p0 : CanonicalPerson := ⟨.infantCandidate, .preBaptismOriginalSin⟩
+    let p1 : CanonicalPerson := Ω₀.stepSacrament p0 .baptismWithVaingloryEvent
+    let p2 : CanonicalPerson := Ω₀.stepSacrament p1 .validConfirmation
+    let p3 : CanonicalPerson := Ω₀.stepSacrament p2 .validEucharistWorthy
+    let p4 : CanonicalPerson := Ω₀.stepAct p3 .calumnyAct
+    let p5 : CanonicalPerson := Ω₀.stepSacrament p4 .validPenanceAbsolution
+    let p6 : CanonicalPerson := Ω₀.stepSacrament p5 .validEucharistWorthy
+    p0.id = .infantCandidate ∧ p1.id = .infantCandidate ∧ p2.id = .infantCandidate ∧
+    p3.id = .infantCandidate ∧ p4.id = .infantCandidate ∧ p5.id = .infantCandidate ∧
+    p6.id = .infantCandidate ∧
+    p0 ≠ p1 ∧ p1 ≠ p2 ∧ p2 ≠ p3 ∧ p3 ≠ p4 ∧ p4 ≠ p5 ∧ p5 ≠ p6 ∧
+    (Ω₀.personLedger p0).hasSanctifyingGrace = false ∧
+    (Ω₀.personLedger p1).hasSanctifyingGrace = true ∧
+    (Ω₀.personLedger p2).hasSanctifyingGrace = true ∧
+    (Ω₀.personLedger p3).hasSanctifyingGrace = true ∧
+    (Ω₀.personLedger p4).hasSanctifyingGrace = false ∧
+    (Ω₀.personLedger p5).hasSanctifyingGrace = true ∧
+    (Ω₀.personLedger p6).hasSanctifyingGrace = true ∧
+    (Ω₀.personLedger p4).hasIndelibleBaptismalCharacter = true ∧
+    (Ω₀.personLedger p4).hasIndelibleConfirmationCharacter = true ∧
+    (Ω₀.personLedger p5).hasIndelibleBaptismalCharacter = true ∧
+    (Ω₀.personLedger p5).hasIndelibleConfirmationCharacter = true ∧
+    (Ω₀.personLedger p6).hasReceivedEucharist = true := by
+  refine ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl,
+    ?_, ?_, ?_, ?_, ?_, ?_,
+    rfl, rfl, rfl, rfl, rfl, rfl, rfl,
+    rfl, rfl, rfl, rfl, rfl⟩ <;> intro h <;> cases h
+
+/--
+@non_trivial_witness id=WIT-SPINE-006 register=R2_SACRAMENTAL
+Proves distinctness across valid vs. invalid Pillar 2 sacrament events, liturgical
+rites (`romanLatin ≠ byzantine`), and canonical validity of all 9 shared Pillar 2
+`SacramentsExt` singletons on `Ω₀`.
+-/
+theorem witness_pillar2_events_rites_and_singletons :
+    CanonicalSacramentEvent.validConfirmation ≠
+      CanonicalSacramentEvent.invalidConfirmationUnauthorizedPriest ∧
+    CanonicalSacramentEvent.validEucharistWorthy ≠
+      CanonicalSacramentEvent.invalidEucharistDeacon ∧
+    CanonicalSacramentEvent.validPenanceAbsolution ≠
+      CanonicalSacramentEvent.invalidPenanceNoFacultyOutsideDanger ∧
+    CanonicalSacramentEvent.validHolyOrdersPresbyterate ≠
+      CanonicalSacramentEvent.invalidHolyOrdersPriestMinister ∧
+    CanonicalSacramentEvent.validSacramentalMatrimony ≠
+      CanonicalSacramentEvent.invalidMatrimonyNoConsent ∧
+    Ω₀.liturgicalEconomy.diversity.primaryRite ≠
+      Ω₀.liturgicalEconomy.diversity.secondaryRite ∧
+    (evaluateSacrament (Ω₀.toSacramentalConfig .validConfirmation)).isValid = true ∧
+    (evaluateSacrament (Ω₀.toSacramentalConfig .invalidConfirmationUnauthorizedPriest)).isValid = false ∧
+    (evaluateSacrament (Ω₀.toSacramentalConfig .validEucharistWorthy)).isFruitful = true ∧
+    (evaluateSacrament (Ω₀.toSacramentalConfig .validEucharistUnworthyRecipient)).isFruitful = false ∧
+    (evaluateSacrament (Ω₀.toSacramentalConfig .invalidEucharistDeacon)).isValid = false ∧
+    (evaluateSacrament (Ω₀.toSacramentalConfig .validHolyOrdersPresbyterate)).isValid = true ∧
+    (evaluateSacrament (Ω₀.toSacramentalConfig .invalidHolyOrdersPriestMinister)).isValid = false ∧
+    Ω₀.liturgicalEconomy.isCanonical = true ∧
+    Ω₀.sevenSacramentsTaxonomy.isCanonical = true ∧
+    Ω₀.confirmationConfig.isFruitful = true ∧
+    Ω₀.eucharisticPresence.isWorthyReception = true ∧
+    Ω₀.penanceActConfig.isValidAbsolution = true ∧
+    Ω₀.anointingConfig.isValid = true ∧
+    Ω₀.holyOrdersConfig.isValid = true ∧
+    Ω₀.matrimonialCovenant.isAbsolutelyIndissoluble = true ∧
+    Ω₀.sacramentalSign.isCanonical = true := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, Ω₀.liturgicalEconomy.diversity.distinctRites,
+    rfl, rfl, rfl, rfl, rfl, rfl, rfl,
+    rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩ <;> intro h <;> cases h
 
 end FormalCCC.Models.CanonicalUniverse

@@ -2,6 +2,7 @@ import FormalCCC.Kernel.Core
 import FormalCCC.Kernel.Ontology
 import FormalCCC.Kernel.CreedExt
 import FormalCCC.Kernel.Sacramental
+import FormalCCC.Kernel.SacramentsExt
 import FormalCCC.Kernel.Deontic
 import FormalCCC.Kernel.Pastoral
 
@@ -12,6 +13,7 @@ Re-exports:
 - `Ontology`: `Ousia` vs. `Hypostasis`, analogical predication (`CCC 41..43`), causality & grace cooperation
 - `CreedExt`: Pillar 1 extensions (`PrivatioBoni`/`CreationGoodness`, `CompositeHumanNature`/`OriginalSinTransmission`, `HypostaticUnion`, `EcclesialCommunion`, `EschatologicalJudgment`)
 - `Sacramental`: *ex opere operato* validity/liceity/fruitfulness automaton, character, extraordinary channels
+- `SacramentsExt`: Pillar 2 extensions (liturgical economy, seven-sacrament taxonomy, Confirmation, Eucharistic transubstantiation, Penance faculty & seal, Anointing, Holy Orders degrees, Matrimony covenant, Sacramentals)
 - `Deontic`: moral-act triad (`CCC 1749..1756`), intrinsic evil, culpability, double-effect boundary
 - `Pastoral`: non-vacuous structural/typological/liturgical anchoring for `R4_PASTORAL`
 -/

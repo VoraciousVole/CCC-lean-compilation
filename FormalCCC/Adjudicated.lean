@@ -32,6 +32,19 @@ import FormalCCC.Adjudicated.Pillar1.MaryMotherOfChurch
 import FormalCCC.Adjudicated.Pillar1.ForgivenessOfSins
 import FormalCCC.Adjudicated.Pillar1.ResurrectionOfTheDead
 import FormalCCC.Adjudicated.Pillar1.LifeEverlastingAndAmen
+import FormalCCC.Adjudicated.Pillar2.LiturgyIntro
+import FormalCCC.Adjudicated.Pillar2.LiturgyWorkOfTrinity
+import FormalCCC.Adjudicated.Pillar2.PaschalMysteryInSacraments
+import FormalCCC.Adjudicated.Pillar2.CelebratingLiturgy
+import FormalCCC.Adjudicated.Pillar2.LiturgicalDiversity
+import FormalCCC.Adjudicated.Pillar2.SevenSacramentsIntro
+import FormalCCC.Adjudicated.Pillar2.SacramentOfConfirmation
+import FormalCCC.Adjudicated.Pillar2.SacramentOfEucharist
+import FormalCCC.Adjudicated.Pillar2.PenanceAndReconciliation
+import FormalCCC.Adjudicated.Pillar2.AnointingOfTheSick
+import FormalCCC.Adjudicated.Pillar2.HolyOrders
+import FormalCCC.Adjudicated.Pillar2.Matrimony
+import FormalCCC.Adjudicated.Pillar2.Sacramentals
 
 /-!
 Top-level import hub for adjudicated canonical formalizations (`FormalCCC.Adjudicated`).
@@ -70,4 +83,17 @@ Re-exports:
 - `Pillar1.ForgivenessOfSins`: `M3.1-W1D` (`R2_SACRAMENTAL`, `CCC 976..987`, *In Brief* `B31`)
 - `Pillar1.ResurrectionOfTheDead`: `M3.1-W1D` (`R1_ONTOLOGY` / `R3_DEONTIC` / `R4_PASTORAL`, `CCC 988..1019`, *In Brief* `B32`)
 - `Pillar1.LifeEverlastingAndAmen`: `M3.1-W1D` (`R1_ONTOLOGY` / `R2_SACRAMENTAL` / `R3_DEONTIC` / `R4_PASTORAL`, `CCC 1020..1065`, *In Brief* `B33` / Creedal *Amen*)
+- `Pillar2.LiturgyIntro`: `M3.2-W2A` (`R1_ONTOLOGY` / `R2_SACRAMENTAL` / `R4_PASTORAL`, `CCC 1066..1076`)
+- `Pillar2.LiturgyWorkOfTrinity`: `M3.2-W2A` (`R1_ONTOLOGY` / `R2_SACRAMENTAL` / `R4_PASTORAL`, `CCC 1077..1112`, *In Brief* `B34`)
+- `Pillar2.PaschalMysteryInSacraments`: `M3.2-W2A` (`R1_ONTOLOGY` / `R2_SACRAMENTAL`, `CCC 1113..1134`, *In Brief* `B35`)
+- `Pillar2.CelebratingLiturgy`: `M3.2-W2A` (`R1_ONTOLOGY` / `R2_SACRAMENTAL` / `R4_PASTORAL`, `CCC 1135..1199`, *In Brief* `B36`)
+- `Pillar2.LiturgicalDiversity`: `M3.2-W2A` (`R2_SACRAMENTAL` / `R4_PASTORAL`, `CCC 1200..1209`, *In Brief* `B37`)
+- `Pillar2.SevenSacramentsIntro`: `M3.2-W2A` (`R2_SACRAMENTAL`, `CCC 1210..1212`)
+- `Pillar2.SacramentOfConfirmation`: `M3.2-W2A` (`R2_SACRAMENTAL`, `CCC 1285..1321`, *In Brief* `B39`)
+- `Pillar2.SacramentOfEucharist`: `M3.2-W2B` (`R1_ONTOLOGY` / `R2_SACRAMENTAL` / `R3_DEONTIC` / `R4_PASTORAL`, `CCC 1322..1419`, *In Brief* `B40`)
+- `Pillar2.PenanceAndReconciliation`: `M3.2-W2B` (`R1_ONTOLOGY` / `R2_SACRAMENTAL` / `R3_DEONTIC` / `R4_PASTORAL`, `CCC 1420..1498`, *In Brief* `B41`)
+- `Pillar2.AnointingOfTheSick`: `M3.2-W2B` (`R2_SACRAMENTAL` / `R4_PASTORAL`, `CCC 1499..1532`, *In Brief* `B42`)
+- `Pillar2.HolyOrders`: `M3.2-W2B` (`R1_ONTOLOGY` / `R2_SACRAMENTAL`, `CCC 1533..1600`, *In Brief* `B43`)
+- `Pillar2.Matrimony`: `M3.2-W2B` (`R1_ONTOLOGY` / `R2_SACRAMENTAL` / `R3_DEONTIC` / `R4_PASTORAL`, `CCC 1601..1666`, *In Brief* `B44`)
+- `Pillar2.Sacramentals`: `M3.2-W2B` (`R2_SACRAMENTAL` / `R4_PASTORAL`, `CCC 1667..1679`, *In Brief* `B45`)
 -/
