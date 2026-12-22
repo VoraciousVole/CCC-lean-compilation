@@ -69,6 +69,12 @@ import FormalCCC.Adjudicated.Pillar3.SeventhCommandment
 import FormalCCC.Adjudicated.Pillar3.EighthCommandment
 import FormalCCC.Adjudicated.Pillar3.NinthCommandment
 import FormalCCC.Adjudicated.Pillar3.TenthCommandment
+import FormalCCC.Adjudicated.Pillar4.RevelationOfPrayer_OT
+import FormalCCC.Adjudicated.Pillar4.WellspringsOfPrayer
+import FormalCCC.Adjudicated.Pillar4.TheWayOfPrayer
+import FormalCCC.Adjudicated.Pillar4.BattleOfPrayer_HourOfJesus
+import FormalCCC.Adjudicated.Pillar4.OurFatherInHeaven
+import FormalCCC.Adjudicated.Pillar4.SevenPetitionsAndDoxology
 
 /-!
 Top-level import hub for adjudicated canonical formalizations (`FormalCCC.Adjudicated`).
@@ -144,4 +150,10 @@ Re-exports:
 - `Pillar3.EighthCommandment`: `M3.3-W3D` (`R1_ONTOLOGY` / `R2_SACRAMENTAL` / `R3_DEONTIC` / `R4_PASTORAL`, `CCC 2464..2513`, *In Brief* `B68`)
 - `Pillar3.NinthCommandment`: `M3.3-W3D` (`R1_ONTOLOGY` / `R3_DEONTIC` / `R4_PASTORAL`, `CCC 2514..2533`, *In Brief* `B69`)
 - `Pillar3.TenthCommandment`: `M3.3-W3D` (`R1_ONTOLOGY` / `R3_DEONTIC` / `R4_PASTORAL`, `CCC 2534..2557`, *In Brief* `B70`)
+- `Pillar4.RevelationOfPrayer_OT`: `M3.4-W4A` (`R1_ONTOLOGY` / `R4_PASTORAL`, `CCC 2558..2597`, *In Brief* `B71`)
+- `Pillar4.WellspringsOfPrayer`: `M3.4-W4A` (`R1_ONTOLOGY` / `R4_PASTORAL`, `CCC 2650..2662`, *In Brief* `B74`)
+- `Pillar4.TheWayOfPrayer`: `M3.4-W4A` (`R1_ONTOLOGY` / `R4_PASTORAL`, `CCC 2663..2682`, *In Brief* `B75`)
+- `Pillar4.BattleOfPrayer_HourOfJesus`: `M3.4-W4A` (`R3_DEONTIC` / `R4_PASTORAL`, `CCC 2725..2758`, *In Brief* `B78*`)
+- `Pillar4.OurFatherInHeaven`: `M3.4-W4A` (`R1_ONTOLOGY`, `CCC 2777..2802`, *In Brief* `B80`)
+- `Pillar4.SevenPetitionsAndDoxology`: `M3.4-W4A` (`R1_ONTOLOGY` / `R3_DEONTIC` / `R4_PASTORAL`, `CCC 2803..2865`, *In Brief* `B81*`)
 -/

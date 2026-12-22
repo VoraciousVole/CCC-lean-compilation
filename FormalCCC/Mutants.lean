@@ -69,6 +69,12 @@ import FormalCCC.Mutants.Pillar3.SeventhCommandment
 import FormalCCC.Mutants.Pillar3.EighthCommandment
 import FormalCCC.Mutants.Pillar3.NinthCommandment
 import FormalCCC.Mutants.Pillar3.TenthCommandment
+import FormalCCC.Mutants.Pillar4.RevelationOfPrayer_OT
+import FormalCCC.Mutants.Pillar4.WellspringsOfPrayer
+import FormalCCC.Mutants.Pillar4.TheWayOfPrayer
+import FormalCCC.Mutants.Pillar4.BattleOfPrayer_HourOfJesus
+import FormalCCC.Mutants.Pillar4.OurFatherInHeaven
+import FormalCCC.Mutants.Pillar4.SevenPetitionsAndDoxology
 
 /-!
 Top-level import hub for adversarial heresy-mutant refutations (`FormalCCC.Mutants`).
@@ -144,4 +150,10 @@ Re-exports:
 - `Pillar3.EighthCommandment`: `M3.3-W3D` (`MUT-2420 .. MUT-2433`, lying, seal, reparation, slander, martyrdom & media mutants)
 - `Pillar3.NinthCommandment`: `M3.3-W3D` (`MUT-2440 .. MUT-2452`, concupiscence, purity of heart, modesty & battle mutants)
 - `Pillar3.TenthCommandment`: `M3.3-W3D` (`MUT-2460 .. MUT-2473`, avarice, envy, law-grace, detachment & desire mutants)
+- `Pillar4.RevelationOfPrayer_OT`: `M3.4-W4A` (`MUT-2480 .. MUT-2489`, prayer mediation, humility, heart & ecclesial mutants)
+- `Pillar4.WellspringsOfPrayer`: `M3.4-W4A` (`MUT-2540 .. MUT-2549`, wellsprings, liturgy, Scripture, Tradition & virtue mutants)
+- `Pillar4.TheWayOfPrayer`: `M3.4-W4A` (`MUT-2560 .. MUT-2571`, Trinitarian way, Holy Name, plurality & Marian mediation mutants)
+- `Pillar4.BattleOfPrayer_HourOfJesus`: `M3.4-W4A` (`MUT-2620 .. MUT-2633`, combat, acedia, quietism, presumption & unceasing prayer mutants)
+- `Pillar4.OurFatherInHeaven`: `M3.4-W4A` (`MUT-2660 .. MUT-2672`, divine paternity, Trinity, spatialized heaven & ownership mutants)
+- `Pillar4.SevenPetitionsAndDoxology`: `M3.4-W4A` (`MUT-2680 .. MUT-2693`, petition priority, daily bread, forgiveness, temptation, evil & Amen mutants)
 -/

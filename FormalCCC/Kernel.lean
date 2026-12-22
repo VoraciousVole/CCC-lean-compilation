@@ -6,6 +6,7 @@ import FormalCCC.Kernel.SacramentsExt
 import FormalCCC.Kernel.Deontic
 import FormalCCC.Kernel.MoralLawExt
 import FormalCCC.Kernel.Pastoral
+import FormalCCC.Kernel.Prayer
 
 /-!
 Top-level import hub for the shared Catechism Formal Coherence Kernel (`FormalCCC.Kernel`).
@@ -18,4 +19,5 @@ Re-exports:
 - `Deontic`: moral-act triad (`CCC 1749..1756`), intrinsic evil, culpability, double-effect boundary
 - `MoralLawExt`: Pillar 3 extensions (beatitude teleology, virtue habits, sin gravity, law hierarchy, justification order, moral precept polarity, social justice principles)
 - `Pastoral`: non-vacuous structural/typological/liturgical anchoring for `R4_PASTORAL`
+- `Prayer`: Pillar 4 extensions (Trinitarian mediation, prayer forms/expressions, filial petition order, combat/perseverance bridge to `PastoralAnchor` and `RecipientDisposition.openToGrace`, heresy classifiers)
 -/

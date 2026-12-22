@@ -67,6 +67,12 @@ import FormalCCC.ImplicitPremises.Pillar3.SeventhCommandment
 import FormalCCC.ImplicitPremises.Pillar3.EighthCommandment
 import FormalCCC.ImplicitPremises.Pillar3.NinthCommandment
 import FormalCCC.ImplicitPremises.Pillar3.TenthCommandment
+import FormalCCC.ImplicitPremises.Pillar4.RevelationOfPrayer_OT
+import FormalCCC.ImplicitPremises.Pillar4.WellspringsOfPrayer
+import FormalCCC.ImplicitPremises.Pillar4.TheWayOfPrayer
+import FormalCCC.ImplicitPremises.Pillar4.BattleOfPrayer_HourOfJesus
+import FormalCCC.ImplicitPremises.Pillar4.OurFatherInHeaven
+import FormalCCC.ImplicitPremises.Pillar4.SevenPetitionsAndDoxology
 
 /-!
 Top-level import hub for cataloged implicit Scholastic, Patristic, canonical,
@@ -141,4 +147,10 @@ Re-exports:
 - `Pillar3.EighthCommandment`: `IP-2420 .. IP-2425` (`CCC 2464..2513`)
 - `Pillar3.NinthCommandment`: `IP-2440 .. IP-2445` (`CCC 2514..2533`)
 - `Pillar3.TenthCommandment`: `IP-2460 .. IP-2468` (`CCC 2534..2557`)
+- `Pillar4.RevelationOfPrayer_OT`: `IP-2480 .. IP-2489` (`CCC 2558..2597`)
+- `Pillar4.WellspringsOfPrayer`: `IP-2540 .. IP-2545` (`CCC 2650..2662`)
+- `Pillar4.TheWayOfPrayer`: `IP-2560 .. IP-2563` (`CCC 2663..2682`)
+- `Pillar4.BattleOfPrayer_HourOfJesus`: `IP-2620 .. IP-2624` (`CCC 2725..2758`)
+- `Pillar4.OurFatherInHeaven`: `IP-2660 .. IP-2667` (`CCC 2777..2802`)
+- `Pillar4.SevenPetitionsAndDoxology`: `IP-2680 .. IP-2690` (`CCC 2803..2865`)
 -/

@@ -84,6 +84,14 @@ import FormalCCC.Models.Pillar3.NinthCommandment
 import FormalCCC.Models.Pillar3.TenthCommandment
 import FormalCCC.Models.Spine.Pillar3W3D
 import FormalCCC.Models.Pillar3.Pillar3Coherence
+import FormalCCC.Models.Pillar4.RevelationOfPrayer_OT
+import FormalCCC.Models.Pillar4.WellspringsOfPrayer
+import FormalCCC.Models.Pillar4.TheWayOfPrayer
+import FormalCCC.Models.Pillar4.BattleOfPrayer_HourOfJesus
+import FormalCCC.Models.Pillar4.OurFatherInHeaven
+import FormalCCC.Models.Pillar4.SevenPetitionsAndDoxology
+import FormalCCC.Models.Spine.Pillar4W4A
+import FormalCCC.Models.Pillar4.Pillar4Coherence
 
 /-!
 Top-level import hub for constructive non-trivial model witnesses (`FormalCCC.Models`).
@@ -122,7 +130,7 @@ Re-exports:
 - `Pillar1.ForgivenessOfSins`: `M3.1-W1D` (`CCC 976..987`, `WIT-1600 .. WIT-1602`, and unbridged countermodels)
 - `Pillar1.ResurrectionOfTheDead`: `M3.1-W1D` (`CCC 988..1019`, `WIT-1620 .. WIT-1622`, and unbridged countermodels)
 - `Pillar1.LifeEverlastingAndAmen`: `M3.1-W1D` (`CCC 1020..1065`, `WIT-1640 .. WIT-1642`, and unbridged countermodels)
-- `CanonicalUniverse`: `M3.1-SPINE` (`Ω₀`, `CanonicalPersonId × CanonicalSoulStage`, `personLedger`, `stepSacrament`, `stepAct`, `toKernelAct`, `toSacramentalConfig`, `WIT-SPINE-001 .. WIT-SPINE-004`)
+- `CanonicalUniverse`: `M3.1-SPINE` (`Ω₀`, `CanonicalPersonId × CanonicalSoulStage`, `personLedger`, `stepSacrament`, `stepAct`, `toKernelAct`, `toSacramentalConfig`, `WIT-SPINE-001 .. WIT-SPINE-004`, `WIT-SPINE-119`)
 - `Spine.PilotsSpine`: `M3.1-SPINE` (`Trinity`, `Baptism`, `MoralityOfHumanActs` over `Ω₀`, `WIT-SPINE-010 .. WIT-SPINE-012`)
 - `Spine.Pillar1W1A`: `M3.1-SPINE` (`P1_01..P1_06` over `Ω₀`, `WIT-SPINE-020 .. WIT-SPINE-022`)
 - `Spine.Pillar1W1B`: `M3.1-SPINE` (`P1_07, P1_08, P1_10..P1_14` over `Ω₀`, `WIT-SPINE-030 .. WIT-SPINE-032`)
@@ -174,4 +182,12 @@ Re-exports:
 - `Pillar3.TenthCommandment`: `M3.3-W3D` (`CCC 2534..2557`, direct `Ω₀` model, `WIT-2460 .. WIT-2463`)
 - `Spine.Pillar3W3D`: `M3.3-W3D` (6 Pillar 3 W3D clusters over `Ω₀`, pointwise calumny/theft/penance, chastity/heart-purity, dying-anointed/martyrdom traces, `WIT-SPINE-104 .. WIT-SPINE-105`)
 - `Pillar3.Pillar3Coherence`: `M3.3-SPINE` (`P3_01` R4 prologue anchor, cross-wave `= rfl` equalities across all 25 formalized Pillar 3 clusters, infant-baptism/vainglory, married mortal-sin/penance, and Decalogue/objective-deontic pointwise traces, `WIT-SPINE-110 .. WIT-SPINE-112`)
+- `Pillar4.RevelationOfPrayer_OT`: `M3.4-W4A` (`CCC 2558..2597`, direct `Ω₀` model, `WIT-2480 .. WIT-2482`)
+- `Pillar4.WellspringsOfPrayer`: `M3.4-W4A` (`CCC 2650..2662`, direct `Ω₀` model, `WIT-2540 .. WIT-2542`)
+- `Pillar4.TheWayOfPrayer`: `M3.4-W4A` (`CCC 2663..2682`, direct `Ω₀` model, `WIT-2560 .. WIT-2562`)
+- `Pillar4.BattleOfPrayer_HourOfJesus`: `M3.4-W4A` (`CCC 2725..2758`, direct `Ω₀` model, `WIT-2620 .. WIT-2622`)
+- `Pillar4.OurFatherInHeaven`: `M3.4-W4A` (`CCC 2777..2802`, direct `Ω₀` model, `WIT-2660 .. WIT-2662`)
+- `Pillar4.SevenPetitionsAndDoxology`: `M3.4-W4A` (`CCC 2803..2865`, direct `Ω₀` model, `WIT-2680 .. WIT-2682`)
+- `Spine.Pillar4W4A`: `M3.4-W4A` (6 substantive Pillar 4 clusters over `Ω₀`, pointwise initiation-to-prayer & lapse-to-perseverance traces, `WIT-SPINE-120 .. WIT-SPINE-121`)
+- `Pillar4.Pillar4Coherence`: `M3.4-SPINE` (`308` Pillar 4 nodes & 5 pure-`R4_PASTORAL` clusters [`112` paras] anchored in `Structure.Pillar4`, cross-cluster `= rfl` unity, baptism-to-prayer & battle-to-doxology pointwise traces, `WIT-SPINE-122 .. WIT-SPINE-123`)
 -/

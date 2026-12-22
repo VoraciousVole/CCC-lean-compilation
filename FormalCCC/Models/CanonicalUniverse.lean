@@ -39,6 +39,12 @@ Single concrete shared universe unifying Pillars 1–4 under Tightened Option B:
      (total 34), 2 mortal-sin lifecycle stages preserving marriage bond and anointing
      status (total 22), `EucharisticSpecies` witness carrier upgrade, and 7 shared
      `MoralLawExt` singletons with exact `rfl` cross-singleton projections.
+   - Pillar 4 additive extensions (CCC 2558..2865): dedicated `CanonicalPrayerAct`
+     carrier (8 exemplars, leaving `CanonicalAct` untouched for full Pillar 1–3
+     tactic compatibility), verified `LiturgicalPrayerAnchor` for `ccc_id=2750`,
+     4 shared `Kernel.Prayer` singletons (`prayerMediation`, `prayerTaxonomy`,
+     `filialPetitionOrder`, `prayerPerseverance`), exact `rfl` cross-singleton
+     projections, and `WIT-SPINE-119`.
 -/
 
 namespace FormalCCC.Models.CanonicalUniverse
@@ -2198,10 +2204,242 @@ def canonicalSacramentalSign : SacramentalSign :=
     reliesOnChurchIntercession := true
     imprintsCharacter := false }
 
+/-! ### Pillar 4 Additive Prayer Carrier & Singletons (`CCC 2558..2865`) -/
+
+/--
+Dedicated 8-constructor moral-action carrier for Pillar 4 prayer acts, kept
+separate from `CanonicalAct` so existing Pillar 1–3 `cases a` proofs compile
+without any edits.
+-/
+inductive CanonicalPrayerAct where
+  | filialTrustPetitionAct
+  | perseveringPrayerAct
+  | intercessoryPrayerAct
+  | adorationPraiseAct
+  | presumptuousPrayerAct
+  | magicalCoercionPrayerAct
+  | unforgivingPetitionAct
+  | acediaAbandonmentAct
+  deriving DecidableEq, Repr, BEq
+
+/-- Canonical embedding from `CanonicalPrayerAct` into `Kernel.MoralAct`. -/
+def toKernelPrayerAct : CanonicalPrayerAct → MoralAct
+  | .filialTrustPetitionAct =>
+      { isDeliberate := true
+        followedConscienceJudgment := true
+        conscience := conscienceAttuned
+        object := mkGoodObject "filialPetitionToFather"
+        intention :=
+          { voluntary :=
+              { isDeliberate := true
+                primaryEnd := mkGoodEnd "seekGodsKingdomFirst"
+                secondaryEnds := []
+                directedToEcclesialAct := true } }
+        circumstances := [circFittingContext, circGoodConsequence] }
+  | .perseveringPrayerAct =>
+      { isDeliberate := true
+        followedConscienceJudgment := true
+        conscience := conscienceAttuned
+        object := mkGoodObject "perseveringPrayerInDryness"
+        intention :=
+          { voluntary :=
+              { isDeliberate := true
+                primaryEnd := mkGoodEnd "remainFaithfulToChrist"
+                secondaryEnds := []
+                directedToEcclesialAct := true } }
+        circumstances := [circFittingContext, circGoodConsequence] }
+  | .intercessoryPrayerAct =>
+      { isDeliberate := true
+        followedConscienceJudgment := true
+        conscience := conscienceAttuned
+        object := mkGoodObject "intercessoryPrayerForOthers"
+        intention :=
+          { voluntary :=
+              { isDeliberate := true
+                primaryEnd := mkGoodEnd "willGoodOfNeighborInGod"
+                secondaryEnds := []
+                directedToEcclesialAct := true } }
+        circumstances := [circFittingContext, circGoodConsequence] }
+  | .adorationPraiseAct =>
+      { isDeliberate := true
+        followedConscienceJudgment := true
+        conscience := conscienceAttuned
+        object := mkGoodObject "adorationAndPraiseOfTrinity"
+        intention :=
+          { voluntary :=
+              { isDeliberate := true
+                primaryEnd := mkGoodEnd "glorifyTriuneGod"
+                secondaryEnds := []
+                directedToEcclesialAct := true } }
+        circumstances := [circFittingContext, circGoodConsequence] }
+  | .presumptuousPrayerAct =>
+      { isDeliberate := true
+        followedConscienceJudgment := false
+        conscience := conscienceCulpablyUnattuned
+        object := mkDisorderedObject "presumptuousSelfSufficientPrayer" true
+        intention :=
+          { voluntary :=
+              { isDeliberate := true
+                primaryEnd := mkDisorderedEnd "claimGraceWithoutHumility" true
+                secondaryEnds := []
+                directedToEcclesialAct := false } }
+        circumstances := [circFittingContext] }
+  | .magicalCoercionPrayerAct =>
+      { isDeliberate := true
+        followedConscienceJudgment := false
+        conscience := conscienceCulpablyUnattuned
+        object := mkDisorderedObject "magicalCoercionAttempt" true
+        intention :=
+          { voluntary :=
+              { isDeliberate := true
+                primaryEnd := mkDisorderedEnd "bendDivineWillMechanically" true
+                secondaryEnds := []
+                directedToEcclesialAct := false } }
+        circumstances := [circFittingContext] }
+  | .unforgivingPetitionAct =>
+      { isDeliberate := true
+        followedConscienceJudgment := false
+        conscience := conscienceCulpablyUnattuned
+        object := mkDisorderedObject "refuseForgivenessWhilePraying" true
+        intention :=
+          { voluntary :=
+              { isDeliberate := true
+                primaryEnd := mkDisorderedEnd "retainMaliceTowardNeighbor" true
+                secondaryEnds := []
+                directedToEcclesialAct := false } }
+        circumstances := [circFittingContext] }
+  | .acediaAbandonmentAct =>
+      { isDeliberate := true
+        followedConscienceJudgment := false
+        conscience := conscienceCulpablyUnattuned
+        object := mkDisorderedObject "deliberateAcediaAbandonmentOfPrayer" false
+        intention :=
+          { voluntary :=
+              { isDeliberate := true
+                primaryEnd := mkDisorderedEnd "neglectVigilantPrayerOutOfSloth" false
+                secondaryEnds := []
+                directedToEcclesialAct := false } }
+        circumstances := [circFittingContext] }
+
+/-- Compute the synchronized `CanonicalActLedger` for any `CanonicalPrayerAct`. -/
+def prayerActLedger (a : CanonicalPrayerAct) : CanonicalActLedger :=
+  let ka := toKernelPrayerAct a
+  { isDeliberate := ka.isDeliberate
+    objectiveMorality := ka.evaluateObjective
+    subjectiveCulpability := ka.evaluateSubjectiveCulpability
+    isIntegralGood := ka.isIntegralGood
+    satisfiesChurchIntention := ka.intention.voluntary.satisfiesChurchIntention
+    doubleEffect :=
+      { chosenObjectGoodOrNeutral := ka.object.isGood
+        evilEffectUnintendedSideEffect := ka.allCircumstancesFitting
+        goodEffectNotViaEvilMeans := !ka.object.isIntrinsicallyDisordered
+        proportionatelyGraveReason := ka.intention.isGood } }
+
+/--
+Exact copy of `ParagraphNode` for `ccc_id=2750` (Priestly Prayer of the Hour of
+Jesus, `R4_PASTORAL`), matching `FormalCCC.Structure.Pillar4` field-for-field.
+-/
+def canonicalPrayerParagraphNode : FormalCCC.Structure.ParagraphNode :=
+  { cccId := 2750
+    pillar := 4
+    hierarchyPath :=
+      [ "Part 4: Christian Prayer"
+      , "Section 1: Prayer in the Christian Life"
+      , "Chapter 3: The Life of Prayer"
+      , "Article 3: The Prayer of the Hour of Jesus" ]
+    isInBrief := false
+    summarizesBodyIds := []
+    summarizedByInBriefIds := [2758]
+    textSha256 := "99009285705158ec0398056b46a98b0f8fab127b81e3e1239b6bea453bce9d23"
+    charLength := 372
+    editionNote := none
+    marginCrossRefs := [2815]
+    footnotes :=
+      [ { footnoteNum := 47, category := .SCRIPTURE }
+      , { footnoteNum := 48, category := .SCRIPTURE }
+      , { footnoteNum := 49, category := .SCRIPTURE }
+      , { footnoteNum := 50, category := .SCRIPTURE } ]
+    primaryRegister := .R4_PASTORAL
+    secondaryRegisters := [] }
+
+/-- Verified `LiturgicalPrayerAnchor` grounded in `canonicalPrayerParagraphNode` (`ccc_id=2750`). -/
+def canonicalPrayerLiturgicalAnchor : LiturgicalPrayerAnchor where
+  anchor :=
+    { node := canonicalPrayerParagraphNode
+      span :=
+        { cccId := 2750
+          spanStart := 0
+          spanEnd := 372
+          register := .R4_PASTORAL }
+      isPastoral := rfl
+      validNode := by decide
+      validSpan := by decide }
+  hasLiturgicalOrScripturalSource := by decide
+  disposesToOpenReception := true
+
+/-- Open receptive grace disposition linked to prayer perseverance and sacramental fruitfulness. -/
+def canonicalPrayerRecipientDisposition : RecipientDisposition :=
+  { isLivingHuman := true
+    eligibleRecipient := true
+    hasFaithOrEcclesialProxy := true
+    freeOfMoralObstacle := true
+    openToGrace := true }
+
+/-- Canonical Trinitarian prayer mediation singleton bound to `canonicalTrinity` and `canonicalGrace`. -/
+def canonicalPrayerMediation : PrayerMediation where
+  trinity := canonicalTrinity
+  grace := canonicalGrace
+  primaryTarget := .toFather
+  addresseePerson := .father
+  mediatingPerson := .son
+  indwellingPerson := .holySpirit
+  mediationMode := .throughChristInSpirit
+  addressedToFather := true
+  throughChristOneMediator := true
+  inHolySpirit := true
+  covenantRelationNotTransaction := true
+  requiresGraceInitiative := true
+  distinctHypostaticRoles := canonicalHypostasis_distinct
+
+/-- Canonical prayer taxonomy exemplar singleton. -/
+def canonicalPrayerTaxonomy : PrayerTaxonomy :=
+  { form := .petition
+    expression := .contemplativePrayer
+    rootedInHeart := true
+    unitedToChrist := true
+    openToChurchTradition := true }
+
+/-- Canonical filial petition ordering singleton bound to `canonicalCreator` and `canonicalPrimaryCausality`. -/
+def canonicalFilialPetitionOrder : FilialPetitionOrder where
+  creator := canonicalCreator
+  primaryCausality := canonicalPrimaryCausality
+  petitionClassOf := LordsPrayerPetition.petitionClass
+  gloryPetitionsOrderedFirst := true
+  compatibleWithProvidence := true
+  respectsForgivenessCondition := true
+  eschatologicalOrientation := true
+  finalDoxologyAssertsGodsKingdom := true
+  rejectsMagicalCoercion := true
+  rejectsFatalisticQuietism := true
+
+/-- Canonical prayer perseverance singleton linking `LiturgicalPrayerAnchor`, `RecipientDisposition`, and `canonicalCooperation`. -/
+def canonicalPrayerPerseverance : PrayerPerseverance where
+  liturgicalAnchor := canonicalPrayerLiturgicalAnchor
+  disposition := canonicalPrayerRecipientDisposition
+  cooperation := canonicalCooperation
+  humilityPreserved := true
+  filialTrustPreserved := true
+  vigilanceAgainstDistraction := true
+  perseveresThroughDryness := true
+  resistsAcedia := true
+  unitedWithHourOfJesus := true
+  forgivesOffenders := true
+
 /--
 Shared concrete universe bundling all ontological singletons, identity/lifecycle
 persons, moral acts, sacramental events, transition operators, Pillar 2
-`SacramentsExt` singletons, and exact `rfl` cross-singleton equalities across
+`SacramentsExt` singletons, Pillar 3 `MoralLawExt` singletons, Pillar 4
+`Prayer` singletons, and exact `rfl` cross-singleton equalities across
 Pillars 1–4.
 -/
 structure CanonicalCatholicUniverse where
@@ -2242,6 +2480,14 @@ structure CanonicalCatholicUniverse where
   justificationOrder : JustificationOrder
   moralPreceptPolarity : MoralPreceptPolarity
   socialJusticePrinciples : SocialJusticePrinciples
+  -- Pillar 4 additive shared singletons (`Prayer`)
+  prayerMediation : PrayerMediation
+  prayerTaxonomy : PrayerTaxonomy
+  filialPetitionOrder : FilialPetitionOrder
+  prayerPerseverance : PrayerPerseverance
+  PrayerAct : Type
+  prayerActLedger : PrayerAct → CanonicalActLedger
+  toKernelPrayerAct : PrayerAct → MoralAct
   Person : Type
   personLedger : Person → CanonicalPersonLedger
   Act : Type
@@ -2394,6 +2640,13 @@ def canonicalCatholicUniverse : CanonicalCatholicUniverse where
           evilEffectUnintendedSideEffect := true
           goodEffectNotViaEvilMeans := true
           proportionatelyGraveReason := true } }
+  prayerMediation := canonicalPrayerMediation
+  prayerTaxonomy := canonicalPrayerTaxonomy
+  filialPetitionOrder := canonicalFilialPetitionOrder
+  prayerPerseverance := canonicalPrayerPerseverance
+  PrayerAct := CanonicalPrayerAct
+  prayerActLedger := prayerActLedger
+  toKernelPrayerAct := toKernelPrayerAct
   Person := CanonicalPerson
   personLedger := personLedger
   Act := CanonicalAct
@@ -2488,6 +2741,28 @@ theorem Ω₀_sinGravity_venial_kernelAct :
 
 theorem Ω₀_socialJustice_defense_doubleEffect :
     Ω₀.socialJusticePrinciples.legitimateDefenseBoundedByDoubleEffect.isAdmissible = true := rfl
+
+theorem Ω₀_prayerMediation_trinity :
+    Ω₀.prayerMediation.trinity = Ω₀.trinity := rfl
+
+theorem Ω₀_prayerMediation_grace :
+    Ω₀.prayerMediation.grace = Ω₀.grace := rfl
+
+theorem Ω₀_filialPetitionOrder_creator :
+    Ω₀.filialPetitionOrder.creator = Ω₀.creator := rfl
+
+theorem Ω₀_filialPetitionOrder_primaryCausality :
+    Ω₀.filialPetitionOrder.primaryCausality = Ω₀.primaryCausality := rfl
+
+theorem Ω₀_prayerPerseverance_cooperation :
+    Ω₀.prayerPerseverance.cooperation = Ω₀.cooperation := rfl
+
+theorem Ω₀_prayerPerseverance_openToGrace :
+    Ω₀.prayerPerseverance.disposition.openToGrace = true := rfl
+
+theorem Ω₀_prayer_no_heresy :
+    evaluatePrayerHeresy Ω₀.prayerMediation Ω₀.filialPetitionOrder Ω₀.prayerPerseverance = none :=
+  canonical_prayer_has_no_heresy rfl rfl rfl
 
 theorem Ω₀_analogical_creator_and_two_creatures_distinct :
     canonicalCreatorSubject ≠ canonicalCreatureSubject ∧
@@ -2705,5 +2980,39 @@ theorem witness_pillar3_morallaw_singletons_and_bond_transitions :
     ?_, ?_, ?_, rfl, rfl, rfl, rfl, ?_,
     ?_, rfl, rfl, rfl, rfl, rfl, rfl,
     ?_, rfl, rfl, rfl, rfl, rfl, rfl⟩ <;> intro h <;> cases h
+
+/--
+@non_trivial_witness id=WIT-SPINE-119 register=R1_ONTOLOGY
+Proves canonical validity and non-degeneracy (`|carrier| > 1`) across all four
+Pillar 4 `Kernel.Prayer` singletons on `Ω₀`, distinctness of prayer forms,
+expressions, petitions, and `CanonicalPrayerAct` exemplars, opposite objective
+evaluations (`morallyGood` vs. `morallyEvil`), zero heresy modes, and the
+`PastoralAnchor` → `RecipientDisposition.openToGrace` bridge.
+-/
+theorem witness_pillar4_prayer_singletons_and_acts_distinct :
+    Ω₀.prayerMediation.isCanonical = true ∧
+    Ω₀.prayerTaxonomy.isCanonical = true ∧
+    Ω₀.filialPetitionOrder.isCanonical = true ∧
+    Ω₀.prayerPerseverance.isCanonical = true ∧
+    evaluatePrayerHeresy Ω₀.prayerMediation Ω₀.filialPetitionOrder Ω₀.prayerPerseverance = none ∧
+    Ω₀.prayerMediation.addresseePerson ≠ Ω₀.prayerMediation.mediatingPerson ∧
+    Ω₀.prayerMediation.mediatingPerson ≠ Ω₀.prayerMediation.indwellingPerson ∧
+    PrayerForm.blessingAndAdoration ≠ PrayerForm.petition ∧
+    PrayerExpression.vocalPrayer ≠ PrayerExpression.contemplativePrayer ∧
+    LordsPrayerPetition.hallowedBeThyName.petitionClass ≠
+      LordsPrayerPetition.giveUsDailyBread.petitionClass ∧
+    LordsPrayerPetition.hallowedBeThyName.rank < LordsPrayerPetition.giveUsDailyBread.rank ∧
+    CanonicalPrayerAct.filialTrustPetitionAct ≠ CanonicalPrayerAct.magicalCoercionPrayerAct ∧
+    CanonicalPrayerAct.perseveringPrayerAct ≠ CanonicalPrayerAct.acediaAbandonmentAct ∧
+    (Ω₀.toKernelPrayerAct .filialTrustPetitionAct).evaluateObjective = .morallyGood ∧
+    (Ω₀.toKernelPrayerAct .magicalCoercionPrayerAct).evaluateObjective = .morallyEvil ∧
+    (Ω₀.toKernelPrayerAct .presumptuousPrayerAct).evaluateObjective ≠
+      (Ω₀.toKernelPrayerAct .adorationPraiseAct).evaluateObjective ∧
+    Ω₀.prayerPerseverance.liturgicalAnchor.anchor.node.cccId = 2750 ∧
+    Ω₀.prayerPerseverance.disposition.openToGrace = true := by
+  refine ⟨rfl, rfl, rfl, rfl, Ω₀_prayer_no_heresy,
+    Ω₀.prayerMediation.distinctHypostaticRoles.1,
+    Ω₀.prayerMediation.distinctHypostaticRoles.2.1,
+    ?_, ?_, ?_, by decide, ?_, ?_, rfl, rfl, ?_, rfl, rfl⟩ <;> intro h <;> cases h
 
 end FormalCCC.Models.CanonicalUniverse
