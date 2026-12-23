@@ -4,6 +4,7 @@ import FormalCCC.ImplicitPremises
 import FormalCCC.Adjudicated
 import FormalCCC.Models
 import FormalCCC.Mutants
+import FormalCCC.GlobalCoherence
 
 /-!
 Root module for the Catechism Formal Coherence Audit (`FormalCCC`).
